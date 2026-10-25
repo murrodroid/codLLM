@@ -56,7 +56,7 @@ two aggregate inputs using the [documented commands](commands.md#checkpoint-cons
 
 8/8 complete. Block micro F1 for the last two cells was not transcribed (—).
 
-| Floor | Synthesis | Pretrain epochs | Best epoch | Stopped at epoch | Macro F1 | Micro F1 | Block micro F1 |
+| Floor | Synthesis | Pretrain epochs | Best epoch | Stopped at epoch | Macro F1 | Micro F1 | Block micro F1 (A00) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | [0](https://wandb.ai/codllmdev/codllm/runs/cvbcfp8q) | .30 | 4 | 70 | 80 | 0.593941 | 0.910057 | 0.945571 |
 | [0](https://wandb.ai/codllmdev/codllm/runs/cfezy52r) | .30 | 48 | 65 | 75 | 0.593832 | 0.896024 | 0.937179 |
@@ -154,8 +154,130 @@ Cell 2's initial dependency-setup exit was requeued before training and subseque
 The [metadata ledger](metadata_checkpoint_consistency_input.json) retains completion timestamps,
 paths, checksums, selected scores, and final scheduler evidence.
 
+## Phase 2 pilot results
+
+Recovered 25 October on interactive A100 job `29811901`. [Aggregate ledger](source_transfer_pilot_results.json).
+Both original partition membership and frozen historical exposure match within each archive pair. All four
+partition contents and both selected prediction exports per run passed their stored digest checks; saved weights
+and trainer-state checksums are retained. No split was reconstructed and no model was retrained.
+
+### Full-holdout scores
+
+Scores are percentages. Reference macro F1 uses held-out target-label support; pooled macro F1 uses
+target/prediction union support. Block metrics use the first three ICD10h characters.
+
+| Holdout | Arm | Rows | Labels | Reference macro F1 | Pooled macro F1 | Micro F1 | Exact match | Sample F1 | Block micro F1 (A00) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Belgium | Plain | 42,037 | 986 | 24.5853 | 16.9045 | 58.2603 | 52.3848 | 59.0773 | 69.0893 |
+| Belgium | Enhanced | 42,037 | 986 | 29.2199 | 19.8012 | 65.7805 | 61.6409 | 67.6709 | 76.7422 |
+| Copenhagen | Plain | 501,855 | 389 | 51.6816 | 25.7415 | 58.3768 | 58.5099 | 58.8021 | 72.4072 |
+| Copenhagen | Enhanced | 501,855 | 389 | 55.3007 | 27.2995 | 64.0489 | 64.1956 | 64.5920 | 75.6700 |
+
+### Paired differences
+
+Enhanced minus plain, in percentage points. Each method uses 10,000 shared connected COD/source-record group draws
+per pair, seed 777. Bayesian intervals are 95% equal-tail intervals under Dirichlet(1,…,1) group weights;
+ordinary-bootstrap intervals are nominal 95% percentile confidence intervals. Individual exploratory intervals are
+conditional on these models and archives, without training-seed variance, validation-selection correction,
+future-archive variance, or multiplicity adjustment. Positive Bayesian weights retain observed support; ordinary
+resampling can omit rare labels. Fixed-support sensitivity is retained in the aggregate ledger.
+
+| Archive | Rows | Connected groups | Reference labels supported by one group |
+|---|---:|---:|---:|
+| Belgium | 42,037 | 8,345 | 297 |
+| Copenhagen | 501,855 | 2,525 | 153 |
+
+| Holdout | Metric | Difference (pp) | 95% Bayesian interval | Ordinary-bootstrap interval |
+|---|---|---:|---|---|
+| Belgium | Reference macro F1 | +4.6346 | [+3.9526, +5.2353] | [+3.8402, +5.9573] |
+| Belgium | Pooled macro F1 | +2.8967 | [+2.4372, +3.3119] | [+2.2264, +3.8820] |
+| Belgium | Micro F1 | +7.5201 | [+3.3048, +13.9683] | [+2.7689, +13.5728] |
+| Belgium | Exact match | +9.2561 | [+4.2413, +16.7443] | [+3.5999, +16.3447] |
+| Belgium | Sample F1 | +8.5935 | [+3.6020, +16.1455] | [+2.9333, +15.7159] |
+| Belgium | Block micro F1 (A00) | +7.6528 | [+3.5082, +14.0971] | [+2.9321, +13.7709] |
+| Copenhagen | Reference macro F1 | +3.6191 | [+2.6003, +4.3134] | [+1.4846, +4.7465] |
+| Copenhagen | Pooled macro F1 | +1.5579 | [+1.0612, +1.9098] | [+0.0024, +2.1861] |
+| Copenhagen | Micro F1 | +5.6721 | [+2.4028, +10.8524] | [+1.9893, +10.5869] |
+| Copenhagen | Exact match | +5.6857 | [+2.3835, +10.9075] | [+1.9690, +10.6571] |
+| Copenhagen | Sample F1 | +5.7899 | [+2.4848, +10.9993] | [+2.0673, +10.7587] |
+| Copenhagen | Block micro F1 (A00) | +3.2628 | [+1.1316, +6.6609] | [+0.7675, +6.5961] |
+
+### Historical novelty, natural multi-COD, and frequency slices
+
+Counts use the common original-history reference. Frequency strata include rows with any target label in the stated
+training-frequency range and can overlap. These are slice point scores; the whole-archive intervals above do not
+apply to individual slices.
+
+| Holdout | Slice | Rows | Labels | Plain → enhanced reference macro F1 (%) | Plain → enhanced micro F1 (%) |
+|---|---|---:|---:|---:|---:|
+| Belgium | Seen COD | 7,662 | 184 | 58.14 → 57.94 | 82.94 → 85.76 |
+| Belgium | Unseen COD | 34,375 | 980 | 23.88 → 28.76 | 53.77 → 62.17 |
+| Belgium | Natural multi-COD | 6,747 | 750 | 25.00 → 31.28 | 54.55 → 58.88 |
+| Belgium | Label frequency 0 | 723 | 313 | 11.76 → 15.03 | 13.85 → 15.07 |
+| Belgium | Label frequency 1–9 | 1,702 | 404 | 16.02 → 20.54 | 15.95 → 17.08 |
+| Belgium | Label frequency 10–99 | 2,499 | 455 | 26.19 → 31.18 | 31.46 → 39.11 |
+| Belgium | Label frequency ≥100 | 38,967 | 713 | 30.59 → 35.67 | 61.82 → 69.47 |
+| Copenhagen | Seen COD | 271,816 | 224 | 67.24 → 67.68 | 74.22 → 74.23 |
+| Copenhagen | Unseen COD | 230,039 | 301 | 36.42 → 41.68 | 39.93 → 52.24 |
+| Copenhagen | Natural multi-COD | 0 | 0 | — | — |
+| Copenhagen | Label frequency 0 | 1,421 | 10 | 0.00 → 0.00 | 0.00 → 0.00 |
+| Copenhagen | Label frequency 1–9 | 1,100 | 19 | 0.41 → 0.47 | 0.26 → 0.66 |
+| Copenhagen | Label frequency 10–99 | 17,333 | 80 | 34.31 → 39.59 | 17.01 → 46.71 |
+| Copenhagen | Label frequency ≥100 | 482,001 | 280 | 62.68 → 66.40 | 60.17 → 65.03 |
+
+### Transfer eligibility
+
+Eligibility counts and target recall use the recorded language/exposure inventories. “Historical” tests absence in
+original historical training in the target language; “strict” also checks all adaptation exposure. Where support
+differs by arm, recalls are not paired gains on a common subset. Belgium is Dutch (`nl`), like Amsterdam; archive
+holdout alone does not establish language transfer.
+
+| Holdout | Eligibility | Arm | Eligible rows | Eligible labels | Eligible targets | Eligible-target recall (%) |
+|---|---|---|---:|---:|---:|---:|
+| Belgium | Source | Plain | 41,630 | 817 | 48,581 | 60.08 |
+| Belgium | Source | Enhanced | 41,630 | 817 | 48,581 | 68.14 |
+| Belgium | Historical language | Plain | 4,079 | 188 | 4,146 | 11.87 |
+| Belgium | Historical language | Enhanced | 4,079 | 188 | 4,146 | 15.07 |
+| Belgium | Strict language | Plain | 4,079 | 188 | 4,146 | 11.87 |
+| Belgium | Strict language | Enhanced | 4,079 | 188 | 4,146 | 15.07 |
+| Copenhagen | Source | Plain | 500,434 | 379 | 500,434 | 59.12 |
+| Copenhagen | Source | Enhanced | 500,434 | 379 | 500,434 | 64.98 |
+| Copenhagen | Historical language | Plain | 500,434 | 379 | 500,434 | 59.12 |
+| Copenhagen | Historical language | Enhanced | 500,434 | 379 | 500,434 | 64.98 |
+| Copenhagen | Strict language | Plain | 500,434 | 379 | 500,434 | 59.12 |
+| Copenhagen | Strict language | Enhanced | 500,434 | 379 | 500,434 | 64.98 |
+
+### Completion and checkpoint consistency
+
+Completion times are Europe/Athens (EEST, UTC+3 on these dates). Fine-tuning steps are the recorded cumulative
+optimizer steps at final evaluation. All four runs stopped at best epoch + 20. The same epoch limit does not imply
+equal compute.
+
+| Holdout | Arm | Best / stop epoch | Best / final fine-tuning step | Completed (EEST) | Final LSF job |
+|---|---|---:|---:|---|---|
+| Belgium | Plain | 69 / 89 | 479,619 / 618,639 | 2026-10-22 00:29 | `29768824_4` |
+| Belgium | Enhanced | 69 / 89 | 609,753 / 786,493 | 2026-10-23 10:29 | `29780694_3` |
+| Copenhagen | Plain | 79 / 99 | 378,489 / 474,309 | 2026-10-21 10:37 | `29760677_2` |
+| Copenhagen | Enhanced | 77 / 97 | 463,001 / 583,261 | 2026-10-22 05:21 | `29768821_1` |
+
+The ten-epoch windows below end at the actual selected checkpoint, using its saved fine-tuning history.
+Restored-best reevaluations are excluded. SD is descriptive checkpoint variation in percentage points, not a
+confidence interval or training-seed estimate.
+
+| Holdout | Arm | Window | Mean validation macro F1 (%) | SD (pp) | Mean validation micro F1 (%) | SD (pp) |
+|---|---|---|---:|---:|---:|---:|
+| Belgium | Plain | 60–69 | 64.4476 | 0.4457 | 97.2666 | 0.0275 |
+| Belgium | Enhanced | 60–69 | 63.7086 | 0.3262 | 96.2739 | 0.1789 |
+| Copenhagen | Plain | 70–79 | 62.0760 | 0.5852 | 89.1772 | 0.0239 |
+| Copenhagen | Enhanced | 68–77 | 62.1571 | 0.3483 | 88.4054 | 0.2324 |
+
+Allocation GPU-hours, actual final pretraining steps, and demographic slice results are not included in this
+recovery. The approved pretraining ceiling is 48 epochs; it is not used as a substitute for measured compute. The
+five-source aggregate remains unavailable until the other three archive pairs are completed.
+
 ## Aggregate inputs
 
+- [Phase 2 pilot results](source_transfer_pilot_results.json): four completed models, two paired full-holdout comparisons, partition/checkpoint checksums, completion evidence, and Bayesian/ordinary-bootstrap intervals; recovered 25 October.
 - [COD-only consistency](checkpoint_consistency_input.json): eight windows; recovered 5 October.
 - [Metadata consistency and completion evidence](metadata_checkpoint_consistency_input.json):
   eight windows and all 16 parent/child completion records; recovered 19 October.
@@ -230,3 +352,16 @@ Their uncertainty is explicitly unavailable; no fresh split was reconstructed an
 [Artifact inventory](bootstrap_artifact_inventory.json).
 
 ![Legacy response curves](figures/legacy.png)
+
+### Phase 2 pilot holdouts
+
+Plain and enhanced scores on the full held-out Belgium and Copenhagen archives; lower panels show
+enhanced-minus-plain differences. Plain uses direct fine-tuning without task pretraining, synthetic multi-COD,
+or base COD perturbation. Enhanced uses 48 masterlist-pretraining epochs, synthetic multi-COD ratio .30, and
+base COD perturbation rate .50. Both use floor 0 and no masterlist injection.
+Block micro F1 (A00) groups labels by their first three ICD10h characters.
+Solid intervals are 95% Bayesian group-bootstrap intervals; dashed intervals are
+ordinary-bootstrap sensitivity. Checkpoints were selected using internal validation only. Two of five archive pairs
+are complete; this is not the five-source aggregate or a recipe-selection decision.
+
+![Full pilot holdout scores and paired differences](figures/source_pilots.png)

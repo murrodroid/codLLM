@@ -150,6 +150,29 @@ Use `--weighting multinomial` for ordinary resampling. Bayesian output is a 95% 
 interval; multinomial output is a nominal percentile confidence interval. Neither includes training-seed
 variance, validation-selection bias, or uncertainty over new archives.
 
+### Completed Phase 2 pilots
+
+The 2026-10-25 recovery verified all four original partitions, selected validation and full-holdout
+prediction digests, checkpoint identities, completion markers, and the matched training policy.
+It analyzed the two archive pairs with 10,000 Bayesian and 10,000 ordinary group-bootstrap draws.
+The [aggregate ledger](source_transfer_pilot_results.json) and [score CSV](source_transfer_pilot_scores.csv)
+contain portable evidence; private predictions, manifests, and cached draws remain on HPC.
+
+The exact recovery scripts and isolated source copy are retained under
+`$RUN_STORAGE_DIR/analysis/phase2-20261025/source/`. From an interactive A100 shell with `hpc/env.sh` sourced:
+
+```shell
+phase2_source="$RUN_STORAGE_DIR/analysis/phase2-20261025/source"
+export PYTHONPATH="$phase2_source/src:$phase2_source"
+uv run --no-sync python "$phase2_source/recovery/recover.py"
+uv run --no-sync python "$phase2_source/recovery/enrich.py"
+```
+
+Output: `$RUN_STORAGE_DIR/analysis/phase2-20261025/results.json`; cached draws are checked against
+prediction/configuration/implementation fingerprints. This recovery reads completed runs and performs
+no training or model evaluation. Exit the A100 shell afterward and verify that the allocation ended.
+The original analysis job `29811901` was verified `DONE` and its SSH client closed on 25 October.
+
 ### Coverage and all Phase 1 comparisons
 
 Use an [interactive A100 shell](../../hpc_connection.md#interactive-a100-analysis) for the following analysis,
@@ -208,7 +231,8 @@ Regenerate the [figure examples](results.md#figure-examples) locally:
 uv run --no-sync python docs/publication/reference/figures/create.py
 ```
 
-This writes eight PNG previews and editable SVGs beside the script. It reads the two reviewed
+This writes nine PNG previews and editable SVGs beside the script, including the Phase 2 pilot
+holdout comparison from `source_transfer_pilot_results.json`. It also reads the two reviewed
 checkpoint ledgers, aggregate bootstrap/coverage ledgers, and legacy tables in `results.md`;
 no HPC access or training is needed. Checkpoint-context dots remain descriptive.
 Legacy curves explicitly mark intervals unavailable where paired prediction/partition artifacts are absent.

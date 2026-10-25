@@ -2,7 +2,7 @@
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
+from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
 from matplotlib.ticker import MaxNLocator
 
 from experiments.checkpoint_consistency import analyze
@@ -43,6 +44,7 @@ class Config:
     bootstrap_input: str = "paired_bootstrap.json"
     bootstrap_sensitivity_input: str = "paired_bootstrap_multinomial.json"
     coverage_input: str = "label_coverage.json"
+    source_pilot_input: str = "source_transfer_pilot_results.json"
 
 
 def load(
@@ -92,9 +94,10 @@ def load(
 
 
 def panels(rows: int, config: Config) -> tuple[plt.Figure, np.ndarray]:
-    """Create three metric columns with consistent styling."""
+    """Create the configured metric columns with consistent styling."""
+    columns = len(config.titles)
     fig, axes = plt.subplots(
-        rows, 3, figsize=(12, (2.6 if rows == 1 else 2) + 3.7 * rows), squeeze=False
+        rows, columns, figsize=(4 * columns, (2.6 if rows == 1 else 2) + 3.7 * rows), squeeze=False
     )
     fig.subplots_adjust(
         left=0.19,
@@ -564,6 +567,113 @@ def legacy(config: Config) -> None:
     )
 
 
+def source_pilots(config: Config) -> None:
+    """Show both completed holdout pairs and their paired metric differences."""
+    report = json.loads((config.output.parent / config.source_pilot_input).read_text())
+    runs = {run["id"]: run for run in report["runs"]}
+    pairs = {pair["archive"]: pair for pair in report["pairs"]}
+    archives = ("belgium", "copenhagen")
+    expected = {f"{arm}/{archive}" for arm in ("plain", "selected") for archive in archives}
+    if set(runs) != expected or set(pairs) != set(archives):
+        raise ValueError("Expected all four completed Phase 2 pilot runs and both paired comparisons")
+    if not all(run["completion_verified"] for run in runs.values()) or not all(
+        pair["original_partitions_matched"] and pair["prediction_rows_and_links_matched"]
+        for pair in pairs.values()
+    ):
+        raise ValueError("Phase 2 completion and original partition pairing must be verified")
+    config = replace(
+        config,
+        names=("Plain", "Enhanced"),
+        titles=("Reference-supported macro F1", "Micro F1", "Exact match", "Block micro F1"),
+    )
+    metrics = ("source_mean_macro_f1_ref", "micro_f1", "exact_match", "block_micro_f1")
+    fig, axes = panels(2, config)
+    fig.set_size_inches(15, 8)
+    fig.subplots_adjust(left=0.12, bottom=0.15, top=0.76, hspace=0.65, wspace=0.30)
+    enhanced = runs[f"selected/{archives[0]}"]["config"]
+    recipe_keys = (
+        "pretrain_num_train_epochs", "multicod_synthetic_ratio", "base_perturbation_rate", "balance_floor",
+    )
+    if any(
+        any(run["config"][key] != enhanced[key] for key in recipe_keys)
+        for run in runs.values() if run["arm"] == "selected"
+    ):
+        raise ValueError("Enhanced recipe descriptions require matching settings across both archives")
+    if any(
+        run["config"]["pretrain_enabled"] or run["config"]["multicod_synthetic_ratio"]
+        or run["config"]["base_perturbation_rate"]
+        for run in runs.values() if run["arm"] == "plain"
+    ) or any(run["config"]["balance_floor"] or run["config"]["masterlist_inject_enabled"] for run in runs.values()):
+        raise ValueError("Plain/enhanced descriptions require the verified pilot augmentation settings")
+    fig.text(
+        0.02, 0.905,
+        "Plain: direct fine-tuning; task pretraining, synthetic multi-COD and base COD perturbation off.",
+        fontsize=10, color=config.colors[0],
+    )
+    fig.text(
+        0.02, 0.875,
+        f"Enhanced: {enhanced['pretrain_num_train_epochs']:g} masterlist-pretraining epochs; "
+        f"synthetic multi-COD ratio {enhanced['multicod_synthetic_ratio']:.2f}; "
+        f"base COD perturbation rate {enhanced['base_perturbation_rate']:.2f}.",
+        fontsize=10, color=config.colors[1],
+    )
+    fig.text(
+        0.02, 0.845,
+        "Both: FLAN-T5-base · COD-only · seed 777 · patience 20 · max 120 epochs · "
+        "floor 0 (no upsampling) · no masterlist injection",
+        fontsize=9,
+    )
+    block_title = HPacker(
+        children=[TextArea("Block micro F1", textprops={"size": 11}), TextArea("(A00)", textprops={"size": 9})],
+        align="baseline", pad=0, sep=4,
+    )
+    axes[0, -1].set_title("")
+    axes[0, -1].add_artist(
+        AnnotationBbox(block_title, (0.5, 1), xybox=(0, 12), xycoords="axes fraction",
+                       boxcoords="offset points", box_alignment=(0.5, 0), frameon=False)
+    )
+    for column, metric in enumerate(metrics):
+        score_axis, delta_axis = axes[:, column]
+        rows(score_axis, [archive.title() for archive in archives])
+        rows(delta_axis, [archive.title() for archive in archives])
+        if column:
+            score_axis.tick_params(labelleft=False)
+            delta_axis.tick_params(labelleft=False)
+        score_axis.set_xlabel("Full holdout score (%)")
+        delta_axis.set_xlabel("Enhanced − plain (pp)")
+        delta_axis.axvline(0, color="#777777", linewidth=0.8)
+        score_metric = "chapter_block_micro_f1" if metric == "block_micro_f1" else metric
+        for y, archive in enumerate(archives):
+            values = [
+                100 * runs[f"{arm}/{archive}"]["holdout_metrics"][f"pub_v1_{score_metric}"]
+                for arm in ("plain", "selected")
+            ]
+            score_axis.plot(values, [y, y], color="#B9BEC2", linewidth=1.5)
+            for index, value in enumerate(values):
+                score_axis.plot(value, y, config.markers[index], color=config.colors[index], ms=6)
+            pair = pairs[archive]
+            for method, offset, style, color in (
+                ("bayesian", -0.07, "-", config.colors[1]),
+                ("multinomial", 0.07, "--", "#777777"),
+            ):
+                result = pair["methods"][method][metric]
+                low, high = np.asarray(result["ci95"]) * 100
+                delta_axis.plot([low, high], [y + offset, y + offset], style, color=color, lw=1.8)
+            estimate = pair["methods"]["bayesian"][metric]["estimate"] * 100
+            delta_axis.plot(estimate, y - 0.07, "s", color=config.colors[1], ms=5)
+        score_axis.margins(x=0.2)
+        delta_axis.margins(x=0.15)
+    save(
+        fig,
+        "source_pilots",
+        "Phase 2 pilots: full held-out archives",
+        "COD-only · seed 777 · validation-selected checkpoints · 2 of 5 archive pairs complete\n"
+        "Differences: solid 95% Bayesian intervals; dashed ordinary-bootstrap intervals · 10,000 paired group draws\n"
+        "Conditional on these trained models and archives; no seed variance or validation-selection correction",
+        config,
+    )
+
+
 def main() -> None:
     """Create all examples using local aggregate evidence only."""
     config = Config()
@@ -583,7 +693,8 @@ def main() -> None:
     coverage(config)
     consistency(runs, scores, labels, config)
     legacy(config)
-    print(f"Created eight PNG/SVG figure pairs in {config.output}")
+    source_pilots(config)
+    print(f"Created nine PNG/SVG figure pairs in {config.output}")
 
 
 if __name__ == "__main__":

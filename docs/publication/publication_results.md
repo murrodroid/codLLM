@@ -1,6 +1,7 @@
 # Publication results
 
-Updated: 2026-10-20. Phase 1 is complete. Scores below are percentages; differences are percentage points (pp).
+Updated: 2026-10-25. Phase 1 and the four Phase 2a pilots are complete. Scores below are percentages; differences
+are percentage points (pp).
 Recipe notation is **balance floor / synthetic ratio / pretraining epochs**.
 
 ## Phase 0 — data and split checks
@@ -106,11 +107,47 @@ These B−9…B windows describe checkpoint behavior, not seed uncertainty, and 
 
 ![Ten completed checkpoints preceding and including each selected checkpoint](reference/figures/consistency.png)
 
-## Phases 2–6 — no results recorded
+## Phase 2 — Belgium and Copenhagen pilots
+
+All four pilots completed by 23 October; artifacts were verified on HPC on 25 October. The enhanced arm uses floor
+0 / synthesis .30 / 48 pretraining epochs, with base COD perturbation applied at rate .50; the plain arm disables
+the declared enhancements. Both use FLAN-T5-base, COD-only input, seed 777, patience 20, and the unchanged
+120-epoch cosine schedule.
+
+Scores are from the **full natural held-out archive**, using each arm’s internal-validation macro-F1-selected
+checkpoint. Original train/validation/test/holdout manifests match within each pair, and prediction rows, labels,
+COD groups, and record links were verified.
+
+| Held-out archive | Rows | Plain reference macro F1 | Enhanced reference macro F1 | Enhanced − plain (pp) | 95% Bayesian paired interval (pp) |
+|---|---:|---:|---:|---:|---|
+| Belgium | 42,037 | 24.59% | 29.22% | **+4.63** | [+3.95, +5.24] |
+| Copenhagen | 501,855 | 51.68% | 55.30% | **+3.62** | [+2.60, +4.31] |
+
+Reference macro F1 is `pub_v1_macro_f1_ref`, averaged over labels present in the held-out archive. This differs
+from pooled `macro_f1`, which also includes prediction-only labels.
+
+| Held-out archive | Plain → enhanced micro F1 | Change (pp) | Plain → enhanced exact match | Change (pp) | Plain → enhanced block micro F1 (A00) | Change (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Belgium | 58.26% → 65.78% | +7.52 | 52.38% → 61.64% | +9.26 | 69.09% → 76.74% | +7.65 |
+| Copenhagen | 58.38% → 64.05% | +5.67 | 58.51% → 64.20% | +5.69 | 72.41% → 75.67% | +3.26 |
+
+Block micro F1 (A00) groups labels by their first three ICD10h characters before scoring.
+
+Intervals use 10,000 paired Bayesian connected-COD/record-group draws, seed 777. Ordinary-bootstrap sensitivity is
+retained in the [detailed results](reference/results.md#phase-2-pilot-results). These are conditional comparisons
+of trained models on the observed archives; they do not estimate training-seed or future-archive variation or
+correct validation selection. No equivalence margin has been approved.
+
+![Phase 2 full-holdout scores and paired differences](reference/figures/source_pilots.png)
+
+Only two of five archive pairs are complete. The five-source primary aggregate is not yet available; Amsterdam,
+Madrid, and Ipswich remain unsubmitted. Pilot results do not change the frozen recipe or approve those six
+launches.
+
+## Phases 3–6 — no results recorded
 
 | Phase | Comparison or assessment | Status |
 |---|---|---|
-| 2 | Plain fine-tuning versus the selected enhanced recipe across five held-out archives | Four pilots submitted 20 October; six remaining runs not submitted. No results recorded. |
 | 3 | Ablations and baselines | No results. |
 | 4 | Reduced-cohort split and training-seed sensitivity | No results. |
 | 5 | Optional model scaling | No results. |
@@ -121,7 +158,7 @@ These B−9…B windows describe checkpoint behavior, not seed uncertainty, and 
 [Current scores](publication_progress.md), [earlier scores and scalar ledgers](reference/results.md),
 and [study plan](publication_plan.md). All comparisons above describe this seed and these tested settings.
 
-Regenerate the eight PNG/SVG pairs from the local aggregate evidence with [create.py](reference/figures/create.py):
+Regenerate the nine PNG/SVG pairs from the local aggregate evidence with [create.py](reference/figures/create.py):
 
 ```sh
 uv run --no-sync python docs/publication/reference/figures/create.py

@@ -1,8 +1,8 @@
 # Publication
 
 Phase 1 is complete. Phase 2 compares plain fine-tuning with a selected enhanced recipe across five
-held-out archives. The four pilots were approved on 2026-10-20 with patience 20; the remaining six
-jobs require a separate launch request.
+held-out archives. All four Belgium/Copenhagen pilots are complete, with results recovered on
+2026-10-25. The remaining six jobs require a separate launch request.
 
 | Document | Purpose |
 |---|---|

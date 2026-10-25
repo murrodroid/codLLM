@@ -1,6 +1,6 @@
 # Publication progress
 
-Updated: 2026-10-20. **Phase 1 complete**, confirmed by Lucas.
+Updated: 2026-10-25. **Phase 1 complete**, confirmed by Lucas; **Phase 2a pilots 4/4 complete**.
 
 | Work | Status |
 |---|---|
@@ -12,17 +12,37 @@ Updated: 2026-10-20. **Phase 1 complete**, confirmed by Lucas.
 | Phase 1: COD+age+sex, patience 20 | 8/8 complete; last finished 17 October, 19:53 CEST. |
 | Checkpoint consistency | All eight continuation windows recovered for each input setting. |
 | Paired prediction uncertainty | Completed 20 October on interactive A100 job `29760834`: 32 selected models, 144 paired comparisons, 10,000 Bayesian and 10,000 ordinary group-bootstrap draws per model; six reported metrics plus macro-support sensitivity. |
-| Phase 2a: Copenhagen/Belgium pilots | Submitted 20 October as LSF `29760677[1-4]`, patience 20 / max 120. Three running, one queued at the post-submission check. No results recorded. |
+| Phase 2a: Copenhagen/Belgium pilots | 4/4 complete. Initial LSF `29760677[1-4]`, patience 20 / max 120; selected validation and full-holdout exports recovered on 25 October. |
 | Phase 2b: remaining source folds | Six runs configured with the same recipe; not submitted. |
 | Phase 3 onward | No results recorded. |
 
-Next: complete and review the four pilot runs before requesting the remaining six submissions.
+Next: review the four completed pilots before requesting the remaining six submissions.
 
 Pilot array mapping: [`[1]` selected Copenhagen](https://wandb.ai/codllmdev/codllm/runs/oen5w7vh),
-[`[2]` plain Copenhagen](https://wandb.ai/codllmdev/codllm/runs/ymfxna72), `[3]` selected Belgium (queued),
+[`[2]` plain Copenhagen](https://wandb.ai/codllmdev/codllm/runs/ymfxna72),
+[`[3]` selected Belgium](https://wandb.ai/codllmdev/codllm/runs/2k7usqru),
 [`[4]` plain Belgium](https://wandb.ai/codllmdev/codllm/runs/xq7n4zto).
 Elements `[2]` and `[3]` initially exited before training during concurrent
 shared-environment setup; only these two were requeued under the same IDs. Recipe settings were unchanged.
+Elements `[1]`, `[3]`, and `[4]` subsequently resumed once for wall time under `29768821[1]`,
+`29780694[3]`, and `29768824[4]`, respectively.
+
+## Phase 2a results
+
+Full held-out archives at the internal-validation macro-F1-selected checkpoint; scores below are fractions.
+Verified on HPC on 25 October: completion markers, checkpoint weights, and selected validation/full-holdout
+exports; no resume requests remain. W&B status was not independently queried.
+
+| Holdout | Arm | Best / stop epoch | Validation macro F1 | Holdout reference macro F1 | Holdout micro F1 | Holdout block micro F1 (A00) |
+|---|---|---:|---:|---:|---:|---:|
+| Belgium | [Plain](https://wandb.ai/codllmdev/codllm/runs/xq7n4zto) | 69 / 89 | 0.651610 | 0.245853 | 0.582603 | 0.690893 |
+| Belgium | [Enhanced](https://wandb.ai/codllmdev/codllm/runs/2k7usqru) | 69 / 89 | 0.643120 | 0.292199 | 0.657805 | 0.767422 |
+| Copenhagen | [Plain](https://wandb.ai/codllmdev/codllm/runs/ymfxna72) | 79 / 99 | 0.632308 | 0.516816 | 0.583768 | 0.724072 |
+| Copenhagen | [Enhanced](https://wandb.ai/codllmdev/codllm/runs/oen5w7vh) | 77 / 97 | 0.625416 | 0.553007 | 0.640489 | 0.756700 |
+
+All four stopped at best epoch + 20, below the 120-epoch ceiling. [Holdout comparisons and
+figure](publication_results.md#phase-2--belgium-and-copenhagen-pilots); [completion times, intervals, and slice
+tables](reference/results.md#phase-2-pilot-results).
 
 ## Phase 1 results
 
