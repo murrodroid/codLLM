@@ -18,7 +18,7 @@ Sync after dependency changes; otherwise use `uv run --no-sync`. From the laptop
 
 Ten fresh training runs, split into two submissions. Lucas approved the four pilots on 2026-10-20:
 `source_comparison_selected.toml` uses floor 0, synthesis .30, pretraining 48, COD-only, patience 20,
-max 120 and the original cosine schedule. The remaining six jobs require a separate launch request.
+max 120 and the original cosine schedule. Lucas requested the remaining six jobs on 2026-10-28 with unchanged settings.
 `source_comparison_plain.toml` disables the enhancements while inheriting the same shared policy.
 These are recipe definitions, not two extra jobs. Recipe edits require renewed review and approval.
 
@@ -35,6 +35,13 @@ uv run --no-sync invoke hpc.submit --config runs/publication/source_transfer_pil
 ```
 
 ### Phase 2b: Amsterdam, Madrid, and Ipswich — six jobs
+
+Submitted at Lucas's request on 2026-10-28 (Europe/Athens) as `29834986[1-6]` to `gpuh100` after all six
+data-cache builds passed. Indices: enhanced/plain Amsterdam `[1–2]`, Madrid `[3–4]`, Ipswich `[5–6]`.
+The launch uses the unchanged pilot settings and the existing one-week auto-resume policy. Do not resubmit
+while these jobs or their automatic continuations are active.
+HPC submission directory: `jobs/generated/publication_v1_source_comparison_remaining-20261027-234805-036912/`;
+its timestamp uses the HPC timezone. Build/submission logs are under `logs/publication/phase2b-20261028/`.
 
 After checking pilot execution and original-partition pairing, keep the recipes unchanged.
 Do not select or retune them using pilot holdout scores.
@@ -173,6 +180,45 @@ prediction/configuration/implementation fingerprints. This recovery reads comple
 no training or model evaluation. Exit the A100 shell afterward and verify that the allocation ended.
 The original analysis job `29811901` was verified `DONE` and its SSH client closed on 25 October.
 
+### Calibrated holdout uncertainty curves
+
+The presentation uncertainty analysis uses only the two completed enhanced checkpoints and their actual frozen
+Belgium/Copenhagen holdouts. It verifies checkpoint weights, contract and prediction checksums, original row
+identities and record links, and the separation of the held-out source from training and validation. The frozen
+validation manifest supplies calibration data; it is never reconstructed and holdout labels do not fit temperature.
+
+The shared production pipeline fits temperature on its default first 2,000 validation rows and applies it to token
+logits before computing its existing five uncertainty signals. This application step was fixed on 25 October 2026;
+older pipeline artifacts saved a fit but used unscaled scores. Greedy generation is unchanged. Existing
+`compute_rc_curve_by_coverage` sorting and floor-count semantics are retained, sampled at 1% rejection increments.
+Block micro F1 uses the publication metric after three-character code collapse; no new uncertainty estimator is used.
+
+From an interactive `h100sh` allocation (`a100sh` fallback), source `hpc/env.sh` before running:
+
+```shell
+uv run --no-sync python -m experiments.publication_holdout_uncertainty \
+  --evidence docs/publication/reference/source_transfer_pilot_results.json \
+  --output "$RUN_STORAGE_DIR/analysis/holdout-uncertainty-calibrated-20261025/results"
+```
+
+The 25 October calculation used interactive H100 job `29814643`, verified `DONE`, with its SSH client closed.
+An isolated source snapshot containing the
+corrected shared pipeline and runner is retained under
+`$RUN_STORAGE_DIR/analysis/holdout-uncertainty-calibrated-20261025/source/`; the HPC checkout is unchanged.
+`PYTHONPATH` points to that snapshot's `src` directory, and the runner and evidence are invoked by absolute paths
+within the snapshot. Each archive's `unique-inputs/temperature.json`, `predictions.jsonl`, and pipeline artifacts
+remain private, along with the expanded full-row `holdout_scores.parquet`. Reusing a cache requires matching
+input provenance, runner/shared-module hashes, prediction checksum, and fitted-temperature checksum.
+
+Identical processed input strings are scored once by deterministic per-record inference, then expanded to all
+original rows before ranking and metrics. Every held-out record retains its original weight. Only the aggregate
+`holdout_uncertainty.json` is copied to `docs/publication/reference/`. Regenerate the three presentation PNG/SVG
+pairs with `uv run --no-sync python docs/publication/reference/figures/create.py`.
+
+The former unscaled validation/exact-match calculation is superseded. Its aggregate ledger
+`validation_uncertainty.json` is retained as history; its exact runner remains under the earlier private HPC
+`analysis/validation-uncertainty-20261025/` directory. Its H100 job `29814466` was verified `DONE`.
+
 ### Coverage and all Phase 1 comparisons
 
 Use an [interactive A100 shell](../../hpc_connection.md#interactive-a100-analysis) for the following analysis,
@@ -231,7 +277,8 @@ Regenerate the [figure examples](results.md#figure-examples) locally:
 uv run --no-sync python docs/publication/reference/figures/create.py
 ```
 
-This writes nine PNG previews and editable SVGs beside the script, including the Phase 2 pilot
+This writes twelve PNG previews and editable SVGs beside the script, including three simplified figures
+linked from [the presentation figure reference](../publication_presentation.md) and the Phase 2 pilot
 holdout comparison from `source_transfer_pilot_results.json`. It also reads the two reviewed
 checkpoint ledgers, aggregate bootstrap/coverage ledgers, and legacy tables in `results.md`;
 no HPC access or training is needed. Checkpoint-context dots remain descriptive.

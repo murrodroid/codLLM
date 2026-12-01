@@ -1,0 +1,142 @@
+{
+  "scope": "selected/val",
+  "metric": "record_exact_match",
+  "original_train_digest": "543b746cc4bdc2f4367287290bb7ffa2ff8a2e3c205bf72c6eb50a89c84a87e1",
+  "cohorts": [
+    {
+      "percent": 5,
+      "max_training_rows": 1,
+      "codes": 133,
+      "rows": 199
+    },
+    {
+      "percent": 10,
+      "max_training_rows": 2,
+      "codes": 176,
+      "rows": 263
+    },
+    {
+      "percent": 25,
+      "max_training_rows": 9,
+      "codes": 385,
+      "rows": 753
+    },
+    {
+      "percent": 50,
+      "max_training_rows": 42,
+      "codes": 749,
+      "rows": 2663
+    },
+    {
+      "percent": 100,
+      "codes": 1493,
+      "rows": 75536
+    }
+  ],
+  "runs": [
+    {
+      "id": "cod-p20/floor-0_synthetic-0.3_pretrain-4",
+      "floor": 0.0,
+      "pretraining": 4.0,
+      "synthesis": 0.3,
+      "correct": [
+        14,
+        34,
+        331,
+        1696,
+        67551
+      ]
+    },
+    {
+      "id": "cod-p20/floor-0_synthetic-0.3_pretrain-48",
+      "floor": 0.0,
+      "pretraining": 48.0,
+      "synthesis": 0.3,
+      "correct": [
+        15,
+        34,
+        340,
+        1719,
+        66150
+      ]
+    },
+    {
+      "id": "cod-p20/floor-0_synthetic-0.6_pretrain-4",
+      "floor": 0.0,
+      "pretraining": 4.0,
+      "synthesis": 0.6,
+      "correct": [
+        15,
+        35,
+        338,
+        1699,
+        66253
+      ]
+    },
+    {
+      "id": "cod-p20/floor-0_synthetic-0.6_pretrain-48",
+      "floor": 0.0,
+      "pretraining": 48.0,
+      "synthesis": 0.6,
+      "correct": [
+        15,
+        35,
+        333,
+        1690,
+        66491
+      ]
+    },
+    {
+      "id": "cod-p20/floor-450_synthetic-0.3_pretrain-4",
+      "floor": 450.0,
+      "pretraining": 4.0,
+      "synthesis": 0.3,
+      "correct": [
+        16,
+        36,
+        361,
+        1732,
+        66936
+      ]
+    },
+    {
+      "id": "cod-p20/floor-450_synthetic-0.3_pretrain-48",
+      "floor": 450.0,
+      "pretraining": 48.0,
+      "synthesis": 0.3,
+      "correct": [
+        18,
+        36,
+        336,
+        1712,
+        66093
+      ]
+    },
+    {
+      "id": "cod-p20/floor-450_synthetic-0.6_pretrain-4",
+      "floor": 450.0,
+      "pretraining": 4.0,
+      "synthesis": 0.6,
+      "correct": [
+        18,
+        40,
+        234,
+        1624,
+        65638
+      ]
+    },
+    {
+      "id": "cod-p20/floor-450_synthetic-0.6_pretrain-48",
+      "floor": 450.0,
+      "pretraining": 48.0,
+      "synthesis": 0.6,
+      "correct": [
+        16,
+        36,
+        341,
+        1618,
+        66218
+      ]
+    }
+  ]
+}

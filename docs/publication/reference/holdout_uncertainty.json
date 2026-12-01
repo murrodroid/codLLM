@@ -1,0 +1,5054 @@
+{
+  "arms": [
+    "enhanced"
+  ],
+  "config": {
+    "coverages": [
+      1.0,
+      0.99,
+      0.98,
+      0.97,
+      0.96,
+      0.95,
+      0.94,
+      0.9299999999999999,
+      0.92,
+      0.91,
+      0.9,
+      0.89,
+      0.88,
+      0.87,
+      0.86,
+      0.85,
+      0.84,
+      0.83,
+      0.8200000000000001,
+      0.81,
+      0.8,
+      0.79,
+      0.78,
+      0.77,
+      0.76,
+      0.75,
+      0.74,
+      0.73,
+      0.72,
+      0.71,
+      0.7,
+      0.69,
+      0.6799999999999999,
+      0.6699999999999999,
+      0.6599999999999999,
+      0.65,
+      0.64,
+      0.63,
+      0.62,
+      0.61,
+      0.6,
+      0.5900000000000001,
+      0.5800000000000001,
+      0.5700000000000001,
+      0.56,
+      0.55,
+      0.54,
+      0.53,
+      0.52,
+      0.51,
+      0.5,
+      0.49,
+      0.48,
+      0.47,
+      0.45999999999999996,
+      0.44999999999999996,
+      0.43999999999999995,
+      0.43000000000000005,
+      0.42000000000000004,
+      0.41000000000000003,
+      0.4,
+      0.39,
+      0.38,
+      0.37,
+      0.36,
+      0.35,
+      0.33999999999999997,
+      0.32999999999999996,
+      0.31999999999999995,
+      0.31000000000000005,
+      0.30000000000000004,
+      0.29000000000000004,
+      0.28,
+      0.27,
+      0.26,
+      0.25,
+      0.24,
+      0.22999999999999998,
+      0.21999999999999997,
+      0.20999999999999996,
+      0.19999999999999996,
+      0.18999999999999995,
+      0.18000000000000005,
+      0.17000000000000004,
+      0.16000000000000003,
+      0.15000000000000002,
+      0.14,
+      0.13,
+      0.12,
+      0.10999999999999999,
+      0.09999999999999998,
+      0.08999999999999997,
+      0.07999999999999996,
+      0.06999999999999995,
+      0.06000000000000005,
+      0.050000000000000044
+    ],
+    "evidence": "/work3/s234805/codllm/analysis/holdout-uncertainty-calibrated-20261025/source/docs/publication/reference/source_transfer_pilot_results.json"
+  },
+  "gpu": "NVIDIA H100 PCIe",
+  "interactive_job": "29814643",
+  "memoization": "Identical processed input strings scored once by deterministic per-record greedy inference; all original rows restored before metrics.",
+  "method": "Validation-fitted temperature applied to token logits; existing signals and coverage ranking; published block micro F1.",
+  "metric": "block_micro_f1",
+  "pipeline": "codllm.uncertainty.end_of_training.run_end_of_training_uncertainty",
+  "runner_sha256": "6dbfb5b2a8a634219a42f52650435934fede0a02dcbbe6fb1f77405b3c294035",
+  "runs": [
+    {
+      "archive": "belgium",
+      "arm": "enhanced",
+      "checkpoint": "/work3/s234805/codllm/checkpoints/publication-v1/source-comparison/selected/belgium/run-29760677_3/finetune/checkpoint-609753",
+      "curves": {
+        "first_token_entropy": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 42037,
+            "remaining_block_micro_f1_percent": 76.73818887837905
+          },
+          {
+            "marked_uncertain_percent": 1.0014986797345249,
+            "n_remaining": 41616,
+            "remaining_block_micro_f1_percent": 77.3296975205777
+          },
+          {
+            "marked_uncertain_percent": 2.0006185027475754,
+            "n_remaining": 41196,
+            "remaining_block_micro_f1_percent": 77.99769803099437
+          },
+          {
+            "marked_uncertain_percent": 3.0021171824821002,
+            "n_remaining": 40775,
+            "remaining_block_micro_f1_percent": 78.54521118070878
+          },
+          {
+            "marked_uncertain_percent": 4.001237005495161,
+            "n_remaining": 40355,
+            "remaining_block_micro_f1_percent": 78.99361702127659
+          },
+          {
+            "marked_uncertain_percent": 5.000356828508224,
+            "n_remaining": 39935,
+            "remaining_block_micro_f1_percent": 79.29605056660137
+          },
+          {
+            "marked_uncertain_percent": 6.001855508242738,
+            "n_remaining": 39514,
+            "remaining_block_micro_f1_percent": 79.51525834526826
+          },
+          {
+            "marked_uncertain_percent": 7.000975331255798,
+            "n_remaining": 39094,
+            "remaining_block_micro_f1_percent": 79.54703598123498
+          },
+          {
+            "marked_uncertain_percent": 8.00009515426886,
+            "n_remaining": 38674,
+            "remaining_block_micro_f1_percent": 79.84049724640661
+          },
+          {
+            "marked_uncertain_percent": 9.001593834003375,
+            "n_remaining": 38253,
+            "remaining_block_micro_f1_percent": 79.92871619260605
+          },
+          {
+            "marked_uncertain_percent": 10.000713657016435,
+            "n_remaining": 37833,
+            "remaining_block_micro_f1_percent": 80.09549033813556
+          },
+          {
+            "marked_uncertain_percent": 11.002212336750961,
+            "n_remaining": 37412,
+            "remaining_block_micro_f1_percent": 80.16861328856304
+          },
+          {
+            "marked_uncertain_percent": 12.001332159764022,
+            "n_remaining": 36992,
+            "remaining_block_micro_f1_percent": 80.3154651879236
+          },
+          {
+            "marked_uncertain_percent": 13.000451982777072,
+            "n_remaining": 36572,
+            "remaining_block_micro_f1_percent": 80.49460906280629
+          },
+          {
+            "marked_uncertain_percent": 14.001950662511597,
+            "n_remaining": 36151,
+            "remaining_block_micro_f1_percent": 80.7218422603038
+          },
+          {
+            "marked_uncertain_percent": 15.001070485524659,
+            "n_remaining": 35731,
+            "remaining_block_micro_f1_percent": 80.78752090301003
+          },
+          {
+            "marked_uncertain_percent": 16.00019030853772,
+            "n_remaining": 35311,
+            "remaining_block_micro_f1_percent": 81.16998908790887
+          },
+          {
+            "marked_uncertain_percent": 17.001688988272235,
+            "n_remaining": 34890,
+            "remaining_block_micro_f1_percent": 81.65268194819102
+          },
+          {
+            "marked_uncertain_percent": 18.000808811285296,
+            "n_remaining": 34470,
+            "remaining_block_micro_f1_percent": 81.97751322751323
+          },
+          {
+            "marked_uncertain_percent": 19.00230749101982,
+            "n_remaining": 34049,
+            "remaining_block_micro_f1_percent": 82.41555094952663
+          },
+          {
+            "marked_uncertain_percent": 20.00142731403287,
+            "n_remaining": 33629,
+            "remaining_block_micro_f1_percent": 82.7311984266108
+          },
+          {
+            "marked_uncertain_percent": 21.000547137045935,
+            "n_remaining": 33209,
+            "remaining_block_micro_f1_percent": 83.22457147829113
+          },
+          {
+            "marked_uncertain_percent": 22.00204581678046,
+            "n_remaining": 32788,
+            "remaining_block_micro_f1_percent": 83.53495517052924
+          },
+          {
+            "marked_uncertain_percent": 23.00116563979352,
+            "n_remaining": 32368,
+            "remaining_block_micro_f1_percent": 84.1800189209076
+          },
+          {
+            "marked_uncertain_percent": 24.00028546280657,
+            "n_remaining": 31948,
+            "remaining_block_micro_f1_percent": 84.44750535659628
+          },
+          {
+            "marked_uncertain_percent": 25.001784142541094,
+            "n_remaining": 31527,
+            "remaining_block_micro_f1_percent": 84.68022894114719
+          },
+          {
+            "marked_uncertain_percent": 26.000903965554155,
+            "n_remaining": 31107,
+            "remaining_block_micro_f1_percent": 85.19977846348604
+          },
+          {
+            "marked_uncertain_percent": 27.00002378856722,
+            "n_remaining": 30687,
+            "remaining_block_micro_f1_percent": 85.98705605821554
+          },
+          {
+            "marked_uncertain_percent": 28.001522468301733,
+            "n_remaining": 30266,
+            "remaining_block_micro_f1_percent": 86.33029926003536
+          },
+          {
+            "marked_uncertain_percent": 29.000642291314794,
+            "n_remaining": 29846,
+            "remaining_block_micro_f1_percent": 86.24819361161403
+          },
+          {
+            "marked_uncertain_percent": 30.002140971049318,
+            "n_remaining": 29425,
+            "remaining_block_micro_f1_percent": 86.23856302761723
+          },
+          {
+            "marked_uncertain_percent": 31.001260794062368,
+            "n_remaining": 29005,
+            "remaining_block_micro_f1_percent": 86.04098654861812
+          },
+          {
+            "marked_uncertain_percent": 32.00038061707543,
+            "n_remaining": 28585,
+            "remaining_block_micro_f1_percent": 85.83765411760626
+          },
+          {
+            "marked_uncertain_percent": 33.00187929680995,
+            "n_remaining": 28164,
+            "remaining_block_micro_f1_percent": 86.29822952669818
+          },
+          {
+            "marked_uncertain_percent": 34.000999119823014,
+            "n_remaining": 27744,
+            "remaining_block_micro_f1_percent": 86.7794418704881
+          },
+          {
+            "marked_uncertain_percent": 35.00011894283608,
+            "n_remaining": 27324,
+            "remaining_block_micro_f1_percent": 87.10389491927391
+          },
+          {
+            "marked_uncertain_percent": 36.00161762257059,
+            "n_remaining": 26903,
+            "remaining_block_micro_f1_percent": 87.11233120641046
+          },
+          {
+            "marked_uncertain_percent": 37.00073744558365,
+            "n_remaining": 26483,
+            "remaining_block_micro_f1_percent": 87.06387951670969
+          },
+          {
+            "marked_uncertain_percent": 38.00223612531817,
+            "n_remaining": 26062,
+            "remaining_block_micro_f1_percent": 87.09461142079958
+          },
+          {
+            "marked_uncertain_percent": 39.00135594833123,
+            "n_remaining": 25642,
+            "remaining_block_micro_f1_percent": 86.91030159070111
+          },
+          {
+            "marked_uncertain_percent": 40.00047577134429,
+            "n_remaining": 25222,
+            "remaining_block_micro_f1_percent": 87.24802978099876
+          },
+          {
+            "marked_uncertain_percent": 41.001974451078816,
+            "n_remaining": 24801,
+            "remaining_block_micro_f1_percent": 87.32655321719866
+          },
+          {
+            "marked_uncertain_percent": 42.00109427409188,
+            "n_remaining": 24381,
+            "remaining_block_micro_f1_percent": 87.33917889043677
+          },
+          {
+            "marked_uncertain_percent": 43.00021409710493,
+            "n_remaining": 23961,
+            "remaining_block_micro_f1_percent": 87.26052242073006
+          },
+          {
+            "marked_uncertain_percent": 44.001712776839454,
+            "n_remaining": 23540,
+            "remaining_block_micro_f1_percent": 87.33978439860792
+          },
+          {
+            "marked_uncertain_percent": 45.000832599852515,
+            "n_remaining": 23120,
+            "remaining_block_micro_f1_percent": 87.36873946674734
+          },
+          {
+            "marked_uncertain_percent": 46.002331279587025,
+            "n_remaining": 22699,
+            "remaining_block_micro_f1_percent": 87.18061577059355
+          },
+          {
+            "marked_uncertain_percent": 47.001451102600086,
+            "n_remaining": 22279,
+            "remaining_block_micro_f1_percent": 87.35116711886451
+          },
+          {
+            "marked_uncertain_percent": 48.000570925613154,
+            "n_remaining": 21859,
+            "remaining_block_micro_f1_percent": 88.0422361384102
+          },
+          {
+            "marked_uncertain_percent": 49.002069605347664,
+            "n_remaining": 21438,
+            "remaining_block_micro_f1_percent": 88.547590192971
+          },
+          {
+            "marked_uncertain_percent": 50.00118942836074,
+            "n_remaining": 21018,
+            "remaining_block_micro_f1_percent": 89.05106018826662
+          },
+          {
+            "marked_uncertain_percent": 51.000309251373785,
+            "n_remaining": 20598,
+            "remaining_block_micro_f1_percent": 88.93201057559365
+          },
+          {
+            "marked_uncertain_percent": 52.00180793110831,
+            "n_remaining": 20177,
+            "remaining_block_micro_f1_percent": 88.86082218920257
+          },
+          {
+            "marked_uncertain_percent": 53.00092775412138,
+            "n_remaining": 19757,
+            "remaining_block_micro_f1_percent": 88.78828498444574
+          },
+          {
+            "marked_uncertain_percent": 54.00004757713444,
+            "n_remaining": 19337,
+            "remaining_block_micro_f1_percent": 88.77403349183378
+          },
+          {
+            "marked_uncertain_percent": 55.00154625686895,
+            "n_remaining": 18916,
+            "remaining_block_micro_f1_percent": 89.17419559359645
+          },
+          {
+            "marked_uncertain_percent": 56.00066607988201,
+            "n_remaining": 18496,
+            "remaining_block_micro_f1_percent": 89.03839399097566
+          },
+          {
+            "marked_uncertain_percent": 57.00216475961653,
+            "n_remaining": 18075,
+            "remaining_block_micro_f1_percent": 89.04249730417231
+          },
+          {
+            "marked_uncertain_percent": 58.00128458262959,
+            "n_remaining": 17655,
+            "remaining_block_micro_f1_percent": 88.91468040536715
+          },
+          {
+            "marked_uncertain_percent": 59.00040440564265,
+            "n_remaining": 17235,
+            "remaining_block_micro_f1_percent": 88.73165922403295
+          },
+          {
+            "marked_uncertain_percent": 60.001903085377165,
+            "n_remaining": 16814,
+            "remaining_block_micro_f1_percent": 89.75891078807336
+          },
+          {
+            "marked_uncertain_percent": 61.001022908390226,
+            "n_remaining": 16394,
+            "remaining_block_micro_f1_percent": 89.54541296990762
+          },
+          {
+            "marked_uncertain_percent": 62.00014273140329,
+            "n_remaining": 15974,
+            "remaining_block_micro_f1_percent": 90.5813880718443
+          },
+          {
+            "marked_uncertain_percent": 63.00164141113781,
+            "n_remaining": 15553,
+            "remaining_block_micro_f1_percent": 91.49633629001157
+          },
+          {
+            "marked_uncertain_percent": 64.00076123415086,
+            "n_remaining": 15133,
+            "remaining_block_micro_f1_percent": 92.15880565464393
+          },
+          {
+            "marked_uncertain_percent": 65.00225991388538,
+            "n_remaining": 14712,
+            "remaining_block_micro_f1_percent": 91.96847183529252
+          },
+          {
+            "marked_uncertain_percent": 66.00137973689844,
+            "n_remaining": 14292,
+            "remaining_block_micro_f1_percent": 91.7325313002728
+          },
+          {
+            "marked_uncertain_percent": 67.0004995599115,
+            "n_remaining": 13872,
+            "remaining_block_micro_f1_percent": 91.4967211933415
+          },
+          {
+            "marked_uncertain_percent": 68.00199823964603,
+            "n_remaining": 13451,
+            "remaining_block_micro_f1_percent": 91.39013786184088
+          },
+          {
+            "marked_uncertain_percent": 69.00111806265909,
+            "n_remaining": 13031,
+            "remaining_block_micro_f1_percent": 92.03329369797859
+          },
+          {
+            "marked_uncertain_percent": 70.00023788567215,
+            "n_remaining": 12611,
+            "remaining_block_micro_f1_percent": 91.76806309698387
+          },
+          {
+            "marked_uncertain_percent": 71.00173656540667,
+            "n_remaining": 12190,
+            "remaining_block_micro_f1_percent": 91.48386567714954
+          },
+          {
+            "marked_uncertain_percent": 72.00085638841973,
+            "n_remaining": 11770,
+            "remaining_block_micro_f1_percent": 91.18009257293303
+          },
+          {
+            "marked_uncertain_percent": 73.00235506815424,
+            "n_remaining": 11349,
+            "remaining_block_micro_f1_percent": 90.87065662571014
+          },
+          {
+            "marked_uncertain_percent": 74.0014748911673,
+            "n_remaining": 10929,
+            "remaining_block_micro_f1_percent": 90.51996158595142
+          },
+          {
+            "marked_uncertain_percent": 75.00059471418037,
+            "n_remaining": 10509,
+            "remaining_block_micro_f1_percent": 91.72968088647929
+          },
+          {
+            "marked_uncertain_percent": 76.00209339391488,
+            "n_remaining": 10088,
+            "remaining_block_micro_f1_percent": 91.81529924692826
+          },
+          {
+            "marked_uncertain_percent": 77.00121321692794,
+            "n_remaining": 9668,
+            "remaining_block_micro_f1_percent": 91.56713716974303
+          },
+          {
+            "marked_uncertain_percent": 78.00033303994101,
+            "n_remaining": 9248,
+            "remaining_block_micro_f1_percent": 91.8162162162162
+          },
+          {
+            "marked_uncertain_percent": 79.00183171967552,
+            "n_remaining": 8827,
+            "remaining_block_micro_f1_percent": 91.42598255748102
+          },
+          {
+            "marked_uncertain_percent": 80.00095154268858,
+            "n_remaining": 8407,
+            "remaining_block_micro_f1_percent": 90.9977405161137
+          },
+          {
+            "marked_uncertain_percent": 81.00007136570164,
+            "n_remaining": 7987,
+            "remaining_block_micro_f1_percent": 90.52447114782827
+          },
+          {
+            "marked_uncertain_percent": 82.00157004543617,
+            "n_remaining": 7566,
+            "remaining_block_micro_f1_percent": 90.8406026962728
+          },
+          {
+            "marked_uncertain_percent": 83.00068986844921,
+            "n_remaining": 7146,
+            "remaining_block_micro_f1_percent": 90.3162608452281
+          },
+          {
+            "marked_uncertain_percent": 84.00218854818374,
+            "n_remaining": 6725,
+            "remaining_block_micro_f1_percent": 90.17100371747212
+          },
+          {
+            "marked_uncertain_percent": 85.0013083711968,
+            "n_remaining": 6305,
+            "remaining_block_micro_f1_percent": 89.51625693893735
+          },
+          {
+            "marked_uncertain_percent": 86.00042819420986,
+            "n_remaining": 5885,
+            "remaining_block_micro_f1_percent": 91.48683092608326
+          },
+          {
+            "marked_uncertain_percent": 87.00192687394438,
+            "n_remaining": 5464,
+            "remaining_block_micro_f1_percent": 90.83089311859445
+          },
+          {
+            "marked_uncertain_percent": 88.00104669695745,
+            "n_remaining": 5044,
+            "remaining_block_micro_f1_percent": 90.5035685963521
+          },
+          {
+            "marked_uncertain_percent": 89.0001665199705,
+            "n_remaining": 4624,
+            "remaining_block_micro_f1_percent": 90.48442906574394
+          },
+          {
+            "marked_uncertain_percent": 90.00166519970503,
+            "n_remaining": 4203,
+            "remaining_block_micro_f1_percent": 89.91196764216036
+          },
+          {
+            "marked_uncertain_percent": 91.00078502271808,
+            "n_remaining": 3783,
+            "remaining_block_micro_f1_percent": 89.18847475548507
+          },
+          {
+            "marked_uncertain_percent": 92.0022837024526,
+            "n_remaining": 3362,
+            "remaining_block_micro_f1_percent": 94.37834622248661
+          },
+          {
+            "marked_uncertain_percent": 93.00140352546566,
+            "n_remaining": 2942,
+            "remaining_block_micro_f1_percent": 93.57579877634262
+          },
+          {
+            "marked_uncertain_percent": 94.00052334847872,
+            "n_remaining": 2522,
+            "remaining_block_micro_f1_percent": 92.50594766058684
+          },
+          {
+            "marked_uncertain_percent": 95.00202202821325,
+            "n_remaining": 2101,
+            "remaining_block_micro_f1_percent": 91.52784388386482
+          }
+        ],
+        "mean_entropy": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 42037,
+            "remaining_block_micro_f1_percent": 76.73818887837905
+          },
+          {
+            "marked_uncertain_percent": 1.0014986797345249,
+            "n_remaining": 41616,
+            "remaining_block_micro_f1_percent": 77.22627003668158
+          },
+          {
+            "marked_uncertain_percent": 2.0006185027475754,
+            "n_remaining": 41196,
+            "remaining_block_micro_f1_percent": 77.80147895335607
+          },
+          {
+            "marked_uncertain_percent": 3.0021171824821002,
+            "n_remaining": 40775,
+            "remaining_block_micro_f1_percent": 78.48096056300349
+          },
+          {
+            "marked_uncertain_percent": 4.001237005495161,
+            "n_remaining": 40355,
+            "remaining_block_micro_f1_percent": 79.0427150868269
+          },
+          {
+            "marked_uncertain_percent": 5.000356828508224,
+            "n_remaining": 39935,
+            "remaining_block_micro_f1_percent": 79.39956297305
+          },
+          {
+            "marked_uncertain_percent": 6.001855508242738,
+            "n_remaining": 39514,
+            "remaining_block_micro_f1_percent": 79.8575081034243
+          },
+          {
+            "marked_uncertain_percent": 7.000975331255798,
+            "n_remaining": 39094,
+            "remaining_block_micro_f1_percent": 79.9809538238445
+          },
+          {
+            "marked_uncertain_percent": 8.00009515426886,
+            "n_remaining": 38674,
+            "remaining_block_micro_f1_percent": 79.79730689003681
+          },
+          {
+            "marked_uncertain_percent": 9.001593834003375,
+            "n_remaining": 38253,
+            "remaining_block_micro_f1_percent": 79.60980986497658
+          },
+          {
+            "marked_uncertain_percent": 10.000713657016435,
+            "n_remaining": 37833,
+            "remaining_block_micro_f1_percent": 79.83495037359208
+          },
+          {
+            "marked_uncertain_percent": 11.002212336750961,
+            "n_remaining": 37412,
+            "remaining_block_micro_f1_percent": 80.40367967814117
+          },
+          {
+            "marked_uncertain_percent": 12.001332159764022,
+            "n_remaining": 36992,
+            "remaining_block_micro_f1_percent": 80.73516436927802
+          },
+          {
+            "marked_uncertain_percent": 13.000451982777072,
+            "n_remaining": 36572,
+            "remaining_block_micro_f1_percent": 81.1879114998953
+          },
+          {
+            "marked_uncertain_percent": 14.001950662511597,
+            "n_remaining": 36151,
+            "remaining_block_micro_f1_percent": 81.73886314196538
+          },
+          {
+            "marked_uncertain_percent": 15.001070485524659,
+            "n_remaining": 35731,
+            "remaining_block_micro_f1_percent": 82.38396624472574
+          },
+          {
+            "marked_uncertain_percent": 16.00019030853772,
+            "n_remaining": 35311,
+            "remaining_block_micro_f1_percent": 82.74249528100833
+          },
+          {
+            "marked_uncertain_percent": 17.001688988272235,
+            "n_remaining": 34890,
+            "remaining_block_micro_f1_percent": 83.08561236623068
+          },
+          {
+            "marked_uncertain_percent": 18.000808811285296,
+            "n_remaining": 34470,
+            "remaining_block_micro_f1_percent": 83.76423747606087
+          },
+          {
+            "marked_uncertain_percent": 19.00230749101982,
+            "n_remaining": 34049,
+            "remaining_block_micro_f1_percent": 84.15304749086714
+          },
+          {
+            "marked_uncertain_percent": 20.00142731403287,
+            "n_remaining": 33629,
+            "remaining_block_micro_f1_percent": 84.5399077594429
+          },
+          {
+            "marked_uncertain_percent": 21.000547137045935,
+            "n_remaining": 33209,
+            "remaining_block_micro_f1_percent": 84.94808535593852
+          },
+          {
+            "marked_uncertain_percent": 22.00204581678046,
+            "n_remaining": 32788,
+            "remaining_block_micro_f1_percent": 85.12757871878394
+          },
+          {
+            "marked_uncertain_percent": 23.00116563979352,
+            "n_remaining": 32368,
+            "remaining_block_micro_f1_percent": 85.59621869644535
+          },
+          {
+            "marked_uncertain_percent": 24.00028546280657,
+            "n_remaining": 31948,
+            "remaining_block_micro_f1_percent": 85.81792618629174
+          },
+          {
+            "marked_uncertain_percent": 25.001784142541094,
+            "n_remaining": 31527,
+            "remaining_block_micro_f1_percent": 86.21687437329895
+          },
+          {
+            "marked_uncertain_percent": 26.000903965554155,
+            "n_remaining": 31107,
+            "remaining_block_micro_f1_percent": 86.58815975718308
+          },
+          {
+            "marked_uncertain_percent": 27.00002378856722,
+            "n_remaining": 30687,
+            "remaining_block_micro_f1_percent": 86.84371048129138
+          },
+          {
+            "marked_uncertain_percent": 28.001522468301733,
+            "n_remaining": 30266,
+            "remaining_block_micro_f1_percent": 86.73706441393875
+          },
+          {
+            "marked_uncertain_percent": 29.000642291314794,
+            "n_remaining": 29846,
+            "remaining_block_micro_f1_percent": 86.56684491978609
+          },
+          {
+            "marked_uncertain_percent": 30.002140971049318,
+            "n_remaining": 29425,
+            "remaining_block_micro_f1_percent": 86.75162223438355
+          },
+          {
+            "marked_uncertain_percent": 31.001260794062368,
+            "n_remaining": 29005,
+            "remaining_block_micro_f1_percent": 86.90736630311547
+          },
+          {
+            "marked_uncertain_percent": 32.00038061707543,
+            "n_remaining": 28585,
+            "remaining_block_micro_f1_percent": 87.18057712744218
+          },
+          {
+            "marked_uncertain_percent": 33.00187929680995,
+            "n_remaining": 28164,
+            "remaining_block_micro_f1_percent": 87.15411705517356
+          },
+          {
+            "marked_uncertain_percent": 34.000999119823014,
+            "n_remaining": 27744,
+            "remaining_block_micro_f1_percent": 87.14651630537553
+          },
+          {
+            "marked_uncertain_percent": 35.00011894283608,
+            "n_remaining": 27324,
+            "remaining_block_micro_f1_percent": 87.37131575236215
+          },
+          {
+            "marked_uncertain_percent": 36.00161762257059,
+            "n_remaining": 26903,
+            "remaining_block_micro_f1_percent": 87.47261501692891
+          },
+          {
+            "marked_uncertain_percent": 37.00073744558365,
+            "n_remaining": 26483,
+            "remaining_block_micro_f1_percent": 87.74188760459378
+          },
+          {
+            "marked_uncertain_percent": 38.00223612531817,
+            "n_remaining": 26062,
+            "remaining_block_micro_f1_percent": 88.61080610351748
+          },
+          {
+            "marked_uncertain_percent": 39.00135594833123,
+            "n_remaining": 25642,
+            "remaining_block_micro_f1_percent": 88.7249410946734
+          },
+          {
+            "marked_uncertain_percent": 40.00047577134429,
+            "n_remaining": 25222,
+            "remaining_block_micro_f1_percent": 89.00167868075442
+          },
+          {
+            "marked_uncertain_percent": 41.001974451078816,
+            "n_remaining": 24801,
+            "remaining_block_micro_f1_percent": 88.96304933456636
+          },
+          {
+            "marked_uncertain_percent": 42.00109427409188,
+            "n_remaining": 24381,
+            "remaining_block_micro_f1_percent": 89.14547762355157
+          },
+          {
+            "marked_uncertain_percent": 43.00021409710493,
+            "n_remaining": 23961,
+            "remaining_block_micro_f1_percent": 89.58576429404901
+          },
+          {
+            "marked_uncertain_percent": 44.001712776839454,
+            "n_remaining": 23540,
+            "remaining_block_micro_f1_percent": 89.45872571477051
+          },
+          {
+            "marked_uncertain_percent": 45.000832599852515,
+            "n_remaining": 23120,
+            "remaining_block_micro_f1_percent": 89.26751317266995
+          },
+          {
+            "marked_uncertain_percent": 46.002331279587025,
+            "n_remaining": 22699,
+            "remaining_block_micro_f1_percent": 89.3454161534401
+          },
+          {
+            "marked_uncertain_percent": 47.001451102600086,
+            "n_remaining": 22279,
+            "remaining_block_micro_f1_percent": 89.23104507048566
+          },
+          {
+            "marked_uncertain_percent": 48.000570925613154,
+            "n_remaining": 21859,
+            "remaining_block_micro_f1_percent": 89.17721229841472
+          },
+          {
+            "marked_uncertain_percent": 49.002069605347664,
+            "n_remaining": 21438,
+            "remaining_block_micro_f1_percent": 89.06744922675611
+          },
+          {
+            "marked_uncertain_percent": 50.00118942836074,
+            "n_remaining": 21018,
+            "remaining_block_micro_f1_percent": 88.99671756814612
+          },
+          {
+            "marked_uncertain_percent": 51.000309251373785,
+            "n_remaining": 20598,
+            "remaining_block_micro_f1_percent": 89.4368932038835
+          },
+          {
+            "marked_uncertain_percent": 52.00180793110831,
+            "n_remaining": 20177,
+            "remaining_block_micro_f1_percent": 89.88552455523069
+          },
+          {
+            "marked_uncertain_percent": 53.00092775412138,
+            "n_remaining": 19757,
+            "remaining_block_micro_f1_percent": 90.42461663039629
+          },
+          {
+            "marked_uncertain_percent": 54.00004757713444,
+            "n_remaining": 19337,
+            "remaining_block_micro_f1_percent": 90.26319871761726
+          },
+          {
+            "marked_uncertain_percent": 55.00154625686895,
+            "n_remaining": 18916,
+            "remaining_block_micro_f1_percent": 90.15990485000661
+          },
+          {
+            "marked_uncertain_percent": 56.00066607988201,
+            "n_remaining": 18496,
+            "remaining_block_micro_f1_percent": 90.01756994188402
+          },
+          {
+            "marked_uncertain_percent": 57.00216475961653,
+            "n_remaining": 18075,
+            "remaining_block_micro_f1_percent": 89.78508007634221
+          },
+          {
+            "marked_uncertain_percent": 58.00128458262959,
+            "n_remaining": 17655,
+            "remaining_block_micro_f1_percent": 89.5704131622915
+          },
+          {
+            "marked_uncertain_percent": 59.00040440564265,
+            "n_remaining": 17235,
+            "remaining_block_micro_f1_percent": 89.41490441795028
+          },
+          {
+            "marked_uncertain_percent": 60.001903085377165,
+            "n_remaining": 16814,
+            "remaining_block_micro_f1_percent": 89.73268710415985
+          },
+          {
+            "marked_uncertain_percent": 61.001022908390226,
+            "n_remaining": 16394,
+            "remaining_block_micro_f1_percent": 91.35433503095362
+          },
+          {
+            "marked_uncertain_percent": 62.00014273140329,
+            "n_remaining": 15974,
+            "remaining_block_micro_f1_percent": 91.36490250696379
+          },
+          {
+            "marked_uncertain_percent": 63.00164141113781,
+            "n_remaining": 15553,
+            "remaining_block_micro_f1_percent": 91.16975794786075
+          },
+          {
+            "marked_uncertain_percent": 64.00076123415086,
+            "n_remaining": 15133,
+            "remaining_block_micro_f1_percent": 91.9752882487033
+          },
+          {
+            "marked_uncertain_percent": 65.00225991388538,
+            "n_remaining": 14712,
+            "remaining_block_micro_f1_percent": 92.61827079934747
+          },
+          {
+            "marked_uncertain_percent": 66.00137973689844,
+            "n_remaining": 14292,
+            "remaining_block_micro_f1_percent": 92.40134340890009
+          },
+          {
+            "marked_uncertain_percent": 67.0004995599115,
+            "n_remaining": 13872,
+            "remaining_block_micro_f1_percent": 92.25057670126874
+          },
+          {
+            "marked_uncertain_percent": 68.00199823964603,
+            "n_remaining": 13451,
+            "remaining_block_micro_f1_percent": 92.11211062374545
+          },
+          {
+            "marked_uncertain_percent": 69.00111806265909,
+            "n_remaining": 13031,
+            "remaining_block_micro_f1_percent": 91.85787736935002
+          },
+          {
+            "marked_uncertain_percent": 70.00023788567215,
+            "n_remaining": 12611,
+            "remaining_block_micro_f1_percent": 91.61049877091429
+          },
+          {
+            "marked_uncertain_percent": 71.00173656540667,
+            "n_remaining": 12190,
+            "remaining_block_micro_f1_percent": 91.32075471698113
+          },
+          {
+            "marked_uncertain_percent": 72.00085638841973,
+            "n_remaining": 11770,
+            "remaining_block_micro_f1_percent": 91.01104502973662
+          },
+          {
+            "marked_uncertain_percent": 73.00235506815424,
+            "n_remaining": 11349,
+            "remaining_block_micro_f1_percent": 90.67759273944841
+          },
+          {
+            "marked_uncertain_percent": 74.0014748911673,
+            "n_remaining": 10929,
+            "remaining_block_micro_f1_percent": 90.3193338823314
+          },
+          {
+            "marked_uncertain_percent": 75.00059471418037,
+            "n_remaining": 10509,
+            "remaining_block_micro_f1_percent": 90.25597107241413
+          },
+          {
+            "marked_uncertain_percent": 76.00209339391488,
+            "n_remaining": 10088,
+            "remaining_block_micro_f1_percent": 89.85923869944489
+          },
+          {
+            "marked_uncertain_percent": 77.00121321692794,
+            "n_remaining": 9668,
+            "remaining_block_micro_f1_percent": 89.61522548613983
+          },
+          {
+            "marked_uncertain_percent": 78.00033303994101,
+            "n_remaining": 9248,
+            "remaining_block_micro_f1_percent": 91.3386678200692
+          },
+          {
+            "marked_uncertain_percent": 79.00183171967552,
+            "n_remaining": 8827,
+            "remaining_block_micro_f1_percent": 91.34473773649032
+          },
+          {
+            "marked_uncertain_percent": 80.00095154268858,
+            "n_remaining": 8407,
+            "remaining_block_micro_f1_percent": 90.91233495896277
+          },
+          {
+            "marked_uncertain_percent": 81.00007136570164,
+            "n_remaining": 7987,
+            "remaining_block_micro_f1_percent": 92.46275197195443
+          },
+          {
+            "marked_uncertain_percent": 82.00157004543617,
+            "n_remaining": 7566,
+            "remaining_block_micro_f1_percent": 92.59846682527095
+          },
+          {
+            "marked_uncertain_percent": 83.00068986844921,
+            "n_remaining": 7146,
+            "remaining_block_micro_f1_percent": 92.16344808284354
+          },
+          {
+            "marked_uncertain_percent": 84.00218854818374,
+            "n_remaining": 6725,
+            "remaining_block_micro_f1_percent": 92.10408921933086
+          },
+          {
+            "marked_uncertain_percent": 85.0013083711968,
+            "n_remaining": 6305,
+            "remaining_block_micro_f1_percent": 91.68913560666138
+          },
+          {
+            "marked_uncertain_percent": 86.00042819420986,
+            "n_remaining": 5885,
+            "remaining_block_micro_f1_percent": 91.09600679694138
+          },
+          {
+            "marked_uncertain_percent": 87.00192687394438,
+            "n_remaining": 5464,
+            "remaining_block_micro_f1_percent": 90.4099560761347
+          },
+          {
+            "marked_uncertain_percent": 88.00104669695745,
+            "n_remaining": 5044,
+            "remaining_block_micro_f1_percent": 89.61141950832673
+          },
+          {
+            "marked_uncertain_percent": 89.0001665199705,
+            "n_remaining": 4624,
+            "remaining_block_micro_f1_percent": 89.05709342560554
+          },
+          {
+            "marked_uncertain_percent": 90.00166519970503,
+            "n_remaining": 4203,
+            "remaining_block_micro_f1_percent": 87.9609802522008
+          },
+          {
+            "marked_uncertain_percent": 91.00078502271808,
+            "n_remaining": 3783,
+            "remaining_block_micro_f1_percent": 86.65080623843511
+          },
+          {
+            "marked_uncertain_percent": 92.0022837024526,
+            "n_remaining": 3362,
+            "remaining_block_micro_f1_percent": 89.14336704342655
+          },
+          {
+            "marked_uncertain_percent": 93.00140352546566,
+            "n_remaining": 2942,
+            "remaining_block_micro_f1_percent": 88.06934058463631
+          },
+          {
+            "marked_uncertain_percent": 94.00052334847872,
+            "n_remaining": 2522,
+            "remaining_block_micro_f1_percent": 96.62965900079303
+          },
+          {
+            "marked_uncertain_percent": 95.00202202821325,
+            "n_remaining": 2101,
+            "remaining_block_micro_f1_percent": 100.0
+          }
+        ],
+        "mean_logprob": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 42037,
+            "remaining_block_micro_f1_percent": 76.73818887837905
+          },
+          {
+            "marked_uncertain_percent": 1.0014986797345249,
+            "n_remaining": 41616,
+            "remaining_block_micro_f1_percent": 77.08865597779074
+          },
+          {
+            "marked_uncertain_percent": 2.0006185027475754,
+            "n_remaining": 41196,
+            "remaining_block_micro_f1_percent": 77.80781269054103
+          },
+          {
+            "marked_uncertain_percent": 3.0021171824821002,
+            "n_remaining": 40775,
+            "remaining_block_micro_f1_percent": 78.53198556253663
+          },
+          {
+            "marked_uncertain_percent": 4.001237005495161,
+            "n_remaining": 40355,
+            "remaining_block_micro_f1_percent": 79.1674038611646
+          },
+          {
+            "marked_uncertain_percent": 5.000356828508224,
+            "n_remaining": 39935,
+            "remaining_block_micro_f1_percent": 79.58783327708404
+          },
+          {
+            "marked_uncertain_percent": 6.001855508242738,
+            "n_remaining": 39514,
+            "remaining_block_micro_f1_percent": 79.87567821591833
+          },
+          {
+            "marked_uncertain_percent": 7.000975331255798,
+            "n_remaining": 39094,
+            "remaining_block_micro_f1_percent": 80.33749241833463
+          },
+          {
+            "marked_uncertain_percent": 8.00009515426886,
+            "n_remaining": 38674,
+            "remaining_block_micro_f1_percent": 80.85241939913219
+          },
+          {
+            "marked_uncertain_percent": 9.001593834003375,
+            "n_remaining": 38253,
+            "remaining_block_micro_f1_percent": 81.42234314195555
+          },
+          {
+            "marked_uncertain_percent": 10.000713657016435,
+            "n_remaining": 37833,
+            "remaining_block_micro_f1_percent": 81.87992270575074
+          },
+          {
+            "marked_uncertain_percent": 11.002212336750961,
+            "n_remaining": 37412,
+            "remaining_block_micro_f1_percent": 82.41441482825545
+          },
+          {
+            "marked_uncertain_percent": 12.001332159764022,
+            "n_remaining": 36992,
+            "remaining_block_micro_f1_percent": 82.82047101027277
+          },
+          {
+            "marked_uncertain_percent": 13.000451982777072,
+            "n_remaining": 36572,
+            "remaining_block_micro_f1_percent": 83.30864841167339
+          },
+          {
+            "marked_uncertain_percent": 14.001950662511597,
+            "n_remaining": 36151,
+            "remaining_block_micro_f1_percent": 83.65987839011679
+          },
+          {
+            "marked_uncertain_percent": 15.001070485524659,
+            "n_remaining": 35731,
+            "remaining_block_micro_f1_percent": 83.8953787377856
+          },
+          {
+            "marked_uncertain_percent": 16.00019030853772,
+            "n_remaining": 35311,
+            "remaining_block_micro_f1_percent": 83.80695191140401
+          },
+          {
+            "marked_uncertain_percent": 17.001688988272235,
+            "n_remaining": 34890,
+            "remaining_block_micro_f1_percent": 83.63627259526314
+          },
+          {
+            "marked_uncertain_percent": 18.000808811285296,
+            "n_remaining": 34470,
+            "remaining_block_micro_f1_percent": 83.56708860759494
+          },
+          {
+            "marked_uncertain_percent": 19.00230749101982,
+            "n_remaining": 34049,
+            "remaining_block_micro_f1_percent": 83.97188729125024
+          },
+          {
+            "marked_uncertain_percent": 20.00142731403287,
+            "n_remaining": 33629,
+            "remaining_block_micro_f1_percent": 84.23319893355747
+          },
+          {
+            "marked_uncertain_percent": 21.000547137045935,
+            "n_remaining": 33209,
+            "remaining_block_micro_f1_percent": 84.57034383188065
+          },
+          {
+            "marked_uncertain_percent": 22.00204581678046,
+            "n_remaining": 32788,
+            "remaining_block_micro_f1_percent": 84.99297589983496
+          },
+          {
+            "marked_uncertain_percent": 23.00116563979352,
+            "n_remaining": 32368,
+            "remaining_block_micro_f1_percent": 85.0247869436863
+          },
+          {
+            "marked_uncertain_percent": 24.00028546280657,
+            "n_remaining": 31948,
+            "remaining_block_micro_f1_percent": 84.84754551090572
+          },
+          {
+            "marked_uncertain_percent": 25.001784142541094,
+            "n_remaining": 31527,
+            "remaining_block_micro_f1_percent": 84.67286521019908
+          },
+          {
+            "marked_uncertain_percent": 26.000903965554155,
+            "n_remaining": 31107,
+            "remaining_block_micro_f1_percent": 84.86807618381968
+          },
+          {
+            "marked_uncertain_percent": 27.00002378856722,
+            "n_remaining": 30687,
+            "remaining_block_micro_f1_percent": 85.09319546463638
+          },
+          {
+            "marked_uncertain_percent": 28.001522468301733,
+            "n_remaining": 30266,
+            "remaining_block_micro_f1_percent": 85.46125236266082
+          },
+          {
+            "marked_uncertain_percent": 29.000642291314794,
+            "n_remaining": 29846,
+            "remaining_block_micro_f1_percent": 85.59384221455447
+          },
+          {
+            "marked_uncertain_percent": 30.002140971049318,
+            "n_remaining": 29425,
+            "remaining_block_micro_f1_percent": 85.7549538599325
+          },
+          {
+            "marked_uncertain_percent": 31.001260794062368,
+            "n_remaining": 29005,
+            "remaining_block_micro_f1_percent": 86.00777801480119
+          },
+          {
+            "marked_uncertain_percent": 32.00038061707543,
+            "n_remaining": 28585,
+            "remaining_block_micro_f1_percent": 86.31525851197983
+          },
+          {
+            "marked_uncertain_percent": 33.00187929680995,
+            "n_remaining": 28164,
+            "remaining_block_micro_f1_percent": 86.71682650092113
+          },
+          {
+            "marked_uncertain_percent": 34.000999119823014,
+            "n_remaining": 27744,
+            "remaining_block_micro_f1_percent": 86.99968317668181
+          },
+          {
+            "marked_uncertain_percent": 35.00011894283608,
+            "n_remaining": 27324,
+            "remaining_block_micro_f1_percent": 87.18705035971223
+          },
+          {
+            "marked_uncertain_percent": 36.00161762257059,
+            "n_remaining": 26903,
+            "remaining_block_micro_f1_percent": 87.54646156110844
+          },
+          {
+            "marked_uncertain_percent": 37.00073744558365,
+            "n_remaining": 26483,
+            "remaining_block_micro_f1_percent": 87.81503150315031
+          },
+          {
+            "marked_uncertain_percent": 38.00223612531817,
+            "n_remaining": 26062,
+            "remaining_block_micro_f1_percent": 88.08428606874963
+          },
+          {
+            "marked_uncertain_percent": 39.00135594833123,
+            "n_remaining": 25642,
+            "remaining_block_micro_f1_percent": 88.12223343946572
+          },
+          {
+            "marked_uncertain_percent": 40.00047577134429,
+            "n_remaining": 25222,
+            "remaining_block_micro_f1_percent": 88.82306477093206
+          },
+          {
+            "marked_uncertain_percent": 41.001974451078816,
+            "n_remaining": 24801,
+            "remaining_block_micro_f1_percent": 89.0723886444458
+          },
+          {
+            "marked_uncertain_percent": 42.00109427409188,
+            "n_remaining": 24381,
+            "remaining_block_micro_f1_percent": 89.13412911283552
+          },
+          {
+            "marked_uncertain_percent": 43.00021409710493,
+            "n_remaining": 23961,
+            "remaining_block_micro_f1_percent": 89.78435253672258
+          },
+          {
+            "marked_uncertain_percent": 44.001712776839454,
+            "n_remaining": 23540,
+            "remaining_block_micro_f1_percent": 89.6019341293237
+          },
+          {
+            "marked_uncertain_percent": 45.000832599852515,
+            "n_remaining": 23120,
+            "remaining_block_micro_f1_percent": 89.46425100952298
+          },
+          {
+            "marked_uncertain_percent": 46.002331279587025,
+            "n_remaining": 22699,
+            "remaining_block_micro_f1_percent": 89.34007919049715
+          },
+          {
+            "marked_uncertain_percent": 47.001451102600086,
+            "n_remaining": 22279,
+            "remaining_block_micro_f1_percent": 89.2021515015688
+          },
+          {
+            "marked_uncertain_percent": 48.000570925613154,
+            "n_remaining": 21859,
+            "remaining_block_micro_f1_percent": 90.12746128192244
+          },
+          {
+            "marked_uncertain_percent": 49.002069605347664,
+            "n_remaining": 21438,
+            "remaining_block_micro_f1_percent": 90.08967043204844
+          },
+          {
+            "marked_uncertain_percent": 50.00118942836074,
+            "n_remaining": 21018,
+            "remaining_block_micro_f1_percent": 90.03444589618721
+          },
+          {
+            "marked_uncertain_percent": 51.000309251373785,
+            "n_remaining": 20598,
+            "remaining_block_micro_f1_percent": 89.94708994708994
+          },
+          {
+            "marked_uncertain_percent": 52.00180793110831,
+            "n_remaining": 20177,
+            "remaining_block_micro_f1_percent": 89.95985925962634
+          },
+          {
+            "marked_uncertain_percent": 53.00092775412138,
+            "n_remaining": 19757,
+            "remaining_block_micro_f1_percent": 90.42967761526394
+          },
+          {
+            "marked_uncertain_percent": 54.00004757713444,
+            "n_remaining": 19337,
+            "remaining_block_micro_f1_percent": 90.3172428058019
+          },
+          {
+            "marked_uncertain_percent": 55.00154625686895,
+            "n_remaining": 18916,
+            "remaining_block_micro_f1_percent": 90.1017576318224
+          },
+          {
+            "marked_uncertain_percent": 56.00066607988201,
+            "n_remaining": 18496,
+            "remaining_block_micro_f1_percent": 89.90404108663333
+          },
+          {
+            "marked_uncertain_percent": 57.00216475961653,
+            "n_remaining": 18075,
+            "remaining_block_micro_f1_percent": 89.73529167703926
+          },
+          {
+            "marked_uncertain_percent": 58.00128458262959,
+            "n_remaining": 17655,
+            "remaining_block_micro_f1_percent": 90.31801319627333
+          },
+          {
+            "marked_uncertain_percent": 59.00040440564265,
+            "n_remaining": 17235,
+            "remaining_block_micro_f1_percent": 90.17491950221914
+          },
+          {
+            "marked_uncertain_percent": 60.001903085377165,
+            "n_remaining": 16814,
+            "remaining_block_micro_f1_percent": 90.06571318129107
+          },
+          {
+            "marked_uncertain_percent": 61.001022908390226,
+            "n_remaining": 16394,
+            "remaining_block_micro_f1_percent": 90.34186209630691
+          },
+          {
+            "marked_uncertain_percent": 62.00014273140329,
+            "n_remaining": 15974,
+            "remaining_block_micro_f1_percent": 91.35864292197428
+          },
+          {
+            "marked_uncertain_percent": 63.00164141113781,
+            "n_remaining": 15553,
+            "remaining_block_micro_f1_percent": 91.356199170658
+          },
+          {
+            "marked_uncertain_percent": 64.00076123415086,
+            "n_remaining": 15133,
+            "remaining_block_micro_f1_percent": 92.09422181109386
+          },
+          {
+            "marked_uncertain_percent": 65.00225991388538,
+            "n_remaining": 14712,
+            "remaining_block_micro_f1_percent": 92.01386528920004
+          },
+          {
+            "marked_uncertain_percent": 66.00137973689844,
+            "n_remaining": 14292,
+            "remaining_block_micro_f1_percent": 91.779192611768
+          },
+          {
+            "marked_uncertain_percent": 67.0004995599115,
+            "n_remaining": 13872,
+            "remaining_block_micro_f1_percent": 92.34429065743944
+          },
+          {
+            "marked_uncertain_percent": 68.00199823964603,
+            "n_remaining": 13451,
+            "remaining_block_micro_f1_percent": 92.35744554308229
+          },
+          {
+            "marked_uncertain_percent": 69.00111806265909,
+            "n_remaining": 13031,
+            "remaining_block_micro_f1_percent": 92.11111963778681
+          },
+          {
+            "marked_uncertain_percent": 70.00023788567215,
+            "n_remaining": 12611,
+            "remaining_block_micro_f1_percent": 91.84838632939497
+          },
+          {
+            "marked_uncertain_percent": 71.00173656540667,
+            "n_remaining": 12190,
+            "remaining_block_micro_f1_percent": 91.56685808039377
+          },
+          {
+            "marked_uncertain_percent": 72.00085638841973,
+            "n_remaining": 11770,
+            "remaining_block_micro_f1_percent": 91.2659303313509
+          },
+          {
+            "marked_uncertain_percent": 73.00235506815424,
+            "n_remaining": 11349,
+            "remaining_block_micro_f1_percent": 90.95074455899199
+          },
+          {
+            "marked_uncertain_percent": 74.0014748911673,
+            "n_remaining": 10929,
+            "remaining_block_micro_f1_percent": 90.6029828895599
+          },
+          {
+            "marked_uncertain_percent": 75.00059471418037,
+            "n_remaining": 10509,
+            "remaining_block_micro_f1_percent": 90.44628413740602
+          },
+          {
+            "marked_uncertain_percent": 76.00209339391488,
+            "n_remaining": 10088,
+            "remaining_block_micro_f1_percent": 92.05987311657415
+          },
+          {
+            "marked_uncertain_percent": 77.00121321692794,
+            "n_remaining": 9668,
+            "remaining_block_micro_f1_percent": 91.71493587091436
+          },
+          {
+            "marked_uncertain_percent": 78.00033303994101,
+            "n_remaining": 9248,
+            "remaining_block_micro_f1_percent": 91.39273356401384
+          },
+          {
+            "marked_uncertain_percent": 79.00183171967552,
+            "n_remaining": 8827,
+            "remaining_block_micro_f1_percent": 91.02752917185907
+          },
+          {
+            "marked_uncertain_percent": 80.00095154268858,
+            "n_remaining": 8407,
+            "remaining_block_micro_f1_percent": 90.91233495896277
+          },
+          {
+            "marked_uncertain_percent": 81.00007136570164,
+            "n_remaining": 7987,
+            "remaining_block_micro_f1_percent": 91.69901089270064
+          },
+          {
+            "marked_uncertain_percent": 82.00157004543617,
+            "n_remaining": 7566,
+            "remaining_block_micro_f1_percent": 92.67776896642876
+          },
+          {
+            "marked_uncertain_percent": 83.00068986844921,
+            "n_remaining": 7146,
+            "remaining_block_micro_f1_percent": 92.65323257766582
+          },
+          {
+            "marked_uncertain_percent": 84.00218854818374,
+            "n_remaining": 6725,
+            "remaining_block_micro_f1_percent": 92.19330855018588
+          },
+          {
+            "marked_uncertain_percent": 85.0013083711968,
+            "n_remaining": 6305,
+            "remaining_block_micro_f1_percent": 91.68913560666138
+          },
+          {
+            "marked_uncertain_percent": 86.00042819420986,
+            "n_remaining": 5885,
+            "remaining_block_micro_f1_percent": 91.09600679694138
+          },
+          {
+            "marked_uncertain_percent": 87.00192687394438,
+            "n_remaining": 5464,
+            "remaining_block_micro_f1_percent": 90.4099560761347
+          },
+          {
+            "marked_uncertain_percent": 88.00104669695745,
+            "n_remaining": 5044,
+            "remaining_block_micro_f1_percent": 89.61141950832673
+          },
+          {
+            "marked_uncertain_percent": 89.0001665199705,
+            "n_remaining": 4624,
+            "remaining_block_micro_f1_percent": 89.05709342560554
+          },
+          {
+            "marked_uncertain_percent": 90.00166519970503,
+            "n_remaining": 4203,
+            "remaining_block_micro_f1_percent": 87.9609802522008
+          },
+          {
+            "marked_uncertain_percent": 91.00078502271808,
+            "n_remaining": 3783,
+            "remaining_block_micro_f1_percent": 86.65080623843511
+          },
+          {
+            "marked_uncertain_percent": 92.0022837024526,
+            "n_remaining": 3362,
+            "remaining_block_micro_f1_percent": 89.14336704342655
+          },
+          {
+            "marked_uncertain_percent": 93.00140352546566,
+            "n_remaining": 2942,
+            "remaining_block_micro_f1_percent": 88.06934058463631
+          },
+          {
+            "marked_uncertain_percent": 94.00052334847872,
+            "n_remaining": 2522,
+            "remaining_block_micro_f1_percent": 96.86756542426646
+          },
+          {
+            "marked_uncertain_percent": 95.00202202821325,
+            "n_remaining": 2101,
+            "remaining_block_micro_f1_percent": 100.0
+          }
+        ],
+        "min_logprob": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 42037,
+            "remaining_block_micro_f1_percent": 76.73818887837905
+          },
+          {
+            "marked_uncertain_percent": 1.0014986797345249,
+            "n_remaining": 41616,
+            "remaining_block_micro_f1_percent": 77.2011308562197
+          },
+          {
+            "marked_uncertain_percent": 2.0006185027475754,
+            "n_remaining": 41196,
+            "remaining_block_micro_f1_percent": 77.86566536374177
+          },
+          {
+            "marked_uncertain_percent": 3.0021171824821002,
+            "n_remaining": 40775,
+            "remaining_block_micro_f1_percent": 78.4220956412571
+          },
+          {
+            "marked_uncertain_percent": 4.001237005495161,
+            "n_remaining": 40355,
+            "remaining_block_micro_f1_percent": 78.81077667859398
+          },
+          {
+            "marked_uncertain_percent": 5.000356828508224,
+            "n_remaining": 39935,
+            "remaining_block_micro_f1_percent": 79.306365792679
+          },
+          {
+            "marked_uncertain_percent": 6.001855508242738,
+            "n_remaining": 39514,
+            "remaining_block_micro_f1_percent": 79.70550923265421
+          },
+          {
+            "marked_uncertain_percent": 7.000975331255798,
+            "n_remaining": 39094,
+            "remaining_block_micro_f1_percent": 80.15052154394611
+          },
+          {
+            "marked_uncertain_percent": 8.00009515426886,
+            "n_remaining": 38674,
+            "remaining_block_micro_f1_percent": 80.40598003670382
+          },
+          {
+            "marked_uncertain_percent": 9.001593834003375,
+            "n_remaining": 38253,
+            "remaining_block_micro_f1_percent": 80.70957978221044
+          },
+          {
+            "marked_uncertain_percent": 10.000713657016435,
+            "n_remaining": 37833,
+            "remaining_block_micro_f1_percent": 80.95282253390518
+          },
+          {
+            "marked_uncertain_percent": 11.002212336750961,
+            "n_remaining": 37412,
+            "remaining_block_micro_f1_percent": 81.15210417059822
+          },
+          {
+            "marked_uncertain_percent": 12.001332159764022,
+            "n_remaining": 36992,
+            "remaining_block_micro_f1_percent": 81.51106314085266
+          },
+          {
+            "marked_uncertain_percent": 13.000451982777072,
+            "n_remaining": 36572,
+            "remaining_block_micro_f1_percent": 81.62831339288988
+          },
+          {
+            "marked_uncertain_percent": 14.001950662511597,
+            "n_remaining": 36151,
+            "remaining_block_micro_f1_percent": 81.97292454708341
+          },
+          {
+            "marked_uncertain_percent": 15.001070485524659,
+            "n_remaining": 35731,
+            "remaining_block_micro_f1_percent": 82.16469991117877
+          },
+          {
+            "marked_uncertain_percent": 16.00019030853772,
+            "n_remaining": 35311,
+            "remaining_block_micro_f1_percent": 82.43641439205956
+          },
+          {
+            "marked_uncertain_percent": 17.001688988272235,
+            "n_remaining": 34890,
+            "remaining_block_micro_f1_percent": 82.8291346052493
+          },
+          {
+            "marked_uncertain_percent": 18.000808811285296,
+            "n_remaining": 34470,
+            "remaining_block_micro_f1_percent": 83.04084130121971
+          },
+          {
+            "marked_uncertain_percent": 19.00230749101982,
+            "n_remaining": 34049,
+            "remaining_block_micro_f1_percent": 83.16701572830685
+          },
+          {
+            "marked_uncertain_percent": 20.00142731403287,
+            "n_remaining": 33629,
+            "remaining_block_micro_f1_percent": 83.60136690145757
+          },
+          {
+            "marked_uncertain_percent": 21.000547137045935,
+            "n_remaining": 33209,
+            "remaining_block_micro_f1_percent": 83.89237846999673
+          },
+          {
+            "marked_uncertain_percent": 22.00204581678046,
+            "n_remaining": 32788,
+            "remaining_block_micro_f1_percent": 84.20777105630526
+          },
+          {
+            "marked_uncertain_percent": 23.00116563979352,
+            "n_remaining": 32368,
+            "remaining_block_micro_f1_percent": 84.38823564256731
+          },
+          {
+            "marked_uncertain_percent": 24.00028546280657,
+            "n_remaining": 31948,
+            "remaining_block_micro_f1_percent": 84.57024196460816
+          },
+          {
+            "marked_uncertain_percent": 25.001784142541094,
+            "n_remaining": 31527,
+            "remaining_block_micro_f1_percent": 84.37223763221263
+          },
+          {
+            "marked_uncertain_percent": 26.000903965554155,
+            "n_remaining": 31107,
+            "remaining_block_micro_f1_percent": 84.16957421187514
+          },
+          {
+            "marked_uncertain_percent": 27.00002378856722,
+            "n_remaining": 30687,
+            "remaining_block_micro_f1_percent": 84.33950704557238
+          },
+          {
+            "marked_uncertain_percent": 28.001522468301733,
+            "n_remaining": 30266,
+            "remaining_block_micro_f1_percent": 84.87938999632337
+          },
+          {
+            "marked_uncertain_percent": 29.000642291314794,
+            "n_remaining": 29846,
+            "remaining_block_micro_f1_percent": 85.04128611521179
+          },
+          {
+            "marked_uncertain_percent": 30.002140971049318,
+            "n_remaining": 29425,
+            "remaining_block_micro_f1_percent": 84.83413101758195
+          },
+          {
+            "marked_uncertain_percent": 31.001260794062368,
+            "n_remaining": 29005,
+            "remaining_block_micro_f1_percent": 85.13892599519103
+          },
+          {
+            "marked_uncertain_percent": 32.00038061707543,
+            "n_remaining": 28585,
+            "remaining_block_micro_f1_percent": 85.94632406886078
+          },
+          {
+            "marked_uncertain_percent": 33.00187929680995,
+            "n_remaining": 28164,
+            "remaining_block_micro_f1_percent": 86.27252586221935
+          },
+          {
+            "marked_uncertain_percent": 34.000999119823014,
+            "n_remaining": 27744,
+            "remaining_block_micro_f1_percent": 86.64026826484017
+          },
+          {
+            "marked_uncertain_percent": 35.00011894283608,
+            "n_remaining": 27324,
+            "remaining_block_micro_f1_percent": 87.20649390742187
+          },
+          {
+            "marked_uncertain_percent": 36.00161762257059,
+            "n_remaining": 26903,
+            "remaining_block_micro_f1_percent": 87.54132880178798
+          },
+          {
+            "marked_uncertain_percent": 37.00073744558365,
+            "n_remaining": 26483,
+            "remaining_block_micro_f1_percent": 87.81698216064815
+          },
+          {
+            "marked_uncertain_percent": 38.00223612531817,
+            "n_remaining": 26062,
+            "remaining_block_micro_f1_percent": 87.90880924147956
+          },
+          {
+            "marked_uncertain_percent": 39.00135594833123,
+            "n_remaining": 25642,
+            "remaining_block_micro_f1_percent": 88.32643222332382
+          },
+          {
+            "marked_uncertain_percent": 40.00047577134429,
+            "n_remaining": 25222,
+            "remaining_block_micro_f1_percent": 88.6858137510879
+          },
+          {
+            "marked_uncertain_percent": 41.001974451078816,
+            "n_remaining": 24801,
+            "remaining_block_micro_f1_percent": 88.89514992956329
+          },
+          {
+            "marked_uncertain_percent": 42.00109427409188,
+            "n_remaining": 24381,
+            "remaining_block_micro_f1_percent": 89.57552675225749
+          },
+          {
+            "marked_uncertain_percent": 43.00021409710493,
+            "n_remaining": 23961,
+            "remaining_block_micro_f1_percent": 89.81641626206006
+          },
+          {
+            "marked_uncertain_percent": 44.001712776839454,
+            "n_remaining": 23540,
+            "remaining_block_micro_f1_percent": 89.66848367870702
+          },
+          {
+            "marked_uncertain_percent": 45.000832599852515,
+            "n_remaining": 23120,
+            "remaining_block_micro_f1_percent": 89.48970997905285
+          },
+          {
+            "marked_uncertain_percent": 46.002331279587025,
+            "n_remaining": 22699,
+            "remaining_block_micro_f1_percent": 89.29506213570879
+          },
+          {
+            "marked_uncertain_percent": 47.001451102600086,
+            "n_remaining": 22279,
+            "remaining_block_micro_f1_percent": 89.95719312400546
+          },
+          {
+            "marked_uncertain_percent": 48.000570925613154,
+            "n_remaining": 21859,
+            "remaining_block_micro_f1_percent": 90.1295200676154
+          },
+          {
+            "marked_uncertain_percent": 49.002069605347664,
+            "n_remaining": 21438,
+            "remaining_block_micro_f1_percent": 89.94060789565623
+          },
+          {
+            "marked_uncertain_percent": 50.00118942836074,
+            "n_remaining": 21018,
+            "remaining_block_micro_f1_percent": 89.95290423861853
+          },
+          {
+            "marked_uncertain_percent": 51.000309251373785,
+            "n_remaining": 20598,
+            "remaining_block_micro_f1_percent": 89.94927307589622
+          },
+          {
+            "marked_uncertain_percent": 52.00180793110831,
+            "n_remaining": 20177,
+            "remaining_block_micro_f1_percent": 89.74949825317773
+          },
+          {
+            "marked_uncertain_percent": 53.00092775412138,
+            "n_remaining": 19757,
+            "remaining_block_micro_f1_percent": 90.16650640214586
+          },
+          {
+            "marked_uncertain_percent": 54.00004757713444,
+            "n_remaining": 19337,
+            "remaining_block_micro_f1_percent": 90.2114897357671
+          },
+          {
+            "marked_uncertain_percent": 55.00154625686895,
+            "n_remaining": 18916,
+            "remaining_block_micro_f1_percent": 89.99365683476054
+          },
+          {
+            "marked_uncertain_percent": 56.00066607988201,
+            "n_remaining": 18496,
+            "remaining_block_micro_f1_percent": 89.85538586295445
+          },
+          {
+            "marked_uncertain_percent": 57.00216475961653,
+            "n_remaining": 18075,
+            "remaining_block_micro_f1_percent": 89.99529776228805
+          },
+          {
+            "marked_uncertain_percent": 58.00128458262959,
+            "n_remaining": 17655,
+            "remaining_block_micro_f1_percent": 90.26137683006259
+          },
+          {
+            "marked_uncertain_percent": 59.00040440564265,
+            "n_remaining": 17235,
+            "remaining_block_micro_f1_percent": 90.72027383749601
+          },
+          {
+            "marked_uncertain_percent": 60.001903085377165,
+            "n_remaining": 16814,
+            "remaining_block_micro_f1_percent": 90.5236240373465
+          },
+          {
+            "marked_uncertain_percent": 61.001022908390226,
+            "n_remaining": 16394,
+            "remaining_block_micro_f1_percent": 90.36625903449118
+          },
+          {
+            "marked_uncertain_percent": 62.00014273140329,
+            "n_remaining": 15974,
+            "remaining_block_micro_f1_percent": 90.39123630672925
+          },
+          {
+            "marked_uncertain_percent": 63.00164141113781,
+            "n_remaining": 15553,
+            "remaining_block_micro_f1_percent": 90.13115597274015
+          },
+          {
+            "marked_uncertain_percent": 64.00076123415086,
+            "n_remaining": 15133,
+            "remaining_block_micro_f1_percent": 90.88145896656535
+          },
+          {
+            "marked_uncertain_percent": 65.00225991388538,
+            "n_remaining": 14712,
+            "remaining_block_micro_f1_percent": 91.80996397743492
+          },
+          {
+            "marked_uncertain_percent": 66.00137973689844,
+            "n_remaining": 14292,
+            "remaining_block_micro_f1_percent": 91.89056815001399
+          },
+          {
+            "marked_uncertain_percent": 67.0004995599115,
+            "n_remaining": 13872,
+            "remaining_block_micro_f1_percent": 91.74596309111878
+          },
+          {
+            "marked_uncertain_percent": 68.00199823964603,
+            "n_remaining": 13451,
+            "remaining_block_micro_f1_percent": 91.48762173816073
+          },
+          {
+            "marked_uncertain_percent": 69.00111806265909,
+            "n_remaining": 13031,
+            "remaining_block_micro_f1_percent": 91.26697874299748
+          },
+          {
+            "marked_uncertain_percent": 70.00023788567215,
+            "n_remaining": 12611,
+            "remaining_block_micro_f1_percent": 91.74530172072001
+          },
+          {
+            "marked_uncertain_percent": 71.00173656540667,
+            "n_remaining": 12190,
+            "remaining_block_micro_f1_percent": 93.37161607875308
+          },
+          {
+            "marked_uncertain_percent": 72.00085638841973,
+            "n_remaining": 11770,
+            "remaining_block_micro_f1_percent": 93.13508920985556
+          },
+          {
+            "marked_uncertain_percent": 73.00235506815424,
+            "n_remaining": 11349,
+            "remaining_block_micro_f1_percent": 92.88042999383205
+          },
+          {
+            "marked_uncertain_percent": 74.0014748911673,
+            "n_remaining": 10929,
+            "remaining_block_micro_f1_percent": 92.60682587610944
+          },
+          {
+            "marked_uncertain_percent": 75.00059471418037,
+            "n_remaining": 10509,
+            "remaining_block_micro_f1_percent": 92.31135217432677
+          },
+          {
+            "marked_uncertain_percent": 76.00209339391488,
+            "n_remaining": 10088,
+            "remaining_block_micro_f1_percent": 91.99048374306106
+          },
+          {
+            "marked_uncertain_percent": 77.00121321692794,
+            "n_remaining": 9668,
+            "remaining_block_micro_f1_percent": 91.80802647910633
+          },
+          {
+            "marked_uncertain_percent": 78.00033303994101,
+            "n_remaining": 9248,
+            "remaining_block_micro_f1_percent": 91.43598615916954
+          },
+          {
+            "marked_uncertain_percent": 79.00183171967552,
+            "n_remaining": 8827,
+            "remaining_block_micro_f1_percent": 91.16347569955818
+          },
+          {
+            "marked_uncertain_percent": 80.00095154268858,
+            "n_remaining": 8407,
+            "remaining_block_micro_f1_percent": 90.72201736648032
+          },
+          {
+            "marked_uncertain_percent": 81.00007136570164,
+            "n_remaining": 7987,
+            "remaining_block_micro_f1_percent": 92.42519093526982
+          },
+          {
+            "marked_uncertain_percent": 82.00157004543617,
+            "n_remaining": 7566,
+            "remaining_block_micro_f1_percent": 92.77028813111288
+          },
+          {
+            "marked_uncertain_percent": 83.00068986844921,
+            "n_remaining": 7146,
+            "remaining_block_micro_f1_percent": 92.34536803806324
+          },
+          {
+            "marked_uncertain_percent": 84.00218854818374,
+            "n_remaining": 6725,
+            "remaining_block_micro_f1_percent": 92.20817843866172
+          },
+          {
+            "marked_uncertain_percent": 85.0013083711968,
+            "n_remaining": 6305,
+            "remaining_block_micro_f1_percent": 91.68913560666138
+          },
+          {
+            "marked_uncertain_percent": 86.00042819420986,
+            "n_remaining": 5885,
+            "remaining_block_micro_f1_percent": 91.09600679694138
+          },
+          {
+            "marked_uncertain_percent": 87.00192687394438,
+            "n_remaining": 5464,
+            "remaining_block_micro_f1_percent": 90.4099560761347
+          },
+          {
+            "marked_uncertain_percent": 88.00104669695745,
+            "n_remaining": 5044,
+            "remaining_block_micro_f1_percent": 89.77002379064234
+          },
+          {
+            "marked_uncertain_percent": 89.0001665199705,
+            "n_remaining": 4624,
+            "remaining_block_micro_f1_percent": 88.8840830449827
+          },
+          {
+            "marked_uncertain_percent": 90.00166519970503,
+            "n_remaining": 4203,
+            "remaining_block_micro_f1_percent": 87.79443254817988
+          },
+          {
+            "marked_uncertain_percent": 91.00078502271808,
+            "n_remaining": 3783,
+            "remaining_block_micro_f1_percent": 90.32513877874703
+          },
+          {
+            "marked_uncertain_percent": 92.0022837024526,
+            "n_remaining": 3362,
+            "remaining_block_micro_f1_percent": 89.14336704342655
+          },
+          {
+            "marked_uncertain_percent": 93.00140352546566,
+            "n_remaining": 2942,
+            "remaining_block_micro_f1_percent": 88.03535010197145
+          },
+          {
+            "marked_uncertain_percent": 94.00052334847872,
+            "n_remaining": 2522,
+            "remaining_block_micro_f1_percent": 96.74861221252972
+          },
+          {
+            "marked_uncertain_percent": 95.00202202821325,
+            "n_remaining": 2101,
+            "remaining_block_micro_f1_percent": 100.0
+          }
+        ],
+        "sum_logprob": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 42037,
+            "remaining_block_micro_f1_percent": 76.73818887837905
+          },
+          {
+            "marked_uncertain_percent": 1.0014986797345249,
+            "n_remaining": 41616,
+            "remaining_block_micro_f1_percent": 77.67013927633114
+          },
+          {
+            "marked_uncertain_percent": 2.0006185027475754,
+            "n_remaining": 41196,
+            "remaining_block_micro_f1_percent": 78.10031819258376
+          },
+          {
+            "marked_uncertain_percent": 3.0021171824821002,
+            "n_remaining": 40775,
+            "remaining_block_micro_f1_percent": 78.4936678414189
+          },
+          {
+            "marked_uncertain_percent": 4.001237005495161,
+            "n_remaining": 40355,
+            "remaining_block_micro_f1_percent": 79.01074491715467
+          },
+          {
+            "marked_uncertain_percent": 5.000356828508224,
+            "n_remaining": 39935,
+            "remaining_block_micro_f1_percent": 79.3569909421659
+          },
+          {
+            "marked_uncertain_percent": 6.001855508242738,
+            "n_remaining": 39514,
+            "remaining_block_micro_f1_percent": 79.88563666637455
+          },
+          {
+            "marked_uncertain_percent": 7.000975331255798,
+            "n_remaining": 39094,
+            "remaining_block_micro_f1_percent": 80.36922256656337
+          },
+          {
+            "marked_uncertain_percent": 8.00009515426886,
+            "n_remaining": 38674,
+            "remaining_block_micro_f1_percent": 80.87080173347779
+          },
+          {
+            "marked_uncertain_percent": 9.001593834003375,
+            "n_remaining": 38253,
+            "remaining_block_micro_f1_percent": 81.52157776331266
+          },
+          {
+            "marked_uncertain_percent": 10.000713657016435,
+            "n_remaining": 37833,
+            "remaining_block_micro_f1_percent": 82.01025070154688
+          },
+          {
+            "marked_uncertain_percent": 11.002212336750961,
+            "n_remaining": 37412,
+            "remaining_block_micro_f1_percent": 82.40364574133606
+          },
+          {
+            "marked_uncertain_percent": 12.001332159764022,
+            "n_remaining": 36992,
+            "remaining_block_micro_f1_percent": 82.73574285645853
+          },
+          {
+            "marked_uncertain_percent": 13.000451982777072,
+            "n_remaining": 36572,
+            "remaining_block_micro_f1_percent": 83.01606801843991
+          },
+          {
+            "marked_uncertain_percent": 14.001950662511597,
+            "n_remaining": 36151,
+            "remaining_block_micro_f1_percent": 83.31724462265785
+          },
+          {
+            "marked_uncertain_percent": 15.001070485524659,
+            "n_remaining": 35731,
+            "remaining_block_micro_f1_percent": 83.64108119001436
+          },
+          {
+            "marked_uncertain_percent": 16.00019030853772,
+            "n_remaining": 35311,
+            "remaining_block_micro_f1_percent": 83.77139482030277
+          },
+          {
+            "marked_uncertain_percent": 17.001688988272235,
+            "n_remaining": 34890,
+            "remaining_block_micro_f1_percent": 84.01064122557564
+          },
+          {
+            "marked_uncertain_percent": 18.000808811285296,
+            "n_remaining": 34470,
+            "remaining_block_micro_f1_percent": 84.36101275970339
+          },
+          {
+            "marked_uncertain_percent": 19.00230749101982,
+            "n_remaining": 34049,
+            "remaining_block_micro_f1_percent": 84.59421158772551
+          },
+          {
+            "marked_uncertain_percent": 20.00142731403287,
+            "n_remaining": 33629,
+            "remaining_block_micro_f1_percent": 84.78789816887505
+          },
+          {
+            "marked_uncertain_percent": 21.000547137045935,
+            "n_remaining": 33209,
+            "remaining_block_micro_f1_percent": 84.95826472091308
+          },
+          {
+            "marked_uncertain_percent": 22.00204581678046,
+            "n_remaining": 32788,
+            "remaining_block_micro_f1_percent": 85.28534615050526
+          },
+          {
+            "marked_uncertain_percent": 23.00116563979352,
+            "n_remaining": 32368,
+            "remaining_block_micro_f1_percent": 85.66835771590374
+          },
+          {
+            "marked_uncertain_percent": 24.00028546280657,
+            "n_remaining": 31948,
+            "remaining_block_micro_f1_percent": 85.98170281390827
+          },
+          {
+            "marked_uncertain_percent": 25.001784142541094,
+            "n_remaining": 31527,
+            "remaining_block_micro_f1_percent": 86.48898190323773
+          },
+          {
+            "marked_uncertain_percent": 26.000903965554155,
+            "n_remaining": 31107,
+            "remaining_block_micro_f1_percent": 86.56356257540857
+          },
+          {
+            "marked_uncertain_percent": 27.00002378856722,
+            "n_remaining": 30687,
+            "remaining_block_micro_f1_percent": 86.3843503390019
+          },
+          {
+            "marked_uncertain_percent": 28.001522468301733,
+            "n_remaining": 30266,
+            "remaining_block_micro_f1_percent": 86.19984872137373
+          },
+          {
+            "marked_uncertain_percent": 29.000642291314794,
+            "n_remaining": 29846,
+            "remaining_block_micro_f1_percent": 86.13484504419141
+          },
+          {
+            "marked_uncertain_percent": 30.002140971049318,
+            "n_remaining": 29425,
+            "remaining_block_micro_f1_percent": 86.69837679616818
+          },
+          {
+            "marked_uncertain_percent": 31.001260794062368,
+            "n_remaining": 29005,
+            "remaining_block_micro_f1_percent": 86.77772521457052
+          },
+          {
+            "marked_uncertain_percent": 32.00038061707543,
+            "n_remaining": 28585,
+            "remaining_block_micro_f1_percent": 86.58737231781724
+          },
+          {
+            "marked_uncertain_percent": 33.00187929680995,
+            "n_remaining": 28164,
+            "remaining_block_micro_f1_percent": 86.68351782445744
+          },
+          {
+            "marked_uncertain_percent": 34.000999119823014,
+            "n_remaining": 27744,
+            "remaining_block_micro_f1_percent": 86.84360527253295
+          },
+          {
+            "marked_uncertain_percent": 35.00011894283608,
+            "n_remaining": 27324,
+            "remaining_block_micro_f1_percent": 87.23965438835835
+          },
+          {
+            "marked_uncertain_percent": 36.00161762257059,
+            "n_remaining": 26903,
+            "remaining_block_micro_f1_percent": 87.53837617902718
+          },
+          {
+            "marked_uncertain_percent": 37.00073744558365,
+            "n_remaining": 26483,
+            "remaining_block_micro_f1_percent": 87.88751482297137
+          },
+          {
+            "marked_uncertain_percent": 38.00223612531817,
+            "n_remaining": 26062,
+            "remaining_block_micro_f1_percent": 88.13520393515418
+          },
+          {
+            "marked_uncertain_percent": 39.00135594833123,
+            "n_remaining": 25642,
+            "remaining_block_micro_f1_percent": 88.00140129619899
+          },
+          {
+            "marked_uncertain_percent": 40.00047577134429,
+            "n_remaining": 25222,
+            "remaining_block_micro_f1_percent": 88.75477373013833
+          },
+          {
+            "marked_uncertain_percent": 41.001974451078816,
+            "n_remaining": 24801,
+            "remaining_block_micro_f1_percent": 88.94927536231883
+          },
+          {
+            "marked_uncertain_percent": 42.00109427409188,
+            "n_remaining": 24381,
+            "remaining_block_micro_f1_percent": 89.19334029612337
+          },
+          {
+            "marked_uncertain_percent": 43.00021409710493,
+            "n_remaining": 23961,
+            "remaining_block_micro_f1_percent": 89.79932064934253
+          },
+          {
+            "marked_uncertain_percent": 44.001712776839454,
+            "n_remaining": 23540,
+            "remaining_block_micro_f1_percent": 89.7793805685193
+          },
+          {
+            "marked_uncertain_percent": 45.000832599852515,
+            "n_remaining": 23120,
+            "remaining_block_micro_f1_percent": 89.59395248380129
+          },
+          {
+            "marked_uncertain_percent": 46.002331279587025,
+            "n_remaining": 22699,
+            "remaining_block_micro_f1_percent": 89.40120550838138
+          },
+          {
+            "marked_uncertain_percent": 47.001451102600086,
+            "n_remaining": 22279,
+            "remaining_block_micro_f1_percent": 90.08471917163477
+          },
+          {
+            "marked_uncertain_percent": 48.000570925613154,
+            "n_remaining": 21859,
+            "remaining_block_micro_f1_percent": 90.17314632920645
+          },
+          {
+            "marked_uncertain_percent": 49.002069605347664,
+            "n_remaining": 21438,
+            "remaining_block_micro_f1_percent": 90.07103761499943
+          },
+          {
+            "marked_uncertain_percent": 50.00118942836074,
+            "n_remaining": 21018,
+            "remaining_block_micro_f1_percent": 89.99168547333413
+          },
+          {
+            "marked_uncertain_percent": 51.000309251373785,
+            "n_remaining": 20598,
+            "remaining_block_micro_f1_percent": 90.03446434639095
+          },
+          {
+            "marked_uncertain_percent": 52.00180793110831,
+            "n_remaining": 20177,
+            "remaining_block_micro_f1_percent": 90.53247107212765
+          },
+          {
+            "marked_uncertain_percent": 53.00092775412138,
+            "n_remaining": 19757,
+            "remaining_block_micro_f1_percent": 90.46004352446987
+          },
+          {
+            "marked_uncertain_percent": 54.00004757713444,
+            "n_remaining": 19337,
+            "remaining_block_micro_f1_percent": 90.34826899707836
+          },
+          {
+            "marked_uncertain_percent": 55.00154625686895,
+            "n_remaining": 18916,
+            "remaining_block_micro_f1_percent": 90.13876040703053
+          },
+          {
+            "marked_uncertain_percent": 56.00066607988201,
+            "n_remaining": 18496,
+            "remaining_block_micro_f1_percent": 89.93647790241924
+          },
+          {
+            "marked_uncertain_percent": 57.00216475961653,
+            "n_remaining": 18075,
+            "remaining_block_micro_f1_percent": 89.72975963267226
+          },
+          {
+            "marked_uncertain_percent": 58.00128458262959,
+            "n_remaining": 17655,
+            "remaining_block_micro_f1_percent": 89.55908588904937
+          },
+          {
+            "marked_uncertain_percent": 59.00040440564265,
+            "n_remaining": 17235,
+            "remaining_block_micro_f1_percent": 90.07629159052013
+          },
+          {
+            "marked_uncertain_percent": 60.001903085377165,
+            "n_remaining": 16814,
+            "remaining_block_micro_f1_percent": 90.51767714311201
+          },
+          {
+            "marked_uncertain_percent": 61.001022908390226,
+            "n_remaining": 16394,
+            "remaining_block_micro_f1_percent": 90.33576286176086
+          },
+          {
+            "marked_uncertain_percent": 62.00014273140329,
+            "n_remaining": 15974,
+            "remaining_block_micro_f1_percent": 91.4149791868799
+          },
+          {
+            "marked_uncertain_percent": 63.00164141113781,
+            "n_remaining": 15553,
+            "remaining_block_micro_f1_percent": 91.45906329358064
+          },
+          {
+            "marked_uncertain_percent": 64.00076123415086,
+            "n_remaining": 15133,
+            "remaining_block_micro_f1_percent": 91.87617694671114
+          },
+          {
+            "marked_uncertain_percent": 65.00225991388538,
+            "n_remaining": 14712,
+            "remaining_block_micro_f1_percent": 91.72840345272887
+          },
+          {
+            "marked_uncertain_percent": 66.00137973689844,
+            "n_remaining": 14292,
+            "remaining_block_micro_f1_percent": 91.48534247533759
+          },
+          {
+            "marked_uncertain_percent": 67.0004995599115,
+            "n_remaining": 13872,
+            "remaining_block_micro_f1_percent": 92.33708189158017
+          },
+          {
+            "marked_uncertain_percent": 68.00199823964603,
+            "n_remaining": 13451,
+            "remaining_block_micro_f1_percent": 92.34257676009219
+          },
+          {
+            "marked_uncertain_percent": 69.00111806265909,
+            "n_remaining": 13031,
+            "remaining_block_micro_f1_percent": 92.09577162151791
+          },
+          {
+            "marked_uncertain_percent": 70.00023788567215,
+            "n_remaining": 12611,
+            "remaining_block_micro_f1_percent": 91.83252715882959
+          },
+          {
+            "marked_uncertain_percent": 71.00173656540667,
+            "n_remaining": 12190,
+            "remaining_block_micro_f1_percent": 91.5504511894996
+          },
+          {
+            "marked_uncertain_percent": 72.00085638841973,
+            "n_remaining": 11770,
+            "remaining_block_micro_f1_percent": 91.24893797790993
+          },
+          {
+            "marked_uncertain_percent": 73.00235506815424,
+            "n_remaining": 11349,
+            "remaining_block_micro_f1_percent": 90.93312186095692
+          },
+          {
+            "marked_uncertain_percent": 74.0014748911673,
+            "n_remaining": 10929,
+            "remaining_block_micro_f1_percent": 90.58468295360967
+          },
+          {
+            "marked_uncertain_percent": 75.00059471418037,
+            "n_remaining": 10509,
+            "remaining_block_micro_f1_percent": 90.20839280616613
+          },
+          {
+            "marked_uncertain_percent": 76.00209339391488,
+            "n_remaining": 10088,
+            "remaining_block_micro_f1_percent": 91.31641554321966
+          },
+          {
+            "marked_uncertain_percent": 77.00121321692794,
+            "n_remaining": 9668,
+            "remaining_block_micro_f1_percent": 91.69424906909391
+          },
+          {
+            "marked_uncertain_percent": 78.00033303994101,
+            "n_remaining": 9248,
+            "remaining_block_micro_f1_percent": 91.40354671280276
+          },
+          {
+            "marked_uncertain_percent": 79.00183171967552,
+            "n_remaining": 8827,
+            "remaining_block_micro_f1_percent": 91.26543559533249
+          },
+          {
+            "marked_uncertain_percent": 80.00095154268858,
+            "n_remaining": 8407,
+            "remaining_block_micro_f1_percent": 90.90044010943261
+          },
+          {
+            "marked_uncertain_percent": 81.00007136570164,
+            "n_remaining": 7987,
+            "remaining_block_micro_f1_percent": 90.65982221109302
+          },
+          {
+            "marked_uncertain_percent": 82.00157004543617,
+            "n_remaining": 7566,
+            "remaining_block_micro_f1_percent": 92.79672217816548
+          },
+          {
+            "marked_uncertain_percent": 83.00068986844921,
+            "n_remaining": 7146,
+            "remaining_block_micro_f1_percent": 92.65323257766582
+          },
+          {
+            "marked_uncertain_percent": 84.00218854818374,
+            "n_remaining": 6725,
+            "remaining_block_micro_f1_percent": 92.19330855018588
+          },
+          {
+            "marked_uncertain_percent": 85.0013083711968,
+            "n_remaining": 6305,
+            "remaining_block_micro_f1_percent": 91.81601903251388
+          },
+          {
+            "marked_uncertain_percent": 86.00042819420986,
+            "n_remaining": 5885,
+            "remaining_block_micro_f1_percent": 91.23194562446899
+          },
+          {
+            "marked_uncertain_percent": 87.00192687394438,
+            "n_remaining": 5464,
+            "remaining_block_micro_f1_percent": 90.55636896046853
+          },
+          {
+            "marked_uncertain_percent": 88.00104669695745,
+            "n_remaining": 5044,
+            "remaining_block_micro_f1_percent": 89.77002379064234
+          },
+          {
+            "marked_uncertain_percent": 89.0001665199705,
+            "n_remaining": 4624,
+            "remaining_block_micro_f1_percent": 89.07871972318338
+          },
+          {
+            "marked_uncertain_percent": 90.00166519970503,
+            "n_remaining": 4203,
+            "remaining_block_micro_f1_percent": 87.98477278134665
+          },
+          {
+            "marked_uncertain_percent": 91.00078502271808,
+            "n_remaining": 3783,
+            "remaining_block_micro_f1_percent": 88.26328310864393
+          },
+          {
+            "marked_uncertain_percent": 92.0022837024526,
+            "n_remaining": 3362,
+            "remaining_block_micro_f1_percent": 89.14336704342655
+          },
+          {
+            "marked_uncertain_percent": 93.00140352546566,
+            "n_remaining": 2942,
+            "remaining_block_micro_f1_percent": 88.06934058463631
+          },
+          {
+            "marked_uncertain_percent": 94.00052334847872,
+            "n_remaining": 2522,
+            "remaining_block_micro_f1_percent": 97.34337827121333
+          },
+          {
+            "marked_uncertain_percent": 95.00202202821325,
+            "n_remaining": 2101,
+            "remaining_block_micro_f1_percent": 100.0
+          }
+        ]
+      },
+      "id": "selected/belgium",
+      "implementation": {
+        "calibration.py": "f02f86be094b07be5f634aba9430cb92d850358183c13b423b3d5209379eb6e5",
+        "end_of_training.py": "b25ea59039d58eee009f85d5f407649b2496038be9f840fc5e4bde5b63496091",
+        "rc_curve.py": "5fc96e38d065373c15e685898348a537b7d404ad2427bce32114a8a3ade3ad93",
+        "signals.py": "6cdd2a3c99a2c37b3231d3902ef05b503ce2261e34de6f95ba7c208b051b2c59"
+      },
+      "original_block_micro_f1_percent": 76.74217155374123,
+      "provenance": {
+        "adaptation_languages": [
+          "da",
+          "en",
+          "es",
+          "nl"
+        ],
+        "backbone_language_exposure": "Not established by the codLLM historical/adaptation inventory",
+        "calibration_manifest": {
+          "digest": "01919c5f17901e3f48525ab2cb0f1ca66b6f8a56910877499037376a882a7262",
+          "rows": 74117
+        },
+        "checkpoint_sha256": "996f8d2bdd1335408020eff8f3d6fef1b2a483a703974ebff26bfb2b32ba8955",
+        "contract_sha256": "b44f558bec4e6c88252c67f719a27d086dc175b238e52cb16e72fbfcc78c0736",
+        "effective_config_sha256": "e474f3656094797c0373c52871e308a34d89d2725c98e18e241e5ade7ae8f4f3",
+        "historical_training_languages": {
+          "da": 451022,
+          "en": 35450,
+          "es": 336197,
+          "nl": 511772
+        },
+        "holdout_languages": {
+          "nl": 42037
+        },
+        "holdout_manifest": {
+          "digest": "1b6bf66a80f10dabfc194e9c66fa7c293c05fac9ec194c757dc43423ab439c9c",
+          "rows": 42037
+        },
+        "original_prediction_sha256": "3ab2eca099d67af594a533c2876c5cae413f8f3d491cb0ec17b9bcb5fe827cb9",
+        "reference_sha256": "8b075c698306f732b7e9e251709f9e0c51d5841af263fb95d77d8914f1fc9a78"
+      },
+      "regenerated_prediction_mismatches": 42,
+      "rows": 42037,
+      "scores_sha256": "1ad688a0075c2b576067de1aeb01aeea61d67575f8f97c8da84f2ffe866ec3a9",
+      "temperature_applied": true,
+      "temperature_fit": {
+        "max_records": 2000,
+        "n_records": 2000,
+        "n_tokens": 11599,
+        "nll_after": 0.041088979691267014,
+        "nll_before": 0.05458005890250206,
+        "temperature": 1.7632771730422974
+      },
+      "unique_exact_inputs": 8381
+    },
+    {
+      "archive": "copenhagen",
+      "arm": "enhanced",
+      "checkpoint": "/work3/s234805/codllm/checkpoints/publication-v1/source-comparison/selected/copenhagen/run-29760677_1/finetune/checkpoint-463001",
+      "curves": {
+        "first_token_entropy": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 501855,
+            "remaining_block_micro_f1_percent": 75.67005647932695
+          },
+          {
+            "marked_uncertain_percent": 1.000089667334192,
+            "n_remaining": 496836,
+            "remaining_block_micro_f1_percent": 76.21275358437892
+          },
+          {
+            "marked_uncertain_percent": 2.000179334668384,
+            "n_remaining": 491817,
+            "remaining_block_micro_f1_percent": 76.9849096100682
+          },
+          {
+            "marked_uncertain_percent": 3.0000697412599253,
+            "n_remaining": 486799,
+            "remaining_block_micro_f1_percent": 77.77271350742868
+          },
+          {
+            "marked_uncertain_percent": 4.000159408594117,
+            "n_remaining": 481780,
+            "remaining_block_micro_f1_percent": 78.57696955461533
+          },
+          {
+            "marked_uncertain_percent": 5.000049815185658,
+            "n_remaining": 476762,
+            "remaining_block_micro_f1_percent": 79.3637837314457
+          },
+          {
+            "marked_uncertain_percent": 6.000139482519851,
+            "n_remaining": 471743,
+            "remaining_block_micro_f1_percent": 79.77086642976036
+          },
+          {
+            "marked_uncertain_percent": 7.000029889111392,
+            "n_remaining": 466725,
+            "remaining_block_micro_f1_percent": 80.61934630483017
+          },
+          {
+            "marked_uncertain_percent": 8.000119556445584,
+            "n_remaining": 461706,
+            "remaining_block_micro_f1_percent": 81.46617847271817
+          },
+          {
+            "marked_uncertain_percent": 9.000009963037137,
+            "n_remaining": 456688,
+            "remaining_block_micro_f1_percent": 82.1357205833671
+          },
+          {
+            "marked_uncertain_percent": 10.000099630371317,
+            "n_remaining": 451669,
+            "remaining_block_micro_f1_percent": 82.5423311147921
+          },
+          {
+            "marked_uncertain_percent": 11.000189297705509,
+            "n_remaining": 446650,
+            "remaining_block_micro_f1_percent": 83.36653720510601
+          },
+          {
+            "marked_uncertain_percent": 12.000079704297061,
+            "n_remaining": 441632,
+            "remaining_block_micro_f1_percent": 83.9324761061206
+          },
+          {
+            "marked_uncertain_percent": 13.000169371631243,
+            "n_remaining": 436613,
+            "remaining_block_micro_f1_percent": 84.53415658492528
+          },
+          {
+            "marked_uncertain_percent": 14.000059778222795,
+            "n_remaining": 431595,
+            "remaining_block_micro_f1_percent": 85.51656895247999
+          },
+          {
+            "marked_uncertain_percent": 15.000149445556987,
+            "n_remaining": 426576,
+            "remaining_block_micro_f1_percent": 86.31572780954166
+          },
+          {
+            "marked_uncertain_percent": 16.00003985214853,
+            "n_remaining": 421558,
+            "remaining_block_micro_f1_percent": 86.30146406704262
+          },
+          {
+            "marked_uncertain_percent": 17.00012951948272,
+            "n_remaining": 416539,
+            "remaining_block_micro_f1_percent": 87.00428026816775
+          },
+          {
+            "marked_uncertain_percent": 18.000019926074263,
+            "n_remaining": 411521,
+            "remaining_block_micro_f1_percent": 87.18216568865265
+          },
+          {
+            "marked_uncertain_percent": 19.000109593408453,
+            "n_remaining": 406502,
+            "remaining_block_micro_f1_percent": 87.38419236548852
+          },
+          {
+            "marked_uncertain_percent": 19.999999999999996,
+            "n_remaining": 401484,
+            "remaining_block_micro_f1_percent": 87.22655092471544
+          },
+          {
+            "marked_uncertain_percent": 21.000089667334187,
+            "n_remaining": 396465,
+            "remaining_block_micro_f1_percent": 87.18060590775826
+          },
+          {
+            "marked_uncertain_percent": 22.00017933466838,
+            "n_remaining": 391446,
+            "remaining_block_micro_f1_percent": 87.01625952921312
+          },
+          {
+            "marked_uncertain_percent": 23.00006974125992,
+            "n_remaining": 386428,
+            "remaining_block_micro_f1_percent": 86.84923106380612
+          },
+          {
+            "marked_uncertain_percent": 24.00015940859411,
+            "n_remaining": 381409,
+            "remaining_block_micro_f1_percent": 86.67751106613728
+          },
+          {
+            "marked_uncertain_percent": 25.000049815185665,
+            "n_remaining": 376391,
+            "remaining_block_micro_f1_percent": 86.58318235672274
+          },
+          {
+            "marked_uncertain_percent": 26.000139482519845,
+            "n_remaining": 371372,
+            "remaining_block_micro_f1_percent": 86.55747944998937
+          },
+          {
+            "marked_uncertain_percent": 27.0000298891114,
+            "n_remaining": 366354,
+            "remaining_block_micro_f1_percent": 86.81920035808936
+          },
+          {
+            "marked_uncertain_percent": 28.00011955644559,
+            "n_remaining": 361335,
+            "remaining_block_micro_f1_percent": 87.02612430247794
+          },
+          {
+            "marked_uncertain_percent": 29.000009963037133,
+            "n_remaining": 356317,
+            "remaining_block_micro_f1_percent": 87.00107065029026
+          },
+          {
+            "marked_uncertain_percent": 30.000099630371324,
+            "n_remaining": 351298,
+            "remaining_block_micro_f1_percent": 87.1607658280815
+          },
+          {
+            "marked_uncertain_percent": 31.000189297705518,
+            "n_remaining": 346279,
+            "remaining_block_micro_f1_percent": 87.80173670972344
+          },
+          {
+            "marked_uncertain_percent": 32.00007970429706,
+            "n_remaining": 341261,
+            "remaining_block_micro_f1_percent": 88.02821234861649
+          },
+          {
+            "marked_uncertain_percent": 33.00016937163125,
+            "n_remaining": 336242,
+            "remaining_block_micro_f1_percent": 87.89799256505576
+          },
+          {
+            "marked_uncertain_percent": 34.00005977822279,
+            "n_remaining": 331224,
+            "remaining_block_micro_f1_percent": 87.75450439571057
+          },
+          {
+            "marked_uncertain_percent": 35.000149445556985,
+            "n_remaining": 326205,
+            "remaining_block_micro_f1_percent": 87.56609945035912
+          },
+          {
+            "marked_uncertain_percent": 36.000039852148525,
+            "n_remaining": 321187,
+            "remaining_block_micro_f1_percent": 87.43473590809322
+          },
+          {
+            "marked_uncertain_percent": 37.00012951948272,
+            "n_remaining": 316168,
+            "remaining_block_micro_f1_percent": 87.31637966888643
+          },
+          {
+            "marked_uncertain_percent": 38.000019926074266,
+            "n_remaining": 311150,
+            "remaining_block_micro_f1_percent": 88.04447908213686
+          },
+          {
+            "marked_uncertain_percent": 39.00010959340845,
+            "n_remaining": 306131,
+            "remaining_block_micro_f1_percent": 88.264577814218
+          },
+          {
+            "marked_uncertain_percent": 40.0,
+            "n_remaining": 301113,
+            "remaining_block_micro_f1_percent": 89.18984441160354
+          },
+          {
+            "marked_uncertain_percent": 41.000089667334194,
+            "n_remaining": 296094,
+            "remaining_block_micro_f1_percent": 89.18053604236465
+          },
+          {
+            "marked_uncertain_percent": 42.000179334668374,
+            "n_remaining": 291075,
+            "remaining_block_micro_f1_percent": 88.99397753858946
+          },
+          {
+            "marked_uncertain_percent": 43.00006974125993,
+            "n_remaining": 286057,
+            "remaining_block_micro_f1_percent": 89.16936715852324
+          },
+          {
+            "marked_uncertain_percent": 44.00015940859412,
+            "n_remaining": 281038,
+            "remaining_block_micro_f1_percent": 88.97879305436948
+          },
+          {
+            "marked_uncertain_percent": 45.00004981518566,
+            "n_remaining": 276020,
+            "remaining_block_micro_f1_percent": 88.91320257080957
+          },
+          {
+            "marked_uncertain_percent": 46.000139482519856,
+            "n_remaining": 271001,
+            "remaining_block_micro_f1_percent": 88.70787408257472
+          },
+          {
+            "marked_uncertain_percent": 47.000029889111396,
+            "n_remaining": 265983,
+            "remaining_block_micro_f1_percent": 88.53055623437412
+          },
+          {
+            "marked_uncertain_percent": 48.00011955644558,
+            "n_remaining": 260964,
+            "remaining_block_micro_f1_percent": 88.40040465041423
+          },
+          {
+            "marked_uncertain_percent": 49.00000996303713,
+            "n_remaining": 255946,
+            "remaining_block_micro_f1_percent": 89.50802506759184
+          },
+          {
+            "marked_uncertain_percent": 50.00009963037132,
+            "n_remaining": 250927,
+            "remaining_block_micro_f1_percent": 90.40405851854507
+          },
+          {
+            "marked_uncertain_percent": 51.00018929770551,
+            "n_remaining": 245908,
+            "remaining_block_micro_f1_percent": 90.36883412630637
+          },
+          {
+            "marked_uncertain_percent": 52.00007970429705,
+            "n_remaining": 240890,
+            "remaining_block_micro_f1_percent": 90.56548162662105
+          },
+          {
+            "marked_uncertain_percent": 53.00016937163126,
+            "n_remaining": 235871,
+            "remaining_block_micro_f1_percent": 90.94215955196229
+          },
+          {
+            "marked_uncertain_percent": 54.0000597782228,
+            "n_remaining": 230853,
+            "remaining_block_micro_f1_percent": 90.74527300686579
+          },
+          {
+            "marked_uncertain_percent": 55.00014944555698,
+            "n_remaining": 225834,
+            "remaining_block_micro_f1_percent": 90.53959510441204
+          },
+          {
+            "marked_uncertain_percent": 56.00003985214853,
+            "n_remaining": 220816,
+            "remaining_block_micro_f1_percent": 91.43366935666477
+          },
+          {
+            "marked_uncertain_percent": 57.000129519482726,
+            "n_remaining": 215797,
+            "remaining_block_micro_f1_percent": 92.79978127794847
+          },
+          {
+            "marked_uncertain_percent": 58.000019926074266,
+            "n_remaining": 210779,
+            "remaining_block_micro_f1_percent": 92.97564771018261
+          },
+          {
+            "marked_uncertain_percent": 59.00010959340845,
+            "n_remaining": 205760,
+            "remaining_block_micro_f1_percent": 92.80430788969781
+          },
+          {
+            "marked_uncertain_percent": 60.0,
+            "n_remaining": 200742,
+            "remaining_block_micro_f1_percent": 92.62443709401028
+          },
+          {
+            "marked_uncertain_percent": 61.00008966733419,
+            "n_remaining": 195723,
+            "remaining_block_micro_f1_percent": 92.43530463660748
+          },
+          {
+            "marked_uncertain_percent": 62.00017933466838,
+            "n_remaining": 190704,
+            "remaining_block_micro_f1_percent": 92.30857969859365
+          },
+          {
+            "marked_uncertain_percent": 63.00006974125992,
+            "n_remaining": 185686,
+            "remaining_block_micro_f1_percent": 92.2714445736935
+          },
+          {
+            "marked_uncertain_percent": 64.00015940859412,
+            "n_remaining": 180667,
+            "remaining_block_micro_f1_percent": 92.26975595985985
+          },
+          {
+            "marked_uncertain_percent": 65.00004981518566,
+            "n_remaining": 175649,
+            "remaining_block_micro_f1_percent": 92.04891573535858
+          },
+          {
+            "marked_uncertain_percent": 66.00013948251986,
+            "n_remaining": 170630,
+            "remaining_block_micro_f1_percent": 91.96917306452558
+          },
+          {
+            "marked_uncertain_percent": 67.0000298891114,
+            "n_remaining": 165612,
+            "remaining_block_micro_f1_percent": 92.43533077313238
+          },
+          {
+            "marked_uncertain_percent": 68.00011955644558,
+            "n_remaining": 160593,
+            "remaining_block_micro_f1_percent": 93.73198084598955
+          },
+          {
+            "marked_uncertain_percent": 69.00000996303713,
+            "n_remaining": 155575,
+            "remaining_block_micro_f1_percent": 93.52980877390327
+          },
+          {
+            "marked_uncertain_percent": 70.00009963037132,
+            "n_remaining": 150556,
+            "remaining_block_micro_f1_percent": 93.55190095379791
+          },
+          {
+            "marked_uncertain_percent": 71.0001892977055,
+            "n_remaining": 145537,
+            "remaining_block_micro_f1_percent": 93.40786191827507
+          },
+          {
+            "marked_uncertain_percent": 72.00007970429706,
+            "n_remaining": 140519,
+            "remaining_block_micro_f1_percent": 93.19736121093945
+          },
+          {
+            "marked_uncertain_percent": 73.00016937163124,
+            "n_remaining": 135500,
+            "remaining_block_micro_f1_percent": 93.85239852398524
+          },
+          {
+            "marked_uncertain_percent": 74.00005977822279,
+            "n_remaining": 130482,
+            "remaining_block_micro_f1_percent": 93.95012338866664
+          },
+          {
+            "marked_uncertain_percent": 75.00014944555699,
+            "n_remaining": 125463,
+            "remaining_block_micro_f1_percent": 93.83483576831416
+          },
+          {
+            "marked_uncertain_percent": 76.00003985214853,
+            "n_remaining": 120445,
+            "remaining_block_micro_f1_percent": 93.78886628751712
+          },
+          {
+            "marked_uncertain_percent": 77.00012951948271,
+            "n_remaining": 115426,
+            "remaining_block_micro_f1_percent": 93.60629320950218
+          },
+          {
+            "marked_uncertain_percent": 78.00001992607426,
+            "n_remaining": 110408,
+            "remaining_block_micro_f1_percent": 93.46695891602059
+          },
+          {
+            "marked_uncertain_percent": 79.00010959340845,
+            "n_remaining": 105389,
+            "remaining_block_micro_f1_percent": 93.15583220260179
+          },
+          {
+            "marked_uncertain_percent": 80.00019926074265,
+            "n_remaining": 100370,
+            "remaining_block_micro_f1_percent": 93.2848460695427
+          },
+          {
+            "marked_uncertain_percent": 81.00008966733418,
+            "n_remaining": 95352,
+            "remaining_block_micro_f1_percent": 92.93145398103869
+          },
+          {
+            "marked_uncertain_percent": 82.00017933466837,
+            "n_remaining": 90333,
+            "remaining_block_micro_f1_percent": 92.53871785504744
+          },
+          {
+            "marked_uncertain_percent": 83.00006974125994,
+            "n_remaining": 85315,
+            "remaining_block_micro_f1_percent": 92.09986520541523
+          },
+          {
+            "marked_uncertain_percent": 84.00015940859412,
+            "n_remaining": 80296,
+            "remaining_block_micro_f1_percent": 92.30098635050314
+          },
+          {
+            "marked_uncertain_percent": 85.00004981518566,
+            "n_remaining": 75278,
+            "remaining_block_micro_f1_percent": 91.78777332022636
+          },
+          {
+            "marked_uncertain_percent": 86.00013948251986,
+            "n_remaining": 70259,
+            "remaining_block_micro_f1_percent": 94.05770079278099
+          },
+          {
+            "marked_uncertain_percent": 87.0000298891114,
+            "n_remaining": 65241,
+            "remaining_block_micro_f1_percent": 95.5580080011036
+          },
+          {
+            "marked_uncertain_percent": 88.00011955644558,
+            "n_remaining": 60222,
+            "remaining_block_micro_f1_percent": 95.18780512105211
+          },
+          {
+            "marked_uncertain_percent": 89.00000996303713,
+            "n_remaining": 55204,
+            "remaining_block_micro_f1_percent": 94.75038040721687
+          },
+          {
+            "marked_uncertain_percent": 90.00009963037132,
+            "n_remaining": 50185,
+            "remaining_block_micro_f1_percent": 94.22536614526251
+          },
+          {
+            "marked_uncertain_percent": 91.00018929770552,
+            "n_remaining": 45166,
+            "remaining_block_micro_f1_percent": 93.5836691316477
+          },
+          {
+            "marked_uncertain_percent": 92.00007970429705,
+            "n_remaining": 40148,
+            "remaining_block_micro_f1_percent": 93.10301883032778
+          },
+          {
+            "marked_uncertain_percent": 93.00016937163124,
+            "n_remaining": 35129,
+            "remaining_block_micro_f1_percent": 92.11762361581599
+          },
+          {
+            "marked_uncertain_percent": 94.00005977822279,
+            "n_remaining": 30111,
+            "remaining_block_micro_f1_percent": 90.80402510710371
+          },
+          {
+            "marked_uncertain_percent": 95.00014944555699,
+            "n_remaining": 25092,
+            "remaining_block_micro_f1_percent": 90.08050374621394
+          }
+        ],
+        "mean_entropy": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 501855,
+            "remaining_block_micro_f1_percent": 75.67005647932695
+          },
+          {
+            "marked_uncertain_percent": 1.000089667334192,
+            "n_remaining": 496836,
+            "remaining_block_micro_f1_percent": 76.03860914431306
+          },
+          {
+            "marked_uncertain_percent": 2.000179334668384,
+            "n_remaining": 491817,
+            "remaining_block_micro_f1_percent": 75.96222546047561
+          },
+          {
+            "marked_uncertain_percent": 3.0000697412599253,
+            "n_remaining": 486799,
+            "remaining_block_micro_f1_percent": 76.27306318210738
+          },
+          {
+            "marked_uncertain_percent": 4.000159408594117,
+            "n_remaining": 481780,
+            "remaining_block_micro_f1_percent": 77.06176486949212
+          },
+          {
+            "marked_uncertain_percent": 5.000049815185658,
+            "n_remaining": 476762,
+            "remaining_block_micro_f1_percent": 77.86678602283727
+          },
+          {
+            "marked_uncertain_percent": 6.000139482519851,
+            "n_remaining": 471743,
+            "remaining_block_micro_f1_percent": 78.6889694868472
+          },
+          {
+            "marked_uncertain_percent": 7.000029889111392,
+            "n_remaining": 466725,
+            "remaining_block_micro_f1_percent": 79.57863945592715
+          },
+          {
+            "marked_uncertain_percent": 8.000119556445584,
+            "n_remaining": 461706,
+            "remaining_block_micro_f1_percent": 80.43446213574683
+          },
+          {
+            "marked_uncertain_percent": 9.000009963037137,
+            "n_remaining": 456688,
+            "remaining_block_micro_f1_percent": 81.0563536681487
+          },
+          {
+            "marked_uncertain_percent": 10.000099630371317,
+            "n_remaining": 451669,
+            "remaining_block_micro_f1_percent": 81.5915965256053
+          },
+          {
+            "marked_uncertain_percent": 11.000189297705509,
+            "n_remaining": 446650,
+            "remaining_block_micro_f1_percent": 82.49139176821109
+          },
+          {
+            "marked_uncertain_percent": 12.000079704297061,
+            "n_remaining": 441632,
+            "remaining_block_micro_f1_percent": 82.8364500695806
+          },
+          {
+            "marked_uncertain_percent": 13.000169371631243,
+            "n_remaining": 436613,
+            "remaining_block_micro_f1_percent": 83.37859784329265
+          },
+          {
+            "marked_uncertain_percent": 14.000059778222795,
+            "n_remaining": 431595,
+            "remaining_block_micro_f1_percent": 84.15650539269129
+          },
+          {
+            "marked_uncertain_percent": 15.000149445556987,
+            "n_remaining": 426576,
+            "remaining_block_micro_f1_percent": 83.97048175930398
+          },
+          {
+            "marked_uncertain_percent": 16.00003985214853,
+            "n_remaining": 421558,
+            "remaining_block_micro_f1_percent": 83.87778677309548
+          },
+          {
+            "marked_uncertain_percent": 17.00012951948272,
+            "n_remaining": 416539,
+            "remaining_block_micro_f1_percent": 84.25565165909437
+          },
+          {
+            "marked_uncertain_percent": 18.000019926074263,
+            "n_remaining": 411521,
+            "remaining_block_micro_f1_percent": 85.2154901518295
+          },
+          {
+            "marked_uncertain_percent": 19.000109593408453,
+            "n_remaining": 406502,
+            "remaining_block_micro_f1_percent": 86.01694602967153
+          },
+          {
+            "marked_uncertain_percent": 19.999999999999996,
+            "n_remaining": 401484,
+            "remaining_block_micro_f1_percent": 86.77634648039758
+          },
+          {
+            "marked_uncertain_percent": 21.000089667334187,
+            "n_remaining": 396465,
+            "remaining_block_micro_f1_percent": 87.37428477806066
+          },
+          {
+            "marked_uncertain_percent": 22.00017933466838,
+            "n_remaining": 391446,
+            "remaining_block_micro_f1_percent": 87.63208928642104
+          },
+          {
+            "marked_uncertain_percent": 23.00006974125992,
+            "n_remaining": 386428,
+            "remaining_block_micro_f1_percent": 87.81007634140633
+          },
+          {
+            "marked_uncertain_percent": 24.00015940859411,
+            "n_remaining": 381409,
+            "remaining_block_micro_f1_percent": 87.97868632040236
+          },
+          {
+            "marked_uncertain_percent": 25.000049815185665,
+            "n_remaining": 376391,
+            "remaining_block_micro_f1_percent": 88.40294435634044
+          },
+          {
+            "marked_uncertain_percent": 26.000139482519845,
+            "n_remaining": 371372,
+            "remaining_block_micro_f1_percent": 89.06834739625121
+          },
+          {
+            "marked_uncertain_percent": 27.0000298891114,
+            "n_remaining": 366354,
+            "remaining_block_micro_f1_percent": 89.13761477906735
+          },
+          {
+            "marked_uncertain_percent": 28.00011955644559,
+            "n_remaining": 361335,
+            "remaining_block_micro_f1_percent": 89.24466633641173
+          },
+          {
+            "marked_uncertain_percent": 29.000009963037133,
+            "n_remaining": 356317,
+            "remaining_block_micro_f1_percent": 89.53712564935155
+          },
+          {
+            "marked_uncertain_percent": 30.000099630371324,
+            "n_remaining": 351298,
+            "remaining_block_micro_f1_percent": 89.567831299922
+          },
+          {
+            "marked_uncertain_percent": 31.000189297705518,
+            "n_remaining": 346279,
+            "remaining_block_micro_f1_percent": 89.41720404644809
+          },
+          {
+            "marked_uncertain_percent": 32.00007970429706,
+            "n_remaining": 341261,
+            "remaining_block_micro_f1_percent": 89.35184506873038
+          },
+          {
+            "marked_uncertain_percent": 33.00016937163125,
+            "n_remaining": 336242,
+            "remaining_block_micro_f1_percent": 89.25803439189632
+          },
+          {
+            "marked_uncertain_percent": 34.00005977822279,
+            "n_remaining": 331224,
+            "remaining_block_micro_f1_percent": 89.09529502693042
+          },
+          {
+            "marked_uncertain_percent": 35.000149445556985,
+            "n_remaining": 326205,
+            "remaining_block_micro_f1_percent": 89.32695697490841
+          },
+          {
+            "marked_uncertain_percent": 36.000039852148525,
+            "n_remaining": 321187,
+            "remaining_block_micro_f1_percent": 89.85295170726087
+          },
+          {
+            "marked_uncertain_percent": 37.00012951948272,
+            "n_remaining": 316168,
+            "remaining_block_micro_f1_percent": 89.69187267528656
+          },
+          {
+            "marked_uncertain_percent": 38.000019926074266,
+            "n_remaining": 311150,
+            "remaining_block_micro_f1_percent": 89.52948738550538
+          },
+          {
+            "marked_uncertain_percent": 39.00010959340845,
+            "n_remaining": 306131,
+            "remaining_block_micro_f1_percent": 89.35815059566
+          },
+          {
+            "marked_uncertain_percent": 40.0,
+            "n_remaining": 301113,
+            "remaining_block_micro_f1_percent": 89.21401600063761
+          },
+          {
+            "marked_uncertain_percent": 41.000089667334194,
+            "n_remaining": 296094,
+            "remaining_block_micro_f1_percent": 89.03152377285592
+          },
+          {
+            "marked_uncertain_percent": 42.000179334668374,
+            "n_remaining": 291075,
+            "remaining_block_micro_f1_percent": 89.0983423516276
+          },
+          {
+            "marked_uncertain_percent": 43.00006974125993,
+            "n_remaining": 286057,
+            "remaining_block_micro_f1_percent": 90.09847687698606
+          },
+          {
+            "marked_uncertain_percent": 44.00015940859412,
+            "n_remaining": 281038,
+            "remaining_block_micro_f1_percent": 89.93054320056363
+          },
+          {
+            "marked_uncertain_percent": 45.00004981518566,
+            "n_remaining": 276020,
+            "remaining_block_micro_f1_percent": 89.7953046880661
+          },
+          {
+            "marked_uncertain_percent": 46.000139482519856,
+            "n_remaining": 271001,
+            "remaining_block_micro_f1_percent": 89.64542566263593
+          },
+          {
+            "marked_uncertain_percent": 47.000029889111396,
+            "n_remaining": 265983,
+            "remaining_block_micro_f1_percent": 89.45007763654068
+          },
+          {
+            "marked_uncertain_percent": 48.00011955644558,
+            "n_remaining": 260964,
+            "remaining_block_micro_f1_percent": 89.24717585567358
+          },
+          {
+            "marked_uncertain_percent": 49.00000996303713,
+            "n_remaining": 255946,
+            "remaining_block_micro_f1_percent": 89.2743000476663
+          },
+          {
+            "marked_uncertain_percent": 50.00009963037132,
+            "n_remaining": 250927,
+            "remaining_block_micro_f1_percent": 89.11874768358925
+          },
+          {
+            "marked_uncertain_percent": 51.00018929770551,
+            "n_remaining": 245908,
+            "remaining_block_micro_f1_percent": 88.89666053971403
+          },
+          {
+            "marked_uncertain_percent": 52.00007970429705,
+            "n_remaining": 240890,
+            "remaining_block_micro_f1_percent": 88.66536593465896
+          },
+          {
+            "marked_uncertain_percent": 53.00016937163126,
+            "n_remaining": 235871,
+            "remaining_block_micro_f1_percent": 88.47420835965421
+          },
+          {
+            "marked_uncertain_percent": 54.0000597782228,
+            "n_remaining": 230853,
+            "remaining_block_micro_f1_percent": 90.16473686718388
+          },
+          {
+            "marked_uncertain_percent": 55.00014944555698,
+            "n_remaining": 225834,
+            "remaining_block_micro_f1_percent": 90.8131636511774
+          },
+          {
+            "marked_uncertain_percent": 56.00003985214853,
+            "n_remaining": 220816,
+            "remaining_block_micro_f1_percent": 90.60439460908631
+          },
+          {
+            "marked_uncertain_percent": 57.000129519482726,
+            "n_remaining": 215797,
+            "remaining_block_micro_f1_percent": 90.4113588233386
+          },
+          {
+            "marked_uncertain_percent": 58.000019926074266,
+            "n_remaining": 210779,
+            "remaining_block_micro_f1_percent": 91.04939296609244
+          },
+          {
+            "marked_uncertain_percent": 59.00010959340845,
+            "n_remaining": 205760,
+            "remaining_block_micro_f1_percent": 91.14356531881805
+          },
+          {
+            "marked_uncertain_percent": 60.0,
+            "n_remaining": 200742,
+            "remaining_block_micro_f1_percent": 91.00885714001056
+          },
+          {
+            "marked_uncertain_percent": 61.00008966733419,
+            "n_remaining": 195723,
+            "remaining_block_micro_f1_percent": 90.91062368755843
+          },
+          {
+            "marked_uncertain_percent": 62.00017933466838,
+            "n_remaining": 190704,
+            "remaining_block_micro_f1_percent": 90.7390510948905
+          },
+          {
+            "marked_uncertain_percent": 63.00006974125992,
+            "n_remaining": 185686,
+            "remaining_block_micro_f1_percent": 90.49201339896385
+          },
+          {
+            "marked_uncertain_percent": 64.00015940859412,
+            "n_remaining": 180667,
+            "remaining_block_micro_f1_percent": 90.22787780834352
+          },
+          {
+            "marked_uncertain_percent": 65.00004981518566,
+            "n_remaining": 175649,
+            "remaining_block_micro_f1_percent": 89.94870451867077
+          },
+          {
+            "marked_uncertain_percent": 66.00013948251986,
+            "n_remaining": 170630,
+            "remaining_block_micro_f1_percent": 89.65305046005977
+          },
+          {
+            "marked_uncertain_percent": 67.0000298891114,
+            "n_remaining": 165612,
+            "remaining_block_micro_f1_percent": 89.33954061299906
+          },
+          {
+            "marked_uncertain_percent": 68.00011955644558,
+            "n_remaining": 160593,
+            "remaining_block_micro_f1_percent": 89.00637014066616
+          },
+          {
+            "marked_uncertain_percent": 69.00000996303713,
+            "n_remaining": 155575,
+            "remaining_block_micro_f1_percent": 88.65177567089827
+          },
+          {
+            "marked_uncertain_percent": 70.00009963037132,
+            "n_remaining": 150556,
+            "remaining_block_micro_f1_percent": 88.27346635139084
+          },
+          {
+            "marked_uncertain_percent": 71.0001892977055,
+            "n_remaining": 145537,
+            "remaining_block_micro_f1_percent": 87.8690642242179
+          },
+          {
+            "marked_uncertain_percent": 72.00007970429706,
+            "n_remaining": 140519,
+            "remaining_block_micro_f1_percent": 88.18095773525289
+          },
+          {
+            "marked_uncertain_percent": 73.00016937163124,
+            "n_remaining": 135500,
+            "remaining_block_micro_f1_percent": 91.03911439114391
+          },
+          {
+            "marked_uncertain_percent": 74.00005977822279,
+            "n_remaining": 130482,
+            "remaining_block_micro_f1_percent": 90.69450192363698
+          },
+          {
+            "marked_uncertain_percent": 75.00014944555699,
+            "n_remaining": 125463,
+            "remaining_block_micro_f1_percent": 90.32224639933686
+          },
+          {
+            "marked_uncertain_percent": 76.00003985214853,
+            "n_remaining": 120445,
+            "remaining_block_micro_f1_percent": 90.87052181493628
+          },
+          {
+            "marked_uncertain_percent": 77.00012951948271,
+            "n_remaining": 115426,
+            "remaining_block_micro_f1_percent": 93.19390778507442
+          },
+          {
+            "marked_uncertain_percent": 78.00001992607426,
+            "n_remaining": 110408,
+            "remaining_block_micro_f1_percent": 93.18708789218174
+          },
+          {
+            "marked_uncertain_percent": 79.00010959340845,
+            "n_remaining": 105389,
+            "remaining_block_micro_f1_percent": 92.87591684141609
+          },
+          {
+            "marked_uncertain_percent": 80.00019926074265,
+            "n_remaining": 100370,
+            "remaining_block_micro_f1_percent": 92.51967719438079
+          },
+          {
+            "marked_uncertain_percent": 81.00008966733418,
+            "n_remaining": 95352,
+            "remaining_block_micro_f1_percent": 92.1816008054367
+          },
+          {
+            "marked_uncertain_percent": 82.00017933466837,
+            "n_remaining": 90333,
+            "remaining_block_micro_f1_percent": 92.02838386857516
+          },
+          {
+            "marked_uncertain_percent": 83.00006974125994,
+            "n_remaining": 85315,
+            "remaining_block_micro_f1_percent": 91.55951473949482
+          },
+          {
+            "marked_uncertain_percent": 84.00015940859412,
+            "n_remaining": 80296,
+            "remaining_block_micro_f1_percent": 91.03193185214705
+          },
+          {
+            "marked_uncertain_percent": 85.00004981518566,
+            "n_remaining": 75278,
+            "remaining_block_micro_f1_percent": 90.43412417970723
+          },
+          {
+            "marked_uncertain_percent": 86.00013948251986,
+            "n_remaining": 70259,
+            "remaining_block_micro_f1_percent": 89.75077925959664
+          },
+          {
+            "marked_uncertain_percent": 87.0000298891114,
+            "n_remaining": 65241,
+            "remaining_block_micro_f1_percent": 91.49307950521911
+          },
+          {
+            "marked_uncertain_percent": 88.00011955644558,
+            "n_remaining": 60222,
+            "remaining_block_micro_f1_percent": 91.6160207233237
+          },
+          {
+            "marked_uncertain_percent": 89.00000996303713,
+            "n_remaining": 55204,
+            "remaining_block_micro_f1_percent": 90.85392362872255
+          },
+          {
+            "marked_uncertain_percent": 90.00009963037132,
+            "n_remaining": 50185,
+            "remaining_block_micro_f1_percent": 89.93922486798844
+          },
+          {
+            "marked_uncertain_percent": 91.00018929770552,
+            "n_remaining": 45166,
+            "remaining_block_micro_f1_percent": 88.82123721383341
+          },
+          {
+            "marked_uncertain_percent": 92.00007970429705,
+            "n_remaining": 40148,
+            "remaining_block_micro_f1_percent": 87.42403108498556
+          },
+          {
+            "marked_uncertain_percent": 93.00016937163124,
+            "n_remaining": 35129,
+            "remaining_block_micro_f1_percent": 85.88915141336217
+          },
+          {
+            "marked_uncertain_percent": 94.00005977822279,
+            "n_remaining": 30111,
+            "remaining_block_micro_f1_percent": 83.53757762943775
+          },
+          {
+            "marked_uncertain_percent": 95.00014944555699,
+            "n_remaining": 25092,
+            "remaining_block_micro_f1_percent": 80.24469950581857
+          }
+        ],
+        "mean_logprob": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 501855,
+            "remaining_block_micro_f1_percent": 75.67005647932695
+          },
+          {
+            "marked_uncertain_percent": 1.000089667334192,
+            "n_remaining": 496836,
+            "remaining_block_micro_f1_percent": 76.40327856742853
+          },
+          {
+            "marked_uncertain_percent": 2.000179334668384,
+            "n_remaining": 491817,
+            "remaining_block_micro_f1_percent": 77.17660155221976
+          },
+          {
+            "marked_uncertain_percent": 3.0000697412599253,
+            "n_remaining": 486799,
+            "remaining_block_micro_f1_percent": 77.96545598265874
+          },
+          {
+            "marked_uncertain_percent": 4.000159408594117,
+            "n_remaining": 481780,
+            "remaining_block_micro_f1_percent": 78.77089452548509
+          },
+          {
+            "marked_uncertain_percent": 5.000049815185658,
+            "n_remaining": 476762,
+            "remaining_block_micro_f1_percent": 79.59298274804239
+          },
+          {
+            "marked_uncertain_percent": 6.000139482519851,
+            "n_remaining": 471743,
+            "remaining_block_micro_f1_percent": 80.43258034956158
+          },
+          {
+            "marked_uncertain_percent": 7.000029889111392,
+            "n_remaining": 466725,
+            "remaining_block_micro_f1_percent": 81.2460433121885
+          },
+          {
+            "marked_uncertain_percent": 8.000119556445584,
+            "n_remaining": 461706,
+            "remaining_block_micro_f1_percent": 81.91492563625185
+          },
+          {
+            "marked_uncertain_percent": 9.000009963037137,
+            "n_remaining": 456688,
+            "remaining_block_micro_f1_percent": 82.25030496729423
+          },
+          {
+            "marked_uncertain_percent": 10.000099630371317,
+            "n_remaining": 451669,
+            "remaining_block_micro_f1_percent": 82.85996150780193
+          },
+          {
+            "marked_uncertain_percent": 11.000189297705509,
+            "n_remaining": 446650,
+            "remaining_block_micro_f1_percent": 82.66840941529595
+          },
+          {
+            "marked_uncertain_percent": 12.000079704297061,
+            "n_remaining": 441632,
+            "remaining_block_micro_f1_percent": 83.17129397614514
+          },
+          {
+            "marked_uncertain_percent": 13.000169371631243,
+            "n_remaining": 436613,
+            "remaining_block_micro_f1_percent": 83.75289906682008
+          },
+          {
+            "marked_uncertain_percent": 14.000059778222795,
+            "n_remaining": 431595,
+            "remaining_block_micro_f1_percent": 84.11206092147665
+          },
+          {
+            "marked_uncertain_percent": 15.000149445556987,
+            "n_remaining": 426576,
+            "remaining_block_micro_f1_percent": 84.59744724067285
+          },
+          {
+            "marked_uncertain_percent": 16.00003985214853,
+            "n_remaining": 421558,
+            "remaining_block_micro_f1_percent": 85.32262918318456
+          },
+          {
+            "marked_uncertain_percent": 17.00012951948272,
+            "n_remaining": 416539,
+            "remaining_block_micro_f1_percent": 86.31241249323642
+          },
+          {
+            "marked_uncertain_percent": 18.000019926074263,
+            "n_remaining": 411521,
+            "remaining_block_micro_f1_percent": 87.2750372584577
+          },
+          {
+            "marked_uncertain_percent": 19.000109593408453,
+            "n_remaining": 406502,
+            "remaining_block_micro_f1_percent": 87.31903884155348
+          },
+          {
+            "marked_uncertain_percent": 19.999999999999996,
+            "n_remaining": 401484,
+            "remaining_block_micro_f1_percent": 87.16058820380209
+          },
+          {
+            "marked_uncertain_percent": 21.000089667334187,
+            "n_remaining": 396465,
+            "remaining_block_micro_f1_percent": 87.36910458394013
+          },
+          {
+            "marked_uncertain_percent": 22.00017933466838,
+            "n_remaining": 391446,
+            "remaining_block_micro_f1_percent": 87.20718925953025
+          },
+          {
+            "marked_uncertain_percent": 23.00006974125992,
+            "n_remaining": 386428,
+            "remaining_block_micro_f1_percent": 87.90175267921364
+          },
+          {
+            "marked_uncertain_percent": 24.00015940859411,
+            "n_remaining": 381409,
+            "remaining_block_micro_f1_percent": 88.19949871006985
+          },
+          {
+            "marked_uncertain_percent": 25.000049815185665,
+            "n_remaining": 376391,
+            "remaining_block_micro_f1_percent": 88.84649820799005
+          },
+          {
+            "marked_uncertain_percent": 26.000139482519845,
+            "n_remaining": 371372,
+            "remaining_block_micro_f1_percent": 89.1979513913198
+          },
+          {
+            "marked_uncertain_percent": 27.0000298891114,
+            "n_remaining": 366354,
+            "remaining_block_micro_f1_percent": 89.53771488778614
+          },
+          {
+            "marked_uncertain_percent": 28.00011955644559,
+            "n_remaining": 361335,
+            "remaining_block_micro_f1_percent": 89.57643184302655
+          },
+          {
+            "marked_uncertain_percent": 29.000009963037133,
+            "n_remaining": 356317,
+            "remaining_block_micro_f1_percent": 89.5435805757233
+          },
+          {
+            "marked_uncertain_percent": 30.000099630371324,
+            "n_remaining": 351298,
+            "remaining_block_micro_f1_percent": 89.60682952934546
+          },
+          {
+            "marked_uncertain_percent": 31.000189297705518,
+            "n_remaining": 346279,
+            "remaining_block_micro_f1_percent": 89.49690856217096
+          },
+          {
+            "marked_uncertain_percent": 32.00007970429706,
+            "n_remaining": 341261,
+            "remaining_block_micro_f1_percent": 89.34539839008852
+          },
+          {
+            "marked_uncertain_percent": 33.00016937163125,
+            "n_remaining": 336242,
+            "remaining_block_micro_f1_percent": 89.46621778362012
+          },
+          {
+            "marked_uncertain_percent": 34.00005977822279,
+            "n_remaining": 331224,
+            "remaining_block_micro_f1_percent": 89.60522184382775
+          },
+          {
+            "marked_uncertain_percent": 35.000149445556985,
+            "n_remaining": 326205,
+            "remaining_block_micro_f1_percent": 89.467359482534
+          },
+          {
+            "marked_uncertain_percent": 36.000039852148525,
+            "n_remaining": 321187,
+            "remaining_block_micro_f1_percent": 89.36881007014605
+          },
+          {
+            "marked_uncertain_percent": 37.00012951948272,
+            "n_remaining": 316168,
+            "remaining_block_micro_f1_percent": 89.2117481845095
+          },
+          {
+            "marked_uncertain_percent": 38.000019926074266,
+            "n_remaining": 311150,
+            "remaining_block_micro_f1_percent": 89.20906315282018
+          },
+          {
+            "marked_uncertain_percent": 39.00010959340845,
+            "n_remaining": 306131,
+            "remaining_block_micro_f1_percent": 89.23500070231371
+          },
+          {
+            "marked_uncertain_percent": 40.0,
+            "n_remaining": 301113,
+            "remaining_block_micro_f1_percent": 89.25752126278174
+          },
+          {
+            "marked_uncertain_percent": 41.000089667334194,
+            "n_remaining": 296094,
+            "remaining_block_micro_f1_percent": 89.07542874897837
+          },
+          {
+            "marked_uncertain_percent": 42.000179334668374,
+            "n_remaining": 291075,
+            "remaining_block_micro_f1_percent": 89.11998625783733
+          },
+          {
+            "marked_uncertain_percent": 43.00006974125993,
+            "n_remaining": 286057,
+            "remaining_block_micro_f1_percent": 90.03485319359429
+          },
+          {
+            "marked_uncertain_percent": 44.00015940859412,
+            "n_remaining": 281038,
+            "remaining_block_micro_f1_percent": 89.97608864281699
+          },
+          {
+            "marked_uncertain_percent": 45.00004981518566,
+            "n_remaining": 276020,
+            "remaining_block_micro_f1_percent": 89.79385551771611
+          },
+          {
+            "marked_uncertain_percent": 46.000139482519856,
+            "n_remaining": 271001,
+            "remaining_block_micro_f1_percent": 89.64542566263593
+          },
+          {
+            "marked_uncertain_percent": 47.000029889111396,
+            "n_remaining": 265983,
+            "remaining_block_micro_f1_percent": 89.45007763654068
+          },
+          {
+            "marked_uncertain_percent": 48.00011955644558,
+            "n_remaining": 260964,
+            "remaining_block_micro_f1_percent": 89.26212044573198
+          },
+          {
+            "marked_uncertain_percent": 49.00000996303713,
+            "n_remaining": 255946,
+            "remaining_block_micro_f1_percent": 89.27547216991084
+          },
+          {
+            "marked_uncertain_percent": 50.00009963037132,
+            "n_remaining": 250927,
+            "remaining_block_micro_f1_percent": 89.07889545565045
+          },
+          {
+            "marked_uncertain_percent": 51.00018929770551,
+            "n_remaining": 245908,
+            "remaining_block_micro_f1_percent": 89.51559119670772
+          },
+          {
+            "marked_uncertain_percent": 52.00007970429705,
+            "n_remaining": 240890,
+            "remaining_block_micro_f1_percent": 89.2971895886089
+          },
+          {
+            "marked_uncertain_percent": 53.00016937163126,
+            "n_remaining": 235871,
+            "remaining_block_micro_f1_percent": 89.06944897846705
+          },
+          {
+            "marked_uncertain_percent": 54.0000597782228,
+            "n_remaining": 230853,
+            "remaining_block_micro_f1_percent": 88.83185403698457
+          },
+          {
+            "marked_uncertain_percent": 55.00014944555698,
+            "n_remaining": 225834,
+            "remaining_block_micro_f1_percent": 88.58364993756476
+          },
+          {
+            "marked_uncertain_percent": 56.00003985214853,
+            "n_remaining": 220816,
+            "remaining_block_micro_f1_percent": 88.66703499746394
+          },
+          {
+            "marked_uncertain_percent": 57.000129519482726,
+            "n_remaining": 215797,
+            "remaining_block_micro_f1_percent": 90.72925017493291
+          },
+          {
+            "marked_uncertain_percent": 58.000019926074266,
+            "n_remaining": 210779,
+            "remaining_block_micro_f1_percent": 91.28850597070866
+          },
+          {
+            "marked_uncertain_percent": 59.00010959340845,
+            "n_remaining": 205760,
+            "remaining_block_micro_f1_percent": 91.17321150855365
+          },
+          {
+            "marked_uncertain_percent": 60.0,
+            "n_remaining": 200742,
+            "remaining_block_micro_f1_percent": 90.99490888802542
+          },
+          {
+            "marked_uncertain_percent": 61.00008966733419,
+            "n_remaining": 195723,
+            "remaining_block_micro_f1_percent": 90.91062368755843
+          },
+          {
+            "marked_uncertain_percent": 62.00017933466838,
+            "n_remaining": 190704,
+            "remaining_block_micro_f1_percent": 90.74219733199094
+          },
+          {
+            "marked_uncertain_percent": 63.00006974125992,
+            "n_remaining": 185686,
+            "remaining_block_micro_f1_percent": 90.49201339896385
+          },
+          {
+            "marked_uncertain_percent": 64.00015940859412,
+            "n_remaining": 180667,
+            "remaining_block_micro_f1_percent": 91.15942590511825
+          },
+          {
+            "marked_uncertain_percent": 65.00004981518566,
+            "n_remaining": 175649,
+            "remaining_block_micro_f1_percent": 93.01903227459309
+          },
+          {
+            "marked_uncertain_percent": 66.00013948251986,
+            "n_remaining": 170630,
+            "remaining_block_micro_f1_percent": 92.81369044130575
+          },
+          {
+            "marked_uncertain_percent": 67.0000298891114,
+            "n_remaining": 165612,
+            "remaining_block_micro_f1_percent": 92.59594715358791
+          },
+          {
+            "marked_uncertain_percent": 68.00011955644558,
+            "n_remaining": 160593,
+            "remaining_block_micro_f1_percent": 92.36454889067393
+          },
+          {
+            "marked_uncertain_percent": 69.00000996303713,
+            "n_remaining": 155575,
+            "remaining_block_micro_f1_percent": 92.11827093041941
+          },
+          {
+            "marked_uncertain_percent": 70.00009963037132,
+            "n_remaining": 150556,
+            "remaining_block_micro_f1_percent": 91.85552219772045
+          },
+          {
+            "marked_uncertain_percent": 71.0001892977055,
+            "n_remaining": 145537,
+            "remaining_block_micro_f1_percent": 91.65023327401278
+          },
+          {
+            "marked_uncertain_percent": 72.00007970429706,
+            "n_remaining": 140519,
+            "remaining_block_micro_f1_percent": 91.35205915214313
+          },
+          {
+            "marked_uncertain_percent": 73.00016937163124,
+            "n_remaining": 135500,
+            "remaining_block_micro_f1_percent": 91.32177121771218
+          },
+          {
+            "marked_uncertain_percent": 74.00005977822279,
+            "n_remaining": 130482,
+            "remaining_block_micro_f1_percent": 90.99109455710365
+          },
+          {
+            "marked_uncertain_percent": 75.00014944555699,
+            "n_remaining": 125463,
+            "remaining_block_micro_f1_percent": 90.63070387285495
+          },
+          {
+            "marked_uncertain_percent": 76.00003985214853,
+            "n_remaining": 120445,
+            "remaining_block_micro_f1_percent": 90.42965668977541
+          },
+          {
+            "marked_uncertain_percent": 77.00012951948271,
+            "n_remaining": 115426,
+            "remaining_block_micro_f1_percent": 90.06376379671825
+          },
+          {
+            "marked_uncertain_percent": 78.00001992607426,
+            "n_remaining": 110408,
+            "remaining_block_micro_f1_percent": 92.88729077603072
+          },
+          {
+            "marked_uncertain_percent": 79.00010959340845,
+            "n_remaining": 105389,
+            "remaining_block_micro_f1_percent": 92.87591684141609
+          },
+          {
+            "marked_uncertain_percent": 80.00019926074265,
+            "n_remaining": 100370,
+            "remaining_block_micro_f1_percent": 92.51967719438079
+          },
+          {
+            "marked_uncertain_percent": 81.00008966733418,
+            "n_remaining": 95352,
+            "remaining_block_micro_f1_percent": 92.1816008054367
+          },
+          {
+            "marked_uncertain_percent": 82.00017933466837,
+            "n_remaining": 90333,
+            "remaining_block_micro_f1_percent": 92.02838386857516
+          },
+          {
+            "marked_uncertain_percent": 83.00006974125994,
+            "n_remaining": 85315,
+            "remaining_block_micro_f1_percent": 91.55951473949482
+          },
+          {
+            "marked_uncertain_percent": 84.00015940859412,
+            "n_remaining": 80296,
+            "remaining_block_micro_f1_percent": 91.03193185214705
+          },
+          {
+            "marked_uncertain_percent": 85.00004981518566,
+            "n_remaining": 75278,
+            "remaining_block_micro_f1_percent": 90.43412417970723
+          },
+          {
+            "marked_uncertain_percent": 86.00013948251986,
+            "n_remaining": 70259,
+            "remaining_block_micro_f1_percent": 89.75077925959664
+          },
+          {
+            "marked_uncertain_percent": 87.0000298891114,
+            "n_remaining": 65241,
+            "remaining_block_micro_f1_percent": 91.49307950521911
+          },
+          {
+            "marked_uncertain_percent": 88.00011955644558,
+            "n_remaining": 60222,
+            "remaining_block_micro_f1_percent": 91.6160207233237
+          },
+          {
+            "marked_uncertain_percent": 89.00000996303713,
+            "n_remaining": 55204,
+            "remaining_block_micro_f1_percent": 90.85392362872255
+          },
+          {
+            "marked_uncertain_percent": 90.00009963037132,
+            "n_remaining": 50185,
+            "remaining_block_micro_f1_percent": 89.93922486798844
+          },
+          {
+            "marked_uncertain_percent": 91.00018929770552,
+            "n_remaining": 45166,
+            "remaining_block_micro_f1_percent": 88.82123721383341
+          },
+          {
+            "marked_uncertain_percent": 92.00007970429705,
+            "n_remaining": 40148,
+            "remaining_block_micro_f1_percent": 87.42403108498556
+          },
+          {
+            "marked_uncertain_percent": 93.00016937163124,
+            "n_remaining": 35129,
+            "remaining_block_micro_f1_percent": 85.88915141336217
+          },
+          {
+            "marked_uncertain_percent": 94.00005977822279,
+            "n_remaining": 30111,
+            "remaining_block_micro_f1_percent": 83.53757762943775
+          },
+          {
+            "marked_uncertain_percent": 95.00014944555699,
+            "n_remaining": 25092,
+            "remaining_block_micro_f1_percent": 80.24469950581857
+          }
+        ],
+        "min_logprob": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 501855,
+            "remaining_block_micro_f1_percent": 75.67005647932695
+          },
+          {
+            "marked_uncertain_percent": 1.000089667334192,
+            "n_remaining": 496836,
+            "remaining_block_micro_f1_percent": 76.44506432665573
+          },
+          {
+            "marked_uncertain_percent": 2.000179334668384,
+            "n_remaining": 491817,
+            "remaining_block_micro_f1_percent": 76.85637613513396
+          },
+          {
+            "marked_uncertain_percent": 3.0000697412599253,
+            "n_remaining": 486799,
+            "remaining_block_micro_f1_percent": 77.16808141755683
+          },
+          {
+            "marked_uncertain_percent": 4.000159408594117,
+            "n_remaining": 481780,
+            "remaining_block_micro_f1_percent": 77.19413352319766
+          },
+          {
+            "marked_uncertain_percent": 5.000049815185658,
+            "n_remaining": 476762,
+            "remaining_block_micro_f1_percent": 77.42409884043238
+          },
+          {
+            "marked_uncertain_percent": 6.000139482519851,
+            "n_remaining": 471743,
+            "remaining_block_micro_f1_percent": 78.05636601970485
+          },
+          {
+            "marked_uncertain_percent": 7.000029889111392,
+            "n_remaining": 466725,
+            "remaining_block_micro_f1_percent": 78.89337168402562
+          },
+          {
+            "marked_uncertain_percent": 8.000119556445584,
+            "n_remaining": 461706,
+            "remaining_block_micro_f1_percent": 79.7486947637182
+          },
+          {
+            "marked_uncertain_percent": 9.000009963037137,
+            "n_remaining": 456688,
+            "remaining_block_micro_f1_percent": 80.62259103564993
+          },
+          {
+            "marked_uncertain_percent": 10.000099630371317,
+            "n_remaining": 451669,
+            "remaining_block_micro_f1_percent": 81.21367897267365
+          },
+          {
+            "marked_uncertain_percent": 11.000189297705509,
+            "n_remaining": 446650,
+            "remaining_block_micro_f1_percent": 82.08287062354827
+          },
+          {
+            "marked_uncertain_percent": 12.000079704297061,
+            "n_remaining": 441632,
+            "remaining_block_micro_f1_percent": 82.56743516697856
+          },
+          {
+            "marked_uncertain_percent": 13.000169371631243,
+            "n_remaining": 436613,
+            "remaining_block_micro_f1_percent": 83.48541430381326
+          },
+          {
+            "marked_uncertain_percent": 14.000059778222795,
+            "n_remaining": 431595,
+            "remaining_block_micro_f1_percent": 84.13276270935232
+          },
+          {
+            "marked_uncertain_percent": 15.000149445556987,
+            "n_remaining": 426576,
+            "remaining_block_micro_f1_percent": 84.62644536866787
+          },
+          {
+            "marked_uncertain_percent": 16.00003985214853,
+            "n_remaining": 421558,
+            "remaining_block_micro_f1_percent": 85.52001745805087
+          },
+          {
+            "marked_uncertain_percent": 17.00012951948272,
+            "n_remaining": 416539,
+            "remaining_block_micro_f1_percent": 86.21165636807966
+          },
+          {
+            "marked_uncertain_percent": 18.000019926074263,
+            "n_remaining": 411521,
+            "remaining_block_micro_f1_percent": 86.04353361973446
+          },
+          {
+            "marked_uncertain_percent": 19.000109593408453,
+            "n_remaining": 406502,
+            "remaining_block_micro_f1_percent": 86.12955002490638
+          },
+          {
+            "marked_uncertain_percent": 19.999999999999996,
+            "n_remaining": 401484,
+            "remaining_block_micro_f1_percent": 86.32254577561696
+          },
+          {
+            "marked_uncertain_percent": 21.000089667334187,
+            "n_remaining": 396465,
+            "remaining_block_micro_f1_percent": 86.16680643920525
+          },
+          {
+            "marked_uncertain_percent": 22.00017933466838,
+            "n_remaining": 391446,
+            "remaining_block_micro_f1_percent": 86.86567812359897
+          },
+          {
+            "marked_uncertain_percent": 23.00006974125992,
+            "n_remaining": 386428,
+            "remaining_block_micro_f1_percent": 87.5987889139042
+          },
+          {
+            "marked_uncertain_percent": 24.00015940859411,
+            "n_remaining": 381409,
+            "remaining_block_micro_f1_percent": 88.34695381098079
+          },
+          {
+            "marked_uncertain_percent": 25.000049815185665,
+            "n_remaining": 376391,
+            "remaining_block_micro_f1_percent": 89.15542613930725
+          },
+          {
+            "marked_uncertain_percent": 26.000139482519845,
+            "n_remaining": 371372,
+            "remaining_block_micro_f1_percent": 89.49355363355342
+          },
+          {
+            "marked_uncertain_percent": 27.0000298891114,
+            "n_remaining": 366354,
+            "remaining_block_micro_f1_percent": 89.40778591198676
+          },
+          {
+            "marked_uncertain_percent": 28.00011955644559,
+            "n_remaining": 361335,
+            "remaining_block_micro_f1_percent": 89.60216973168943
+          },
+          {
+            "marked_uncertain_percent": 29.000009963037133,
+            "n_remaining": 356317,
+            "remaining_block_micro_f1_percent": 89.63591408773648
+          },
+          {
+            "marked_uncertain_percent": 30.000099630371324,
+            "n_remaining": 351298,
+            "remaining_block_micro_f1_percent": 89.53708817015753
+          },
+          {
+            "marked_uncertain_percent": 31.000189297705518,
+            "n_remaining": 346279,
+            "remaining_block_micro_f1_percent": 89.47293945055866
+          },
+          {
+            "marked_uncertain_percent": 32.00007970429706,
+            "n_remaining": 341261,
+            "remaining_block_micro_f1_percent": 89.4623176981841
+          },
+          {
+            "marked_uncertain_percent": 33.00016937163125,
+            "n_remaining": 336242,
+            "remaining_block_micro_f1_percent": 89.42012003259558
+          },
+          {
+            "marked_uncertain_percent": 34.00005977822279,
+            "n_remaining": 331224,
+            "remaining_block_micro_f1_percent": 89.37154312489433
+          },
+          {
+            "marked_uncertain_percent": 35.000149445556985,
+            "n_remaining": 326205,
+            "remaining_block_micro_f1_percent": 89.28189328796307
+          },
+          {
+            "marked_uncertain_percent": 36.000039852148525,
+            "n_remaining": 321187,
+            "remaining_block_micro_f1_percent": 89.14464159508323
+          },
+          {
+            "marked_uncertain_percent": 37.00012951948272,
+            "n_remaining": 316168,
+            "remaining_block_micro_f1_percent": 89.09598694365022
+          },
+          {
+            "marked_uncertain_percent": 38.000019926074266,
+            "n_remaining": 311150,
+            "remaining_block_micro_f1_percent": 88.98955487706893
+          },
+          {
+            "marked_uncertain_percent": 39.00010959340845,
+            "n_remaining": 306131,
+            "remaining_block_micro_f1_percent": 88.80903926750314
+          },
+          {
+            "marked_uncertain_percent": 40.0,
+            "n_remaining": 301113,
+            "remaining_block_micro_f1_percent": 88.79125112499294
+          },
+          {
+            "marked_uncertain_percent": 41.000089667334194,
+            "n_remaining": 296094,
+            "remaining_block_micro_f1_percent": 88.9683681533567
+          },
+          {
+            "marked_uncertain_percent": 42.000179334668374,
+            "n_remaining": 291075,
+            "remaining_block_micro_f1_percent": 89.01314094305592
+          },
+          {
+            "marked_uncertain_percent": 43.00006974125993,
+            "n_remaining": 286057,
+            "remaining_block_micro_f1_percent": 88.820409918303
+          },
+          {
+            "marked_uncertain_percent": 44.00015940859412,
+            "n_remaining": 281038,
+            "remaining_block_micro_f1_percent": 88.62182338331472
+          },
+          {
+            "marked_uncertain_percent": 45.00004981518566,
+            "n_remaining": 276020,
+            "remaining_block_micro_f1_percent": 88.41496992971524
+          },
+          {
+            "marked_uncertain_percent": 46.000139482519856,
+            "n_remaining": 271001,
+            "remaining_block_micro_f1_percent": 88.20373356555879
+          },
+          {
+            "marked_uncertain_percent": 47.000029889111396,
+            "n_remaining": 265983,
+            "remaining_block_micro_f1_percent": 88.36091028373994
+          },
+          {
+            "marked_uncertain_percent": 48.00011955644558,
+            "n_remaining": 260964,
+            "remaining_block_micro_f1_percent": 89.27744823040726
+          },
+          {
+            "marked_uncertain_percent": 49.00000996303713,
+            "n_remaining": 255946,
+            "remaining_block_micro_f1_percent": 89.21764747251373
+          },
+          {
+            "marked_uncertain_percent": 50.00009963037132,
+            "n_remaining": 250927,
+            "remaining_block_micro_f1_percent": 89.21678416431871
+          },
+          {
+            "marked_uncertain_percent": 51.00018929770551,
+            "n_remaining": 245908,
+            "remaining_block_micro_f1_percent": 89.04183678448851
+          },
+          {
+            "marked_uncertain_percent": 52.00007970429705,
+            "n_remaining": 240890,
+            "remaining_block_micro_f1_percent": 88.9248204574702
+          },
+          {
+            "marked_uncertain_percent": 53.00016937163126,
+            "n_remaining": 235871,
+            "remaining_block_micro_f1_percent": 88.68915636089218
+          },
+          {
+            "marked_uncertain_percent": 54.0000597782228,
+            "n_remaining": 230853,
+            "remaining_block_micro_f1_percent": 88.45109225351197
+          },
+          {
+            "marked_uncertain_percent": 55.00014944555698,
+            "n_remaining": 225834,
+            "remaining_block_micro_f1_percent": 88.25243320314922
+          },
+          {
+            "marked_uncertain_percent": 56.00003985214853,
+            "n_remaining": 220816,
+            "remaining_block_micro_f1_percent": 88.02170132599088
+          },
+          {
+            "marked_uncertain_percent": 57.000129519482726,
+            "n_remaining": 215797,
+            "remaining_block_micro_f1_percent": 89.4725135196504
+          },
+          {
+            "marked_uncertain_percent": 58.000019926074266,
+            "n_remaining": 210779,
+            "remaining_block_micro_f1_percent": 91.24390949762547
+          },
+          {
+            "marked_uncertain_percent": 59.00010959340845,
+            "n_remaining": 205760,
+            "remaining_block_micro_f1_percent": 92.87568040435458
+          },
+          {
+            "marked_uncertain_percent": 60.0,
+            "n_remaining": 200742,
+            "remaining_block_micro_f1_percent": 92.8126650128025
+          },
+          {
+            "marked_uncertain_percent": 61.00008966733419,
+            "n_remaining": 195723,
+            "remaining_block_micro_f1_percent": 93.59758434113517
+          },
+          {
+            "marked_uncertain_percent": 62.00017933466838,
+            "n_remaining": 190704,
+            "remaining_block_micro_f1_percent": 93.65036915848644
+          },
+          {
+            "marked_uncertain_percent": 63.00006974125992,
+            "n_remaining": 185686,
+            "remaining_block_micro_f1_percent": 93.47877599819049
+          },
+          {
+            "marked_uncertain_percent": 64.00015940859412,
+            "n_remaining": 180667,
+            "remaining_block_micro_f1_percent": 93.29761384204089
+          },
+          {
+            "marked_uncertain_percent": 65.00004981518566,
+            "n_remaining": 175649,
+            "remaining_block_micro_f1_percent": 93.17103997176186
+          },
+          {
+            "marked_uncertain_percent": 66.00013948251986,
+            "n_remaining": 170630,
+            "remaining_block_micro_f1_percent": 92.97016937232608
+          },
+          {
+            "marked_uncertain_percent": 67.0000298891114,
+            "n_remaining": 165612,
+            "remaining_block_micro_f1_percent": 92.75716735502259
+          },
+          {
+            "marked_uncertain_percent": 68.00011955644558,
+            "n_remaining": 160593,
+            "remaining_block_micro_f1_percent": 92.53080769398417
+          },
+          {
+            "marked_uncertain_percent": 69.00000996303713,
+            "n_remaining": 155575,
+            "remaining_block_micro_f1_percent": 92.31817451390005
+          },
+          {
+            "marked_uncertain_percent": 70.00009963037132,
+            "n_remaining": 150556,
+            "remaining_block_micro_f1_percent": 92.06607508169718
+          },
+          {
+            "marked_uncertain_percent": 71.0001892977055,
+            "n_remaining": 145537,
+            "remaining_block_micro_f1_percent": 91.85499220129589
+          },
+          {
+            "marked_uncertain_percent": 72.00007970429706,
+            "n_remaining": 140519,
+            "remaining_block_micro_f1_percent": 91.8366911236203
+          },
+          {
+            "marked_uncertain_percent": 73.00016937163124,
+            "n_remaining": 135500,
+            "remaining_block_micro_f1_percent": 91.53431734317343
+          },
+          {
+            "marked_uncertain_percent": 74.00005977822279,
+            "n_remaining": 130482,
+            "remaining_block_micro_f1_percent": 91.20874909949265
+          },
+          {
+            "marked_uncertain_percent": 75.00014944555699,
+            "n_remaining": 125463,
+            "remaining_block_micro_f1_percent": 90.85706542964859
+          },
+          {
+            "marked_uncertain_percent": 76.00003985214853,
+            "n_remaining": 120445,
+            "remaining_block_micro_f1_percent": 90.4761509402632
+          },
+          {
+            "marked_uncertain_percent": 77.00012951948271,
+            "n_remaining": 115426,
+            "remaining_block_micro_f1_percent": 90.06376379671825
+          },
+          {
+            "marked_uncertain_percent": 78.00001992607426,
+            "n_remaining": 110408,
+            "remaining_block_micro_f1_percent": 89.61307151655677
+          },
+          {
+            "marked_uncertain_percent": 79.00010959340845,
+            "n_remaining": 105389,
+            "remaining_block_micro_f1_percent": 91.81888052832838
+          },
+          {
+            "marked_uncertain_percent": 80.00019926074265,
+            "n_remaining": 100370,
+            "remaining_block_micro_f1_percent": 92.6412274584039
+          },
+          {
+            "marked_uncertain_percent": 81.00008966733418,
+            "n_remaining": 95352,
+            "remaining_block_micro_f1_percent": 92.25396425874654
+          },
+          {
+            "marked_uncertain_percent": 82.00017933466837,
+            "n_remaining": 90333,
+            "remaining_block_micro_f1_percent": 91.82358606489322
+          },
+          {
+            "marked_uncertain_percent": 83.00006974125994,
+            "n_remaining": 85315,
+            "remaining_block_micro_f1_percent": 91.34267127703217
+          },
+          {
+            "marked_uncertain_percent": 84.00015940859412,
+            "n_remaining": 80296,
+            "remaining_block_micro_f1_percent": 91.91740559928266
+          },
+          {
+            "marked_uncertain_percent": 85.00004981518566,
+            "n_remaining": 75278,
+            "remaining_block_micro_f1_percent": 92.55692234118868
+          },
+          {
+            "marked_uncertain_percent": 86.00013948251986,
+            "n_remaining": 70259,
+            "remaining_block_micro_f1_percent": 92.0252209681322
+          },
+          {
+            "marked_uncertain_percent": 87.0000298891114,
+            "n_remaining": 65241,
+            "remaining_block_micro_f1_percent": 91.47008782820619
+          },
+          {
+            "marked_uncertain_percent": 88.00011955644558,
+            "n_remaining": 60222,
+            "remaining_block_micro_f1_percent": 91.47819733652153
+          },
+          {
+            "marked_uncertain_percent": 89.00000996303713,
+            "n_remaining": 55204,
+            "remaining_block_micro_f1_percent": 90.70357220491269
+          },
+          {
+            "marked_uncertain_percent": 90.00009963037132,
+            "n_remaining": 50185,
+            "remaining_block_micro_f1_percent": 89.77383680382584
+          },
+          {
+            "marked_uncertain_percent": 91.00018929770552,
+            "n_remaining": 45166,
+            "remaining_block_micro_f1_percent": 88.75481556923349
+          },
+          {
+            "marked_uncertain_percent": 92.00007970429705,
+            "n_remaining": 40148,
+            "remaining_block_micro_f1_percent": 87.42403108498556
+          },
+          {
+            "marked_uncertain_percent": 93.00016937163124,
+            "n_remaining": 35129,
+            "remaining_block_micro_f1_percent": 95.02120754931822
+          },
+          {
+            "marked_uncertain_percent": 94.00005977822279,
+            "n_remaining": 30111,
+            "remaining_block_micro_f1_percent": 94.19149148151837
+          },
+          {
+            "marked_uncertain_percent": 95.00014944555699,
+            "n_remaining": 25092,
+            "remaining_block_micro_f1_percent": 93.02965088474414
+          }
+        ],
+        "sum_logprob": [
+          {
+            "marked_uncertain_percent": 0.0,
+            "n_remaining": 501855,
+            "remaining_block_micro_f1_percent": 75.67005647932695
+          },
+          {
+            "marked_uncertain_percent": 1.000089667334192,
+            "n_remaining": 496836,
+            "remaining_block_micro_f1_percent": 76.3368480889017
+          },
+          {
+            "marked_uncertain_percent": 2.000179334668384,
+            "n_remaining": 491817,
+            "remaining_block_micro_f1_percent": 77.05933415755938
+          },
+          {
+            "marked_uncertain_percent": 3.0000697412599253,
+            "n_remaining": 486799,
+            "remaining_block_micro_f1_percent": 77.84980263009957
+          },
+          {
+            "marked_uncertain_percent": 4.000159408594117,
+            "n_remaining": 481780,
+            "remaining_block_micro_f1_percent": 78.65681876388993
+          },
+          {
+            "marked_uncertain_percent": 5.000049815185658,
+            "n_remaining": 476762,
+            "remaining_block_micro_f1_percent": 79.48057585788048
+          },
+          {
+            "marked_uncertain_percent": 6.000139482519851,
+            "n_remaining": 471743,
+            "remaining_block_micro_f1_percent": 80.10788528156135
+          },
+          {
+            "marked_uncertain_percent": 7.000029889111392,
+            "n_remaining": 466725,
+            "remaining_block_micro_f1_percent": 80.7365557111589
+          },
+          {
+            "marked_uncertain_percent": 8.000119556445584,
+            "n_remaining": 461706,
+            "remaining_block_micro_f1_percent": 81.2638843396
+          },
+          {
+            "marked_uncertain_percent": 9.000009963037137,
+            "n_remaining": 456688,
+            "remaining_block_micro_f1_percent": 81.97869740744869
+          },
+          {
+            "marked_uncertain_percent": 10.000099630371317,
+            "n_remaining": 451669,
+            "remaining_block_micro_f1_percent": 82.73519770482197
+          },
+          {
+            "marked_uncertain_percent": 11.000189297705509,
+            "n_remaining": 446650,
+            "remaining_block_micro_f1_percent": 82.56159794621334
+          },
+          {
+            "marked_uncertain_percent": 12.000079704297061,
+            "n_remaining": 441632,
+            "remaining_block_micro_f1_percent": 82.65478658491759
+          },
+          {
+            "marked_uncertain_percent": 13.000169371631243,
+            "n_remaining": 436613,
+            "remaining_block_micro_f1_percent": 83.419040205147
+          },
+          {
+            "marked_uncertain_percent": 14.000059778222795,
+            "n_remaining": 431595,
+            "remaining_block_micro_f1_percent": 84.21830514442712
+          },
+          {
+            "marked_uncertain_percent": 15.000149445556987,
+            "n_remaining": 426576,
+            "remaining_block_micro_f1_percent": 84.91670524261833
+          },
+          {
+            "marked_uncertain_percent": 16.00003985214853,
+            "n_remaining": 421558,
+            "remaining_block_micro_f1_percent": 85.3953450864406
+          },
+          {
+            "marked_uncertain_percent": 17.00012951948272,
+            "n_remaining": 416539,
+            "remaining_block_micro_f1_percent": 85.66143637708021
+          },
+          {
+            "marked_uncertain_percent": 18.000019926074263,
+            "n_remaining": 411521,
+            "remaining_block_micro_f1_percent": 85.48659878988167
+          },
+          {
+            "marked_uncertain_percent": 19.000109593408453,
+            "n_remaining": 406502,
+            "remaining_block_micro_f1_percent": 85.96052751340062
+          },
+          {
+            "marked_uncertain_percent": 19.999999999999996,
+            "n_remaining": 401484,
+            "remaining_block_micro_f1_percent": 86.9524607741921
+          },
+          {
+            "marked_uncertain_percent": 21.000089667334187,
+            "n_remaining": 396465,
+            "remaining_block_micro_f1_percent": 86.91013375640343
+          },
+          {
+            "marked_uncertain_percent": 22.00017933466838,
+            "n_remaining": 391446,
+            "remaining_block_micro_f1_percent": 87.09713678445158
+          },
+          {
+            "marked_uncertain_percent": 23.00006974125992,
+            "n_remaining": 386428,
+            "remaining_block_micro_f1_percent": 87.67901042879693
+          },
+          {
+            "marked_uncertain_percent": 24.00015940859411,
+            "n_remaining": 381409,
+            "remaining_block_micro_f1_percent": 88.27642621738754
+          },
+          {
+            "marked_uncertain_percent": 25.000049815185665,
+            "n_remaining": 376391,
+            "remaining_block_micro_f1_percent": 88.9893754101453
+          },
+          {
+            "marked_uncertain_percent": 26.000139482519845,
+            "n_remaining": 371372,
+            "remaining_block_micro_f1_percent": 89.44616180002801
+          },
+          {
+            "marked_uncertain_percent": 27.0000298891114,
+            "n_remaining": 366354,
+            "remaining_block_micro_f1_percent": 89.56828641150364
+          },
+          {
+            "marked_uncertain_percent": 28.00011955644559,
+            "n_remaining": 361335,
+            "remaining_block_micro_f1_percent": 89.60327673765343
+          },
+          {
+            "marked_uncertain_percent": 29.000009963037133,
+            "n_remaining": 356317,
+            "remaining_block_micro_f1_percent": 89.63703668362723
+          },
+          {
+            "marked_uncertain_percent": 30.000099630371324,
+            "n_remaining": 351298,
+            "remaining_block_micro_f1_percent": 89.73151000005693
+          },
+          {
+            "marked_uncertain_percent": 31.000189297705518,
+            "n_remaining": 346279,
+            "remaining_block_micro_f1_percent": 89.62339616320943
+          },
+          {
+            "marked_uncertain_percent": 32.00007970429706,
+            "n_remaining": 341261,
+            "remaining_block_micro_f1_percent": 89.4869322893621
+          },
+          {
+            "marked_uncertain_percent": 33.00016937163125,
+            "n_remaining": 336242,
+            "remaining_block_micro_f1_percent": 89.45134754135414
+          },
+          {
+            "marked_uncertain_percent": 34.00005977822279,
+            "n_remaining": 331224,
+            "remaining_block_micro_f1_percent": 89.42860420742458
+          },
+          {
+            "marked_uncertain_percent": 35.000149445556985,
+            "n_remaining": 326205,
+            "remaining_block_micro_f1_percent": 89.2880244018332
+          },
+          {
+            "marked_uncertain_percent": 36.000039852148525,
+            "n_remaining": 321187,
+            "remaining_block_micro_f1_percent": 89.18573914884476
+          },
+          {
+            "marked_uncertain_percent": 37.00012951948272,
+            "n_remaining": 316168,
+            "remaining_block_micro_f1_percent": 89.01406846992738
+          },
+          {
+            "marked_uncertain_percent": 38.000019926074266,
+            "n_remaining": 311150,
+            "remaining_block_micro_f1_percent": 88.86742728587498
+          },
+          {
+            "marked_uncertain_percent": 39.00010959340845,
+            "n_remaining": 306131,
+            "remaining_block_micro_f1_percent": 88.93186250330741
+          },
+          {
+            "marked_uncertain_percent": 40.0,
+            "n_remaining": 301113,
+            "remaining_block_micro_f1_percent": 88.76069781112074
+          },
+          {
+            "marked_uncertain_percent": 41.000089667334194,
+            "n_remaining": 296094,
+            "remaining_block_micro_f1_percent": 88.65698055347289
+          },
+          {
+            "marked_uncertain_percent": 42.000179334668374,
+            "n_remaining": 291075,
+            "remaining_block_micro_f1_percent": 88.96950957656962
+          },
+          {
+            "marked_uncertain_percent": 43.00006974125993,
+            "n_remaining": 286057,
+            "remaining_block_micro_f1_percent": 89.95969334782929
+          },
+          {
+            "marked_uncertain_percent": 44.00015940859412,
+            "n_remaining": 281038,
+            "remaining_block_micro_f1_percent": 89.78038557063458
+          },
+          {
+            "marked_uncertain_percent": 45.00004981518566,
+            "n_remaining": 276020,
+            "remaining_block_micro_f1_percent": 89.5945945945946
+          },
+          {
+            "marked_uncertain_percent": 46.000139482519856,
+            "n_remaining": 271001,
+            "remaining_block_micro_f1_percent": 89.40188412588883
+          },
+          {
+            "marked_uncertain_percent": 47.000029889111396,
+            "n_remaining": 265983,
+            "remaining_block_micro_f1_percent": 89.37977239146862
+          },
+          {
+            "marked_uncertain_percent": 48.00011955644558,
+            "n_remaining": 260964,
+            "remaining_block_micro_f1_percent": 89.2594380834138
+          },
+          {
+            "marked_uncertain_percent": 49.00000996303713,
+            "n_remaining": 255946,
+            "remaining_block_micro_f1_percent": 89.0871511959554
+          },
+          {
+            "marked_uncertain_percent": 50.00009963037132,
+            "n_remaining": 250927,
+            "remaining_block_micro_f1_percent": 88.91629836566013
+          },
+          {
+            "marked_uncertain_percent": 51.00018929770551,
+            "n_remaining": 245908,
+            "remaining_block_micro_f1_percent": 89.39928753842901
+          },
+          {
+            "marked_uncertain_percent": 52.00007970429705,
+            "n_remaining": 240890,
+            "remaining_block_micro_f1_percent": 89.24446842957366
+          },
+          {
+            "marked_uncertain_percent": 53.00016937163126,
+            "n_remaining": 235871,
+            "remaining_block_micro_f1_percent": 89.01560598801888
+          },
+          {
+            "marked_uncertain_percent": 54.0000597782228,
+            "n_remaining": 230853,
+            "remaining_block_micro_f1_percent": 88.77684067350219
+          },
+          {
+            "marked_uncertain_percent": 55.00014944555698,
+            "n_remaining": 225834,
+            "remaining_block_micro_f1_percent": 89.60873916239362
+          },
+          {
+            "marked_uncertain_percent": 56.00003985214853,
+            "n_remaining": 220816,
+            "remaining_block_micro_f1_percent": 91.521900586914
+          },
+          {
+            "marked_uncertain_percent": 57.000129519482726,
+            "n_remaining": 215797,
+            "remaining_block_micro_f1_percent": 91.44056682901059
+          },
+          {
+            "marked_uncertain_percent": 58.000019926074266,
+            "n_remaining": 210779,
+            "remaining_block_micro_f1_percent": 91.23774190028419
+          },
+          {
+            "marked_uncertain_percent": 59.00010959340845,
+            "n_remaining": 205760,
+            "remaining_block_micro_f1_percent": 91.12266718507
+          },
+          {
+            "marked_uncertain_percent": 60.0,
+            "n_remaining": 200742,
+            "remaining_block_micro_f1_percent": 90.96302716920226
+          },
+          {
+            "marked_uncertain_percent": 61.00008966733419,
+            "n_remaining": 195723,
+            "remaining_block_micro_f1_percent": 90.75683491464979
+          },
+          {
+            "marked_uncertain_percent": 62.00017933466838,
+            "n_remaining": 190704,
+            "remaining_block_micro_f1_percent": 91.64674049836395
+          },
+          {
+            "marked_uncertain_percent": 63.00006974125992,
+            "n_remaining": 185686,
+            "remaining_block_micro_f1_percent": 93.39853300733496
+          },
+          {
+            "marked_uncertain_percent": 64.00015940859412,
+            "n_remaining": 180667,
+            "remaining_block_micro_f1_percent": 93.21735568753564
+          },
+          {
+            "marked_uncertain_percent": 65.00004981518566,
+            "n_remaining": 175649,
+            "remaining_block_micro_f1_percent": 93.02358681233596
+          },
+          {
+            "marked_uncertain_percent": 66.00013948251986,
+            "n_remaining": 170630,
+            "remaining_block_micro_f1_percent": 92.81837894860224
+          },
+          {
+            "marked_uncertain_percent": 67.0000298891114,
+            "n_remaining": 165612,
+            "remaining_block_micro_f1_percent": 92.60077772142115
+          },
+          {
+            "marked_uncertain_percent": 68.00011955644558,
+            "n_remaining": 160593,
+            "remaining_block_micro_f1_percent": 92.36953042785177
+          },
+          {
+            "marked_uncertain_percent": 69.00000996303713,
+            "n_remaining": 155575,
+            "remaining_block_micro_f1_percent": 92.12341314478549
+          },
+          {
+            "marked_uncertain_percent": 70.00009963037132,
+            "n_remaining": 150556,
+            "remaining_block_micro_f1_percent": 92.0853370174553
+          },
+          {
+            "marked_uncertain_percent": 71.0001892977055,
+            "n_remaining": 145537,
+            "remaining_block_micro_f1_percent": 91.8123913506531
+          },
+          {
+            "marked_uncertain_percent": 72.00007970429706,
+            "n_remaining": 140519,
+            "remaining_block_micro_f1_percent": 91.5200079704524
+          },
+          {
+            "marked_uncertain_percent": 73.00016937163124,
+            "n_remaining": 135500,
+            "remaining_block_micro_f1_percent": 91.20590405904059
+          },
+          {
+            "marked_uncertain_percent": 74.00005977822279,
+            "n_remaining": 130482,
+            "remaining_block_micro_f1_percent": 91.12674545147989
+          },
+          {
+            "marked_uncertain_percent": 75.00014944555699,
+            "n_remaining": 125463,
+            "remaining_block_micro_f1_percent": 90.77178132198337
+          },
+          {
+            "marked_uncertain_percent": 76.00003985214853,
+            "n_remaining": 120445,
+            "remaining_block_micro_f1_percent": 90.38731371165262
+          },
+          {
+            "marked_uncertain_percent": 77.00012951948271,
+            "n_remaining": 115426,
+            "remaining_block_micro_f1_percent": 92.81790930986087
+          },
+          {
+            "marked_uncertain_percent": 78.00001992607426,
+            "n_remaining": 110408,
+            "remaining_block_micro_f1_percent": 93.18799362365046
+          },
+          {
+            "marked_uncertain_percent": 79.00010959340845,
+            "n_remaining": 105389,
+            "remaining_block_micro_f1_percent": 92.8635815882113
+          },
+          {
+            "marked_uncertain_percent": 80.00019926074265,
+            "n_remaining": 100370,
+            "remaining_block_micro_f1_percent": 92.63325694928764
+          },
+          {
+            "marked_uncertain_percent": 81.00008966733418,
+            "n_remaining": 95352,
+            "remaining_block_micro_f1_percent": 92.29067035825153
+          },
+          {
+            "marked_uncertain_percent": 82.00017933466837,
+            "n_remaining": 90333,
+            "remaining_block_micro_f1_percent": 92.01620670186975
+          },
+          {
+            "marked_uncertain_percent": 83.00006974125994,
+            "n_remaining": 85315,
+            "remaining_block_micro_f1_percent": 91.55951473949482
+          },
+          {
+            "marked_uncertain_percent": 84.00015940859412,
+            "n_remaining": 80296,
+            "remaining_block_micro_f1_percent": 91.03193185214705
+          },
+          {
+            "marked_uncertain_percent": 85.00004981518566,
+            "n_remaining": 75278,
+            "remaining_block_micro_f1_percent": 90.43412417970723
+          },
+          {
+            "marked_uncertain_percent": 86.00013948251986,
+            "n_remaining": 70259,
+            "remaining_block_micro_f1_percent": 90.05678987745343
+          },
+          {
+            "marked_uncertain_percent": 87.0000298891114,
+            "n_remaining": 65241,
+            "remaining_block_micro_f1_percent": 91.41184224644012
+          },
+          {
+            "marked_uncertain_percent": 88.00011955644558,
+            "n_remaining": 60222,
+            "remaining_block_micro_f1_percent": 91.6160207233237
+          },
+          {
+            "marked_uncertain_percent": 89.00000996303713,
+            "n_remaining": 55204,
+            "remaining_block_micro_f1_percent": 90.85392362872255
+          },
+          {
+            "marked_uncertain_percent": 90.00009963037132,
+            "n_remaining": 50185,
+            "remaining_block_micro_f1_percent": 89.93922486798844
+          },
+          {
+            "marked_uncertain_percent": 91.00018929770552,
+            "n_remaining": 45166,
+            "remaining_block_micro_f1_percent": 88.82123721383341
+          },
+          {
+            "marked_uncertain_percent": 92.00007970429705,
+            "n_remaining": 40148,
+            "remaining_block_micro_f1_percent": 87.42403108498556
+          },
+          {
+            "marked_uncertain_percent": 93.00016937163124,
+            "n_remaining": 35129,
+            "remaining_block_micro_f1_percent": 85.88915141336217
+          },
+          {
+            "marked_uncertain_percent": 94.00005977822279,
+            "n_remaining": 30111,
+            "remaining_block_micro_f1_percent": 83.53757762943775
+          },
+          {
+            "marked_uncertain_percent": 95.00014944555699,
+            "n_remaining": 25092,
+            "remaining_block_micro_f1_percent": 80.24469950581857
+          }
+        ]
+      },
+      "id": "selected/copenhagen",
+      "implementation": {
+        "calibration.py": "f02f86be094b07be5f634aba9430cb92d850358183c13b423b3d5209379eb6e5",
+        "end_of_training.py": "b25ea59039d58eee009f85d5f407649b2496038be9f840fc5e4bde5b63496091",
+        "rc_curve.py": "5fc96e38d065373c15e685898348a537b7d404ad2427bce32114a8a3ade3ad93",
+        "signals.py": "6cdd2a3c99a2c37b3231d3902ef05b503ce2261e34de6f95ba7c208b051b2c59"
+      },
+      "original_block_micro_f1_percent": 75.6699817757849,
+      "provenance": {
+        "adaptation_languages": [
+          "en",
+          "es",
+          "nl"
+        ],
+        "backbone_language_exposure": "Not established by the codLLM historical/adaptation inventory",
+        "calibration_manifest": {
+          "digest": "85604fb2919f80cc9933e151948f7a2215472d5b8931a1d80f7ec6a393aca595",
+          "rows": 50505
+        },
+        "checkpoint_sha256": "79ffae640e6442e8404da407a8438fbbdbea5678264f447c156440457f160035",
+        "contract_sha256": "20c56b54272d6f920e38f81f654a44f45110d660d35c4254cb5810f963401b22",
+        "effective_config_sha256": "8571bd6a5f190fc840d13226d6c66252ebeab16147293e9598b47844dcfc181c",
+        "historical_training_languages": {
+          "en": 35148,
+          "es": 313531,
+          "nl": 571170
+        },
+        "holdout_languages": {
+          "da": 501855
+        },
+        "holdout_manifest": {
+          "digest": "0ab415e15fe0c8814e8b61c7d01d4371e78e7b42c7cdfca876c66da2bc0751b6",
+          "rows": 501855
+        },
+        "original_prediction_sha256": "5405b01925f48cf163bcc81fca0b70931123bbdc8978f330123c2f530e2c4586",
+        "reference_sha256": "f46ad29dd5aa08b853833596ff5f34bb90422e4cb71e18e53e23066a0ca7105f"
+      },
+      "regenerated_prediction_mismatches": 32,
+      "rows": 501855,
+      "scores_sha256": "d03ec67731a591d266aedef7c657a35cb6a9e5e39530064ca84bd76010bda9b6",
+      "temperature_applied": true,
+      "temperature_fit": {
+        "max_records": 2000,
+        "n_records": 2000,
+        "n_tokens": 10076,
+        "nll_after": 0.06748560816049576,
+        "nll_before": 0.10212381184101105,
+        "temperature": 1.945024013519287
+      },
+      "unique_exact_inputs": 2525
+    }
+  ],
+  "scope": "holdout/full",
+  "source_ledger_sha256": "a89172f6ec613f52fb3714e2ab18035d8ffc4324701298bf3086ac655a5e26e9",
+  "ties": "Production stable sort in frozen holdout manifest order; floor(coverage * rows) retained."
+}

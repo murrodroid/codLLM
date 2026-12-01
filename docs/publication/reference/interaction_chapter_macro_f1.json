@@ -1,0 +1,34 @@
+{
+  "cod-p20/floor-0_synthetic-0.3_pretrain-4": {
+    "prediction_sha256": "d21790743312fb2c633dd887c003c8cffb2e031fbfee7e6a02210e1642f884fb",
+    "chapter_macro_f1": 0.9388743548406541
+  },
+  "cod-p20/floor-0_synthetic-0.3_pretrain-48": {
+    "prediction_sha256": "0b9d3159e9ce0b141a09f022fd05f50ec49b9718c55e669b54984ac3120495ae",
+    "chapter_macro_f1": 0.9075199640925575
+  },
+  "cod-p20/floor-0_synthetic-0.6_pretrain-4": {
+    "prediction_sha256": "0f2c16fe90dc6b91700b92bcf8185078824dfce02262e781b5a9ef1c6c7b52c3",
+    "chapter_macro_f1": 0.9432238243371346
+  },
+  "cod-p20/floor-0_synthetic-0.6_pretrain-48": {
+    "prediction_sha256": "114295c24b6c357fdb7532754fb054d9f80aef078c8932174234e16d040f5655",
+    "chapter_macro_f1": 0.937796580321924
+  },
+  "cod-p20/floor-450_synthetic-0.3_pretrain-4": {
+    "prediction_sha256": "7c1a4f17da5696ea867046976ea53e7577252450dbdd2e8fd4f1d969c9b23e4e",
+    "chapter_macro_f1": 0.9354424400338232
+  },
+  "cod-p20/floor-450_synthetic-0.3_pretrain-48": {
+    "prediction_sha256": "b350c0a195fcec131297e16c2bc11f9f8450bcd93beced00d53ee02e484850f1",
+    "chapter_macro_f1": 0.9299565388602307
+  },
+  "cod-p20/floor-450_synthetic-0.6_pretrain-4": {
+    "prediction_sha256": "c5ad095bb29cb5a622986e95c8213695deaf64852e5de809b0018954e1393634",
+    "chapter_macro_f1": 0.9362113174869271
+  },
+  "cod-p20/floor-450_synthetic-0.6_pretrain-48": {
+    "prediction_sha256": "62f27af7acc377aec11e14a072d6d8f03ae69905b93f30d48e8b0a23cf8136df",
+    "chapter_macro_f1": 0.9370622570200098
+  }
+}

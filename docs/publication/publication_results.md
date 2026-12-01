@@ -158,7 +158,7 @@ launches.
 [Current scores](publication_progress.md), [earlier scores and scalar ledgers](reference/results.md),
 and [study plan](publication_plan.md). All comparisons above describe this seed and these tested settings.
 
-Regenerate the nine PNG/SVG pairs from the local aggregate evidence with [create.py](reference/figures/create.py):
+Regenerate the twelve PNG/SVG pairs from the local aggregate evidence with [create.py](reference/figures/create.py):
 
 ```sh
 uv run --no-sync python docs/publication/reference/figures/create.py

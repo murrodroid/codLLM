@@ -365,3 +365,60 @@ ordinary-bootstrap sensitivity. Checkpoints were selected using internal validat
 are complete; this is not the five-source aggregate or a recipe-selection decision.
 
 ![Full pilot holdout scores and paired differences](figures/source_pilots.png)
+
+### Presentation figure reference
+
+[publication_presentation.md](../publication_presentation.md) collects simpler figures with brief captions:
+the pilot recipe's grouped-COD validation scores, plain/enhanced full-archive holdout scores, and paired holdout
+differences. They share micro F1, block micro F1 (A00), and exact match, using the existing aggregate ledgers.
+Validation remains explicitly labelled; this collection is not a presentation outline or a report of test scores.
+
+The [COD-only interaction grid](figures/presentation_interaction.png)
+([editable SVG](figures/presentation_interaction.svg)) displays all eight `cod-p20/` recipes from
+[the aggregate ledger](paired_bootstrap.json). Floor 0/450, synthesis .30/.60, and pretraining 4/48 epochs
+are crossed in five panels. Macro F1 is shown at chapter, block, and full-code level, followed by block and
+full-code micro F1. All five panels and both floors use a shared 0–100% colour scale.
+The [chapter macro F1 ledger](interaction_chapter_macro_f1.json) reports first-letter macro F1 calculated from
+paired, checksum-verified validation predictions with the [chapter scorer](../../../experiments/publication_chapter_macro_f1.py).
+The [block macro F1 ledger](interaction_block_macro_f1.json) retains `pub_v1_chapter_block_macro_f1`
+from each run's `selected/val/selected.json` and its SHA-256 from the Phase 1 inventory. All scores use the
+full-code-macro-F1-selected checkpoint on the shared 75,536-row grouped-COD validation split. The figure shows
+point estimates for the COD-only runs.
+
+The [rare-code accuracy figure](figures/presentation_tail_accuracy.png) compares the same four matched floor pairs
+on nested validation cohorts defined by original historical training frequency. Accuracy is full-code-set exact
+match on records containing any qualifying reference code. The nominal 5%, 10%, 25%, and 50% cutoffs include all
+ties and cover 199, 263, 753, and 2,663 records. The overall reference covers all 75,536 records.
+The [aggregate ledger](tail_accuracy.json) contains the denominators and exact-match counts for all eight models.
+To reproduce it on HPC, run
+`uv run --no-sync python -m experiments.publication_tail_accuracy --ledger docs/publication/reference/paired_bootstrap.json --output <aggregate-json>`
+after sourcing `hpc/env.sh`.
+
+The uncertainty figures now use **only enhanced models on the actual held-out Belgium and Copenhagen
+archives**, with block micro F1 after three-character code collapse. They replace the earlier unscaled
+validation/exact-match figures. The [old aggregate ledger](validation_uncertainty.json) remains as an analysis-history
+record, not the data source for the current presentation figures.
+
+[Entropy overview](figures/presentation_uncertainty.png), [0–30% close-up](figures/presentation_uncertainty_detail.png),
+and [mean token log-probability companion](figures/presentation_uncertainty_logprob.png) use the
+[calibrated holdout ledger](holdout_uncertainty.json). Temperature is fitted on frozen validation and applied to
+scoring logits by the corrected production pipeline. Rankings use the existing stable sort and floor-count
+coverage method; block F1 is recomputed on all retained original records. Holdout labels are not used to fit
+temperature. These are descriptive rejection curves, without confidence intervals.
+
+The frozen language inventories confirm Dutch exposure via Amsterdam for the Belgium-excluded model.
+Danish is absent from the Copenhagen-excluded model's historical training and task adaptation, while
+multilingual-backbone pretraining exposure is not established by these inventories.
+
+| Held-out archive | Validation temperature | No records removed | 10% uncertain | 20% uncertain | 30% uncertain |
+|---|---:|---:|---:|---:|---:|
+| Belgium | 1.7633 | 76.74% | 79.83% | 84.54% | 86.75% |
+| Copenhagen | 1.9450 | 75.67% | 81.59% | 86.78% | 89.57% |
+
+Values are retained block micro F1 with the existing mean-token-entropy signal after temperature scaling.
+Each temperature used 2,000 frozen validation records. The calibration-sample token NLL decreased from
+0.05458 to 0.04109 for Belgium and 0.10212 to 0.06749 for Copenhagen; these are calibration-fit diagnostics,
+not held-out calibration estimates. Fresh pipeline predictions differ from archived predictions on 42 Belgian
+and 32 Copenhagen rows (74 of 543,892 total). Full-holdout block F1 differs by less than 0.004 percentage points
+from the recorded values. The pipeline preserves observed non-monotonic curve segments.
+Interactive H100 job `29814643` was verified `DONE`, and its SSH client closed.

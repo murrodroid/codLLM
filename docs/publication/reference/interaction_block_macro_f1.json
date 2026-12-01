@@ -1,0 +1,34 @@
+{
+  "cod-p20/floor-0_synthetic-0.3_pretrain-4": {
+    "selected_sha256": "4afaceb6237a5385d08c74de3d0c14c40b8c8d6c47b255d8e03ba2e514675a2d",
+    "pub_v1_chapter_block_macro_f1": 0.6620454404806242
+  },
+  "cod-p20/floor-0_synthetic-0.3_pretrain-48": {
+    "selected_sha256": "8e866b97fafae396402e21c5e69710b932bdf957841b2f3cd57abc9c8e084e18",
+    "pub_v1_chapter_block_macro_f1": 0.6597034564049151
+  },
+  "cod-p20/floor-0_synthetic-0.6_pretrain-4": {
+    "selected_sha256": "51a0a1c06ae522c51d057c022180672f7c9acf5feebce67191c96c25fdbfa746",
+    "pub_v1_chapter_block_macro_f1": 0.6535607818494393
+  },
+  "cod-p20/floor-0_synthetic-0.6_pretrain-48": {
+    "selected_sha256": "d7f02741141059ea16f4f0daa22a593781d710eab74a68711834d845edae13af",
+    "pub_v1_chapter_block_macro_f1": 0.6537600483760952
+  },
+  "cod-p20/floor-450_synthetic-0.3_pretrain-4": {
+    "selected_sha256": "5597a674c838a9a923100bf13eda8d347d0b478736b36924b78ebfb32ec8c669",
+    "pub_v1_chapter_block_macro_f1": 0.6519653510785925
+  },
+  "cod-p20/floor-450_synthetic-0.3_pretrain-48": {
+    "selected_sha256": "97c243ff875b1799d05c2908e35871fe54de94925f7e400cad0ea98dcf39ffea",
+    "pub_v1_chapter_block_macro_f1": 0.6418339416428704
+  },
+  "cod-p20/floor-450_synthetic-0.6_pretrain-4": {
+    "selected_sha256": "a35b80dadf04c0325eb1dbb5c897f096608211dad1803e6b6c7f2e3878615ebf",
+    "pub_v1_chapter_block_macro_f1": 0.647697627970928
+  },
+  "cod-p20/floor-450_synthetic-0.6_pretrain-48": {
+    "selected_sha256": "c2bd758aca0da43c408ba79ef8946e79dc7b21736bab1b51a73d39aba3ab6259",
+    "pub_v1_chapter_block_macro_f1": 0.6552720862732511
+  }
+}

@@ -45,6 +45,18 @@ class Config:
     bootstrap_sensitivity_input: str = "paired_bootstrap_multinomial.json"
     coverage_input: str = "label_coverage.json"
     source_pilot_input: str = "source_transfer_pilot_results.json"
+    uncertainty_input: str = "holdout_uncertainty.json"
+    presentation_run_id: str = "cod-p20/floor-0_synthetic-0.3_pretrain-48"
+    presentation_metrics: tuple[str, ...] = ("micro_f1", "block_micro_f1", "exact_match")
+    presentation_titles: tuple[str, ...] = ("Micro F1 (full codes)", "Block micro F1 (A00)", "Exact match")
+    interaction_patience: int = 20
+    interaction_metrics: tuple[str, ...] = ("chapter_macro_f1", "block_macro_f1", "macro_f1", "block_micro_f1", "micro_f1")
+    interaction_titles: tuple[str, ...] = (
+        "Chapter (A)", "Block (A00)", "Full code", "Block (A00)", "Full code"
+    )
+    title_fontsize: int = 15
+    note_fontsize: int = 9
+    legend_fontsize: int = 10
 
 
 def load(
@@ -133,8 +145,8 @@ def save(
     legend: bool = True,
 ) -> None:
     """Save compact captions with PNG previews and editable SVG copies."""
-    fig.suptitle(title, x=0.02, ha="left", fontsize=15, y=0.98)
-    fig.text(0.02, 0.02, note, fontsize=9)
+    fig.suptitle(title, x=0.02, ha="left", fontsize=config.title_fontsize, y=0.98)
+    fig.text(0.02, 0.02, note, fontsize=config.note_fontsize)
     if legend:
         handles = [
             Line2D([], [], color=color, marker=marker, ls="", label=label)
@@ -148,6 +160,7 @@ def save(
             bbox_to_anchor=(0.99, 0.97),
             ncol=2,
             frameon=False,
+            fontsize=config.legend_fontsize,
         )
     for extension in ("png", "svg"):
         path = config.output / f"{name}.{extension}"
@@ -674,6 +687,325 @@ def source_pilots(config: Config) -> None:
     )
 
 
+def presentation_figures(config: Config) -> None:
+    """Create concise validation and archive-holdout figures from existing aggregate evidence."""
+    phase1 = evidence(config)["runs"][config.presentation_run_id]
+    phase2 = json.loads((config.output.parent / config.source_pilot_input).read_text())
+    runs = {run["id"]: run for run in phase2["runs"]}
+    pairs = {pair["archive"]: pair for pair in phase2["pairs"]}
+    archives = ("belgium", "copenhagen")
+    if phase1["evidence"]["identity"]["scope"] != "selected/val":
+        raise ValueError("The internal presentation figure requires selected validation evidence")
+    if not all(run["completion_verified"] for run in runs.values()) or not all(
+        pairs[archive]["original_partitions_matched"] and pairs[archive]["prediction_rows_and_links_matched"]
+        for archive in archives
+    ):
+        raise ValueError("Presentation holdouts require verified completed and paired artifacts")
+    enhanced = runs["selected/belgium"]["config"]
+    if (
+        phase1["recipe"]["pretraining"] != enhanced["pretrain_num_train_epochs"]
+        or phase1["recipe"]["synthesis"] != enhanced["multicod_synthetic_ratio"]
+        or phase1["recipe"]["floor"] != enhanced["balance_floor"]
+    ):
+        raise ValueError("The validation illustration must use the pilot recipe")
+    display = replace(
+        config, names=("Plain", "Enhanced"), titles=config.presentation_titles,
+        title_fontsize=22, note_fontsize=12, legend_fontsize=14,
+    )
+    recipe = (
+        f"{enhanced['pretrain_num_train_epochs']:g} masterlist-pretraining epochs · "
+        f"synthetic ratio {enhanced['multicod_synthetic_ratio']:.2f} · "
+        f"COD perturbation rate {enhanced['base_perturbation_rate']:.2f} · floor {enhanced['balance_floor']:g}"
+    )
+    fig, ax = plt.subplots(figsize=(16, 9))
+    fig.subplots_adjust(left=0.25, right=0.94, top=0.78, bottom=0.23)
+    values = [100 * phase1["metrics"][metric]["estimate"] for metric in config.presentation_metrics]
+    ax.barh(range(len(values)), values, height=0.52, color=display.colors[1])
+    ax.set_yticks(range(len(values)), config.presentation_titles, fontsize=17)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xticks(range(0, 101, 20))
+    ax.tick_params(axis="x", labelsize=14)
+    ax.tick_params(axis="y", length=0, pad=12)
+    ax.set_xlabel("Validation score (%)", fontsize=16, labelpad=12)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.grid(axis="x", color="#E3E6E8")
+    ax.set_axisbelow(True)
+    for y, value in enumerate(values):
+        ax.text(value - 1.5, y, f"{value:.2f}%", va="center", ha="right", fontsize=19, color="white")
+    fig.text(
+        0.02, 0.90,
+        f"All five archives represented · {phase1['diagnostics']['rows']:,} validation records · COD-only input",
+        fontsize=17,
+    )
+    save(
+        fig, "presentation_validation", "Preliminary validation results",
+        f"Enhanced recipe: {recipe}\n"
+        "Grouped-COD validation guided checkpoint selection. These are validation scores; final test evaluation is pending.",
+        display, legend=False,
+    )
+
+    for differences in (False, True):
+        fig, axes = panels(1, display)
+        fig.set_size_inches(16, 9)
+        fig.subplots_adjust(left=0.14, right=0.97, top=0.71, bottom=0.25, wspace=0.23)
+        fig.text(
+            0.02, 0.89, "Each archive excluded entirely from training · full natural holdout · two of five archives complete",
+            fontsize=16,
+        )
+        fig.text(
+            0.02, 0.845,
+            "Plain: direct fine-tuning. Enhanced: masterlist pretraining + synthetic multi-COD + COD text perturbation.",
+            fontsize=14,
+        )
+        for column, (axis, metric) in enumerate(zip(axes[0], config.presentation_metrics, strict=True)):
+            axis.set_title(config.presentation_titles[column], fontsize=18, pad=18)
+            axis.set_yticks([0, 1], [archive.title() for archive in archives], fontsize=16)
+            axis.set_ylim(1.5, -0.5)
+            axis.tick_params(axis="x", labelsize=14)
+            if column:
+                axis.tick_params(labelleft=False)
+            if differences:
+                axis.axvline(0, color="#777777", linewidth=1)
+                axis.set_xlabel("Enhanced − plain (pp)", fontsize=14, labelpad=12)
+                upper = max(
+                    pairs[archive]["methods"]["bayesian"][metric]["ci95"][1] * 100
+                    for archive in archives
+                )
+                axis.set_xlim(-1, upper * 1.15)
+                for y, archive in enumerate(archives):
+                    result = pairs[archive]["methods"]["bayesian"][metric]
+                    value = result["estimate"] * 100
+                    low, high = np.asarray(result["ci95"]) * 100
+                    axis.plot([low, high], [y, y], color=display.colors[1], linewidth=3)
+                    axis.plot(value, y, "s", color=display.colors[1], ms=9)
+                    axis.annotate(
+                        f"{value:+.2f} pp", (value, y), xytext=(0, 17), textcoords="offset points",
+                        ha="center", fontsize=16,
+                    )
+                axis.margins(x=0.15)
+            else:
+                axis.set_xlim(0, 100)
+                axis.set_xticks([0, 25, 50, 75, 100])
+                axis.set_xlabel("Full holdout score (%)", fontsize=14, labelpad=12)
+                for y, archive in enumerate(archives):
+                    for index, arm in enumerate(("plain", "selected")):
+                        value = runs[f"{arm}/{archive}"]["bootstrap"]["bayesian"]["metrics"][metric]["estimate"] * 100
+                        position = y + (index - 0.5) * 0.30
+                        axis.barh(position, value, height=0.25, color=display.colors[index])
+                        axis.text(value + 1.5, position, f"{value:.2f}", va="center", fontsize=14)
+        counts = " · ".join(
+            f"{archive.title()}: {int(runs[f'plain/{archive}']['holdout_metrics']['pub_v1_row_count']):,} records"
+            for archive in archives
+        )
+        if differences:
+            note = (
+                "Whiskers: 95% paired Bayesian group-bootstrap intervals · 10,000 draws · single training seed\n"
+                "Conditional on these trained models and archives; no training-seed variation or selection correction.\n"
+                f"Enhanced: {recipe}"
+            )
+        else:
+            note = (
+                f"{counts} · selected checkpoints · seed 777\n"
+                f"Enhanced: {recipe}\n"
+                "Point estimates; paired uncertainty is shown in the companion differences figure."
+            )
+        save(
+            fig, "presentation_holdout_differences" if differences else "presentation_holdout",
+            "Dataset holdout: enhanced − plain" if differences else "Preliminary dataset-holdout results",
+            note, display, legend=not differences,
+        )
+
+
+def presentation_interaction(config: Config) -> None:
+    """Show the eight COD-only recipes as a validation grid at the final patience policy."""
+    data = evidence(config)
+    runs = [
+        run for run in data["runs"].values()
+        if run["input"] == "cod" and run["patience"] == config.interaction_patience
+    ]
+    cells = {
+        (run["recipe"]["floor"], run["recipe"]["synthesis"], run["recipe"]["pretraining"]): run
+        for run in runs
+    }
+    floors = sorted({cell[0] for cell in cells})
+    synthesis = sorted({cell[1] for cell in cells})
+    pretraining = sorted({cell[2] for cell in cells})
+    if len(runs) != 8 or len(cells) != 8 or tuple(map(len, (floors, synthesis, pretraining))) != (2, 2, 2):
+        raise ValueError("The presentation requires the complete eight-cell COD-only interaction grid")
+    if any(run["evidence"]["identity"]["scope"] != "selected/val" for run in runs):
+        raise ValueError("Interaction scores must come from selected validation predictions")
+    ids = {run["id"] for run in runs}
+    block_scores = json.loads((config.output.parent / "interaction_block_macro_f1.json").read_text())
+    chapter_scores = json.loads((config.output.parent / "interaction_chapter_macro_f1.json").read_text())
+    if block_scores.keys() != ids or chapter_scores.keys() != ids:
+        raise ValueError("Chapter and block macro F1 must cover the same eight interaction runs")
+    scores = {}
+    for cell, run in cells.items():
+        archived = block_scores[run["id"]]
+        if archived["selected_sha256"] != run["evidence"]["selected_sha256"]:
+            raise ValueError(f"Block macro F1 checkpoint mismatch for {run['id']}")
+        chapter = chapter_scores[run["id"]]
+        if chapter["prediction_sha256"] != run["evidence"]["prediction_sha256"]:
+            raise ValueError(f"Chapter macro F1 prediction mismatch for {run['id']}")
+        scores[cell] = {key: result["estimate"] for key, result in run["metrics"].items()}
+        scores[cell]["block_macro_f1"] = archived["pub_v1_chapter_block_macro_f1"]
+        scores[cell]["chapter_macro_f1"] = chapter["chapter_macro_f1"]
+    if sum(first in ids and second in ids for first, second in data["pairs"]) != 28:
+        raise ValueError("Interaction recipes require all 28 verified paired comparisons")
+    counts = {run["diagnostics"]["rows"] for run in runs}
+    if len(counts) != 1:
+        raise ValueError("Interaction recipes must have matching validation row counts")
+    display = replace(config, title_fontsize=24, note_fontsize=12)
+    fig, axes = plt.subplots(2, len(config.interaction_metrics), figsize=(16, 9), squeeze=False)
+    fig.subplots_adjust(left=0.12, right=0.98, top=0.72, bottom=0.27, wspace=0.15, hspace=0.19)
+    norm = matplotlib.colors.Normalize(vmin=0, vmax=100)
+    cmap = plt.get_cmap("Blues")
+    for label, group in (("Macro F1", axes[0, :3]), ("Micro F1", axes[0, 3:])):
+        left, right = group[0].get_position().x0, group[-1].get_position().x1
+        fig.text((left + right) / 2, 0.815, label, ha="center", fontsize=18, weight="bold")
+        fig.add_artist(Line2D([left, right], [0.798, 0.798], transform=fig.transFigure, color="#9babb7", linewidth=1))
+    for column, (metric, title) in enumerate(zip(config.interaction_metrics, config.interaction_titles, strict=True)):
+        values = np.array([
+            [[100 * scores[(floor, ratio, epochs)][metric] for epochs in pretraining]
+             for ratio in synthesis]
+            for floor in floors
+        ])
+        if not np.isfinite(values).all() or (values < 0).any() or (values > 100).any():
+            raise ValueError("Expected finite interaction scores from 0 to 100 percent")
+        for row, floor in enumerate(floors):
+            ax = axes[row, column]
+            ax.imshow(values[row], cmap=cmap, norm=norm, aspect="auto")
+            ax.set_xticks(range(2), [f"{epochs:g}" for epochs in pretraining], fontsize=15)
+            ax.set_yticks(range(2), [f"{ratio:.2f}" for ratio in synthesis], fontsize=15)
+            ax.tick_params(length=0, pad=8)
+            ax.tick_params(labelbottom=row == 1, labelleft=column == 0)
+            ax.spines[:].set_visible(False)
+            ax.set_xticks([0.5], minor=True)
+            ax.set_yticks([0.5], minor=True)
+            ax.grid(which="minor", color="white", linewidth=3)
+            ax.tick_params(which="minor", length=0)
+            if row == 0:
+                ax.set_title(title, fontsize=16, pad=12)
+            if column == 0:
+                ax.set_ylabel("Synthetic ratio", fontsize=14, labelpad=12)
+                ax.text(-0.62, 0.5, f"Floor {floor:g}", transform=ax.transAxes,
+                        rotation=90, ha="center", va="center", fontsize=19, weight="bold")
+            for y, x in np.ndindex(2, 2):
+                value = values[row, y, x]
+                ax.text(x, y, f"{value:.2f}%", ha="center", va="center", fontsize=18,
+                        color="white" if value >= 62 else "#102030")
+    fig.text(0.55, 0.20, "Pretraining epochs", ha="center", fontsize=14)
+    color_axis = fig.add_axes([0.32, 0.125, 0.46, 0.016])
+    colorbar = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap), cax=color_axis,
+                            orientation="horizontal", ticks=range(0, 101, 20), format="%.0f%%")
+    colorbar.ax.tick_params(labelsize=12, length=0)
+    colorbar.outline.set_visible(False)
+    fig.text(0.30, 0.127, "F1 score", ha="right", va="center", fontsize=13)
+    fig.text(0.02, 0.90, f"Grouped-COD validation · {next(iter(counts)):,} records · "
+             f"final patience-{config.interaction_patience} results · seed 777", fontsize=17)
+    save(
+        fig, "presentation_interaction", "COD-only interaction grid",
+        "All panels use the checkpoint selected by full-code macro F1. Values are validation point estimates.",
+        display, legend=False,
+    )
+
+
+def presentation_tail_accuracy(config: Config) -> None:
+    """Compare matched floors on nested rare-code cohorts and the entire validation panel."""
+    data = json.loads((config.output.parent / "tail_accuracy.json").read_text())
+    cohorts = data["cohorts"]
+    runs = {(r["synthesis"], r["pretraining"], r["floor"]): r for r in data["runs"]}
+    counts = np.array([c["rows"] for c in cohorts])
+    labels = [f"Rarest {c['percent']}%" for c in cohorts[:-1]] + ["All records"]
+    y = np.arange(len(cohorts))
+    fig, axes = plt.subplots(2, 2, figsize=(15, 8.6), sharex=True)
+    fig.subplots_adjust(left=0.11, right=0.87, top=0.80, bottom=0.16, wspace=0.76, hspace=0.52)
+    for ax, (synth, epochs) in zip(axes.flat, ((0.3, 48), (0.3, 4), (0.6, 48), (0.6, 4)), strict=True):
+        ax.set_title(f"Synthesis {synth:.0%}  ·  Pretraining {epochs} epochs", fontsize=15, loc="left")
+        ax.axhspan(3.55, 4.45, color="#edf0f2", zorder=0)
+        ax.set(xlim=(0, 100), ylim=(4.5, -0.75), yticks=y, yticklabels=labels, xticks=range(0, 101, 25))
+        ax.tick_params(axis="both", length=0, labelsize=11, pad=5)
+        ax.spines[:].set_visible(False)
+        ax.grid(axis="x", color="#dadfe2", linewidth=0.8)
+        ax.set_axisbelow(True)
+        for i, floor in enumerate((0, 450)):
+            scores = 100 * np.array(runs[synth, epochs, floor]["correct"]) / counts
+            color = config.colors[i]
+            ax.scatter(scores, y + (i - 0.5) * 0.23, color=color, marker=config.markers[i], s=40)
+            column = 1.10 + i * 0.19
+            ax.text(column, -0.63, f"Floor {floor}", transform=ax.get_yaxis_transform(),
+                    color=color, ha="center", fontsize=10, fontweight="bold")
+            for row, score in enumerate(scores):
+                ax.text(column, row, f"{score:.1f}%", transform=ax.get_yaxis_transform(),
+                        color=color, va="center", ha="center", fontsize=12)
+    for ax in axes[-1]:
+        ax.set_xlabel("Exact-match accuracy (%)", fontsize=12)
+    fig.text(0.02, 0.895, "Grouped-COD validation   ·   Full ICD10h code sets   ·   Matched floor 0 and floor 450 runs",
+             fontsize=15)
+    note = "Codes ranked by original training frequency. Each record counts once if any reference code qualifies.\n"
+    note += "Validation records at each cutoff (ties included): " + "   ·   ".join(
+        f"{c['percent']}% = {c['rows']:,}" for c in cohorts[:-1]
+    ) + f"   ·   Overall = {counts[-1]:,}"
+    save(fig, "presentation_tail_accuracy", "Validation accuracy on records with rare codes", note,
+         replace(config, title_fontsize=22, note_fontsize=11), legend=False)
+
+
+def presentation_uncertainty(config: Config) -> None:
+    """Plot calibrated enhanced-model block F1 on the actual held-out archives."""
+    data = json.loads((config.output.parent / config.uncertainty_input).read_text())
+    if data["scope"] != "holdout/full" or data["metric"] != "block_micro_f1" or data["arms"] != ["enhanced"]:
+        raise ValueError("Require enhanced-only full-holdout block-F1 evidence")
+    runs = {run["archive"]: run for run in data["runs"]}
+    if set(runs) != {"belgium", "copenhagen"} or not all(run["temperature_applied"] for run in runs.values()):
+        raise ValueError("Both held-out archives require applied validation temperature scaling")
+    display = replace(config, title_fontsize=23, note_fontsize=12)
+    variants = (
+        ("mean_entropy", 95, "presentation_uncertainty", "Mean token entropy"),
+        ("mean_entropy", 30, "presentation_uncertainty_detail", "Mean token entropy"),
+        ("mean_logprob", 95, "presentation_uncertainty_logprob", "Mean token log-probability"),
+    )
+    for signal, maximum, name, ranking in variants:
+        fig, axis = plt.subplots(figsize=(16, 9))
+        fig.subplots_adjust(left=0.10, right=0.96, top=0.74, bottom=0.25)
+        fig.text(0.02, 0.90, "Enhanced models only · each evaluated on its excluded archive", fontsize=18)
+        fig.text(0.02, 0.85, f"{ranking} · temperature fitted on validation and applied before uncertainty scoring", fontsize=15)
+        minimum = 100.0
+        for index, archive in enumerate(("belgium", "copenhagen")):
+            run = runs[archive]
+            points = [point for point in run["curves"][signal] if point["marked_uncertain_percent"] <= maximum + 0.01]
+            x = np.array([point["marked_uncertain_percent"] for point in points])
+            y = np.array([point["remaining_block_micro_f1_percent"] for point in points])
+            if not np.isfinite(y).all() or (y < 0).any() or (y > 100).any() or x[0] != 0:
+                raise ValueError("Invalid block-F1 rejection curve")
+            minimum = min(minimum, float(y.min()))
+            axis.plot(x, y, color=display.colors[index], linewidth=3,
+                      linestyle=("-", "--")[index], label=f"{archive.title()} · {run['rows']:,} held-out records")
+            axis.scatter(x[::10], y[::10], color=display.colors[index], marker=display.markers[index], s=42)
+            axis.annotate(f"{y[0]:.2f}%", (x[0], y[0]), xytext=(10, 14 if index == 0 else -23),
+                          textcoords="offset points", color=display.colors[index], fontsize=15,
+                          bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 2})
+        axis.set_xlim(0, maximum)
+        axis.set_xticks([0, 5, 10, 15, 20, 25, 30] if maximum == 30 else [0, 20, 40, 60, 80, 95])
+        lower = max(0, 10 * np.floor(minimum / 10))
+        axis.set_ylim(lower, 100.5)
+        axis.set_yticks(np.arange(lower, 101, 10))
+        axis.set_xlabel("Marked uncertain (%)", fontsize=17, labelpad=12)
+        axis.set_ylabel("Remaining block micro F1 (%)", fontsize=17, labelpad=12)
+        axis.tick_params(labelsize=15)
+        axis.spines[["top", "right"]].set_visible(False)
+        axis.grid(color="#E3E6E8", linewidth=0.8)
+        axis.set_axisbelow(True)
+        fig.legend(*axis.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(0.5, 0.12),
+                   ncol=2, frameon=False, fontsize=15, handlelength=3)
+        note = (
+            "Most uncertain records removed first; block F1 pools codes after collapsing to their first three characters (A00).\n"
+            "Archive holdout: Dutch was present via Amsterdam; Danish was absent from codLLM task adaptation.\n"
+            "Pretrained-backbone language exposure is not assessed. Holdout labels were not used to fit temperature."
+        )
+        save(fig, name, "Uncertainty on held-out Belgium and Copenhagen", note, display, legend=False)
+
+
 def main() -> None:
     """Create all examples using local aggregate evidence only."""
     config = Config()
@@ -694,7 +1026,12 @@ def main() -> None:
     consistency(runs, scores, labels, config)
     legacy(config)
     source_pilots(config)
-    print(f"Created nine PNG/SVG figure pairs in {config.output}")
+    presentation_figures(config)
+    presentation_interaction(config)
+    presentation_tail_accuracy(config)
+    if (config.output.parent / config.uncertainty_input).exists():
+        presentation_uncertainty(config)
+    print(f"Created publication PNG/SVG figure pairs in {config.output}")
 
 
 if __name__ == "__main__":

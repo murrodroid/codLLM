@@ -696,6 +696,13 @@ fit on validation logits, then per-record signals: sum/mean/min logprob, mean an
 curves). The artifacts (`temperature.json`, `predictions.jsonl`, `test_rows.parquet`, `rc_curves.json`) are logged
 to W&B as an `end_of_training_eval` artifact.
 
+The validation-fitted temperature divides token logits before uncertainty softmax; it does not change greedy
+generation. This connection was fixed on 25 October 2026: earlier versions fitted and saved temperature but
+scored unscaled logits. Sequence-level entropy and aggregate log-probability rankings can change after scaling;
+earlier risk-coverage artifacts are not retrospectively calibrated. Calibration uses the first 2,000 validation
+rows by default (missing text/label rows are skipped), never holdout labels. Token calibration does not establish
+that a sequence score is a probability of correct coding.
+
 - `CODLLM_UNCERTAINTY_EVAL=true|false` toggles the pass. Default is `true`.
 - The pass is wrapped in a Python `try/except`, but a native-code SIGFPE that has been observed on large models will
   still terminate the process (the catch never fires). If you do not need the uncertainty artifacts on a given run,

@@ -1,6 +1,7 @@
 # Publication progress
 
-Updated: 2026-10-25. **Phase 1 complete**, confirmed by Lucas; **Phase 2a pilots 4/4 complete**.
+Updated: 2026-10-28. **Phase 1 complete**, confirmed by Lucas; **Phase 2a pilots 4/4 complete**;
+**Phase 2b six runs submitted**.
 
 | Work | Status |
 |---|---|
@@ -13,10 +14,15 @@ Updated: 2026-10-25. **Phase 1 complete**, confirmed by Lucas; **Phase 2a pilots
 | Checkpoint consistency | All eight continuation windows recovered for each input setting. |
 | Paired prediction uncertainty | Completed 20 October on interactive A100 job `29760834`: 32 selected models, 144 paired comparisons, 10,000 Bayesian and 10,000 ordinary group-bootstrap draws per model; six reported metrics plus macro-support sensitivity. |
 | Phase 2a: Copenhagen/Belgium pilots | 4/4 complete. Initial LSF `29760677[1-4]`, patience 20 / max 120; selected validation and full-holdout exports recovered on 25 October. |
-| Phase 2b: remaining source folds | Six runs configured with the same recipe; not submitted. |
+| Phase 2b: remaining source folds | Six runs submitted on 28 October as H100 array `29834986[1-6]`, with the unchanged pilot recipe, patience 20 / max 120 and one-week auto-resume policy. |
 | Phase 3 onward | No results recorded. |
 
-Next: review the four completed pilots before requesting the remaining six submissions.
+Next: monitor the remaining six source-fold runs and recover their paired full-holdout results after completion.
+
+Remaining-fold array mapping: `[1]` enhanced Amsterdam, `[2]` plain Amsterdam, `[3]` enhanced Madrid,
+`[4]` plain Madrid, `[5]` enhanced Ipswich, `[6]` plain Ipswich. All six data caches were built before submission.
+Pilot completion markers and unchanged contract checksums were verified, with matching original partitions
+within each pilot pair. The new recipes retain COD-only input and seed 777.
 
 Pilot array mapping: [`[1]` selected Copenhagen](https://wandb.ai/codllmdev/codllm/runs/oen5w7vh),
 [`[2]` plain Copenhagen](https://wandb.ai/codllmdev/codllm/runs/ymfxna72),

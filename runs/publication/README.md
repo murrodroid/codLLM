@@ -6,6 +6,7 @@
 
 Phase 1 is complete. Phase 2 now compares plain fine-tuning with a selected enhanced recipe across
 five held-out archives. Lucas approved the four Copenhagen/Belgium pilots on 2026-10-20 with patience 20.
+Lucas requested the remaining six Amsterdam/Madrid/Ipswich jobs on 2026-10-28 with the same recipe.
 Only the Phase 2 source specs have been migrated to this contrast.
 
 ## Legacy versus v1
