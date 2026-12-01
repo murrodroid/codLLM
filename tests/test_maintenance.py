@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import subprocess
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -412,15 +412,12 @@ def test_maintenance_status_attaches_dtu_work3_quota(
         output_dir=str(tmp_path / "runs"),
     )
 
-    report = build_maintenance_status(
-        cfg,
-        repo_dir=tmp_path,
-        environ={"RUN_STORAGE_DIR": "/work3/s234805/codllm"},
-    )
+    run_root = Path("/work3") / tmp_path.relative_to(tmp_path.anchor) / "quota-fixture"
+    report = build_maintenance_status(cfg, repo_dir=tmp_path, environ={"RUN_STORAGE_DIR": str(run_root)})
 
     run_storage = next(root for root in report.roots if root.name == "HPC run storage")
 
-    assert run_storage.path == Path("/work3/s234805/codllm")
+    assert run_storage.path == run_root
     assert run_storage.quota is not None
     assert run_storage.quota.source == "getquota_work3.sh"
     assert run_storage.quota.used_bytes == 390 * 1024**3

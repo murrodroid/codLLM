@@ -691,17 +691,24 @@ runtime callback that periodically checks elapsed time.
 
 #### End-of-training uncertainty pass
 
-After the final test evaluation, the trainer can run a per-record uncertainty pass on the test split (temperature
-fit on validation logits, then per-record signals: sum/mean/min logprob, mean and first-token entropy, risk-coverage
-curves). The artifacts (`temperature.json`, `predictions.jsonl`, `test_rows.parquet`, `rc_curves.json`) are logged
-to W&B as an `end_of_training_eval` artifact.
+After final test evaluation, the trainer can fit one temperature on the validation reference tokens and apply it
+when scoring the greedy test predictions. It records the sum, mean and minimum selected-token log-probability,
+mean and first-token entropy, and risk–coverage curves. Predictions and test records stay in the run directory.
+The W&B artifact contains aggregate curves and the temperature fit.
 
-The validation-fitted temperature divides token logits before uncertainty softmax; it does not change greedy
-generation. This connection was fixed on 25 October 2026: earlier versions fitted and saved temperature but
-scored unscaled logits. Sequence-level entropy and aggregate log-probability rankings can change after scaling;
-earlier risk-coverage artifacts are not retrospectively calibrated. Calibration uses the first 2,000 validation
-rows by default (missing text/label rows are skipped), never holdout labels. Token calibration does not establish
-that a sequence score is a probability of correct coding.
+The default fit covers every validation row with usable input and reference text. Identical input/reference
+pairs share computation with their original multiplicity. For an explicit compute budget, set
+`CODLLM_UNCERTAINTY_TEMPERATURE_MAX_RECORDS` to a positive integer. The cap uses reproducible, source-stratified
+sampling with the resolved data seed. `temperature.json` records sample size, source counts, token count and fit loss.
+Earlier publication runs used the first 2,000 validation records. The 25 October 2026 runs applied the resulting
+temperature to scoring logits. Earlier runs stored temperature and used raw scores.
+
+For a fitted correctness estimator, pass `--correctness-model <private-estimator-file>` to
+`uv run python -m codllm.inference`, or set `CODLLM_CORRECTNESS_MODEL_PATH`. Use the matching local
+checkpoint for `--hf-model` and the same input fields, batch size, precision and sequence lengths as the fit.
+The output includes `p_exact_correct`, the estimated probability that all codes in `prediction_raw_text`
+match the reference as an unordered set. A malformed extra token counts as an error. Read estimator bundles
+from trusted private storage. The fitted bundle contains historical training evidence.
 
 - `CODLLM_UNCERTAINTY_EVAL=true|false` toggles the pass. Default is `true`.
 - The pass is wrapped in a Python `try/except`, but a native-code SIGFPE that has been observed on large models will

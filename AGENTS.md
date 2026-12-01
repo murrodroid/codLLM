@@ -386,6 +386,14 @@ unexpected dependency downloads.
   Do not claim absent multilingual-backbone exposure. Reuse `reference/figures/create.py` for figures.
   Existing `source_transfer_label_*` metrics index sources, not languages; do not describe them as verified
   cross-lingual transfer without a separate language/exposure audit.
+* The baseline temperature fit now uses all eligible validation rows by default. An explicit
+  `CODLLM_UNCERTAINTY_TEMPERATURE_MAX_RECORDS` uses seeded source-stratified sampling. Keep raw uncertainty
+  artifacts private. The October figures retain their original source snapshot and calibration.
+* For the matched correctness comparison, use `uv run --no-sync python -m experiments.publication_correctness
+  --stage score --batch-size 32 --output <private-root>` on a GPU, then the same command with `--stage compare`
+  on CPU using the same source snapshot. Outputs include a private estimator and an aggregate comparison per archive.
+  Point `CODLLM_CORRECTNESS_MODEL_PATH` or the inference flag `--correctness-model` at a trusted fitted bundle.
+  Use the matching frozen checkpoint and decoding settings. The score is a probability for the raw emitted code set.
 * Use existing docstring style.
 * Ensure all functions and classes have docstrings.
 * Use Google style for docstrings.

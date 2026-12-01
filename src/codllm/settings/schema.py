@@ -170,8 +170,10 @@ class Config:
         default_factory=default_multicod_synthetic_text_separators
     )
     inference_validate_registry: bool = False
+    correctness_model_path: str | None = None
     final_test_eval_enabled: bool = True
     uncertainty_eval: bool = True
+    uncertainty_temperature_max_records: int | None = None
 
     auto_resume: bool = False
     per_size_output_dir: bool = False

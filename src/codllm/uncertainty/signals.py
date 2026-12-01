@@ -1,17 +1,12 @@
-"""Per-record uncertainty signals from greedy seq2seq generation.
-
-Mirrors the contract of ``experiments/uncertainty/inference.py`` so the offline
-analysis notebooks and the production end-of-training callback agree on what
-``mean_logprob`` etc. mean. Greedy decoding keeps the per-step argmax aligned
-with the generated sequence for clean bookkeeping.
-"""
+"""Compute calibrated per-token summaries from a single greedy seq2seq generation."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import math
+from collections.abc import Sequence
+from dataclasses import asdict, dataclass
 from typing import Any
 
-import numpy as np
 import torch
 
 
@@ -29,70 +24,18 @@ class UncertaintySignals:
 
     def as_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable snapshot of the signals."""
-        return {
-            "prediction": self.prediction,
-            "n_tokens": self.n_tokens,
-            "sum_logprob": self.sum_logprob,
-            "mean_logprob": self.mean_logprob,
-            "min_logprob": self.min_logprob,
-            "mean_entropy": self.mean_entropy,
-            "first_token_entropy": self.first_token_entropy,
-        }
+        return asdict(self)
 
 
-# Sentinel values for generations that produce zero usable tokens (immediate EOS,
-# pad-only output, etc.). 0.0 across the board would have ranked these AS THE
-# MOST CONFIDENT outputs on RC curves (since 0 > any typical -2 to -3 logprob),
-# poisoning the high-coverage buckets. -1e9 / +1e9 keep them at the minimum
-# confidence end after orientation while remaining JSON-safe (no inf/NaN).
+# Empty generations rank last on all five signals and serialize to finite JSON.
 _EMPTY_LOGPROB_SENTINEL = -1e9
 _EMPTY_ENTROPY_SENTINEL = 1e9
-_EMPTY_SIGNALS = UncertaintySignals(
-    prediction="",
-    n_tokens=0,
-    sum_logprob=_EMPTY_LOGPROB_SENTINEL,
-    mean_logprob=_EMPTY_LOGPROB_SENTINEL,
-    min_logprob=_EMPTY_LOGPROB_SENTINEL,
-    mean_entropy=_EMPTY_ENTROPY_SENTINEL,
-    first_token_entropy=_EMPTY_ENTROPY_SENTINEL,
-)
-
-
-def _resolve_decoder_start_token_id(model: Any, tokenizer: Any) -> int | None:
-    """Return the decoder start token id used by encoder-decoder generation."""
-    decoder_start_id = getattr(model.config, "decoder_start_token_id", None)
-    if decoder_start_id is not None:
-        return int(decoder_start_id)
-    pad_id = getattr(tokenizer, "pad_token_id", None)
-    if pad_id is not None:
-        return int(pad_id)
-    return None
-
-
-def _strip_decoder_start(sequence: torch.Tensor, decoder_start_id: int | None) -> torch.Tensor:
-    """Drop the leading decoder_start_token_id when present."""
-    if sequence.numel() == 0:
-        return sequence
-    if decoder_start_id is None:
-        return sequence
-    if int(sequence[0].item()) == decoder_start_id:
-        return sequence[1:]
-    return sequence
-
-
-def _step_entropy(log_probs: torch.Tensor) -> float:
-    """Numerical-stable Shannon entropy of one softmax distribution."""
-    probs = log_probs.exp()
-    entropy = -(probs * log_probs).nan_to_num(nan=0.0).sum().item()
-    return float(entropy)
 
 
 def _aggregate_signals(
-    decoded: str,
-    token_logprobs: list[float],
-    token_entropies: list[float],
+    decoded: str, token_logprobs: list[float], token_entropies: list[float]
 ) -> UncertaintySignals:
-    """Build an UncertaintySignals dataclass from per-token streams."""
+    """Build one record's summaries from its usable generated tokens."""
     if not token_logprobs:
         return UncertaintySignals(
             prediction=decoded,
@@ -103,15 +46,104 @@ def _aggregate_signals(
             mean_entropy=_EMPTY_ENTROPY_SENTINEL,
             first_token_entropy=_EMPTY_ENTROPY_SENTINEL,
         )
+    total = sum(token_logprobs)
+    entropy = sum(token_entropies)
+    if not math.isfinite(total) or not math.isfinite(entropy):
+        raise ValueError("Non-finite uncertainty on a generated token.")
     return UncertaintySignals(
-        prediction=decoded,
-        n_tokens=len(token_logprobs),
-        sum_logprob=float(sum(token_logprobs)),
-        mean_logprob=float(np.mean(token_logprobs)),
-        min_logprob=float(min(token_logprobs)),
-        mean_entropy=float(np.mean(token_entropies)),
-        first_token_entropy=float(token_entropies[0]),
+        decoded,
+        len(token_logprobs),
+        total,
+        total / len(token_logprobs),
+        min(token_logprobs),
+        entropy / len(token_entropies),
+        token_entropies[0],
     )
+
+
+def compute_batch_signals(
+    model: Any,
+    tokenizer: Any,
+    texts: Sequence[str],
+    *,
+    device: str,
+    max_source_length: int | None,
+    max_new_tokens: int,
+    temperatures: Sequence[float] = (1.0,),
+) -> dict[float, list[UncertaintySignals]]:
+    """Generate a batch once and summarize its selected tokens at every requested temperature."""
+    result: dict[float, list[UncertaintySignals]] = {float(t): [] for t in temperatures}
+    if not result or any(not math.isfinite(t) or t <= 0 for t in result):
+        raise ValueError("Uncertainty temperatures must be finite and positive.")
+    if not texts:
+        return result
+    inputs = tokenizer(
+        list(texts),
+        return_tensors="pt",
+        truncation=True,
+        max_length=max_source_length,
+        padding=True,
+        return_token_type_ids=False,
+    )
+    was_training = getattr(model, "training", False)
+    if was_training:
+        model.eval()
+    try:
+        with torch.no_grad():
+            output = model.generate(
+                **{key: value.to(device) for key, value in inputs.items()},
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                num_beams=1,
+                output_scores=True,
+                return_dict_in_generate=True,
+            )
+    finally:
+        if was_training:
+            model.train()
+    n_steps = len(output.scores)
+    sequences = output.sequences
+    if (
+        sequences.ndim != 2
+        or sequences.shape[0] != len(texts)
+        or sequences.shape[1] < n_steps
+    ):
+        raise ValueError(
+            "Generated sequences do not align with the batch and its scored time steps."
+        )
+    generated = sequences[:, sequences.shape[1] - n_steps :]
+    decoded = [
+        tokenizer.decode(row, skip_special_tokens=True).strip()
+        for row in generated.cpu()
+    ]
+    stops = torch.zeros_like(generated, dtype=torch.bool)
+    generation = getattr(model, "generation_config", None)
+    eos = getattr(generation, "eos_token_id", None)
+    eos = tokenizer.eos_token_id if eos is None else eos
+    pad = getattr(generation, "pad_token_id", None)
+    stop_ids = list(eos) if isinstance(eos, (list, tuple)) else [eos]
+    stop_ids.append(tokenizer.pad_token_id if pad is None else pad)
+    for token_id in stop_ids:
+        if token_id is not None:
+            stops |= generated.eq(token_id)
+    counts = (~stops).cumprod(dim=1).sum(dim=1).tolist()
+    for temperature, rows in result.items():
+        steps = []
+        for ids, logits in zip(generated.T, output.scores, strict=True):
+            log_probs = torch.log_softmax(logits.float() / temperature, dim=-1)
+            chosen = log_probs.gather(1, ids[:, None]).squeeze(1)
+            entropy = -(
+                log_probs.exp() * log_probs.masked_fill(log_probs.isneginf(), 0.0)
+            ).sum(dim=1)
+            steps.append(torch.stack([chosen, entropy], dim=1))
+        paired = (
+            torch.stack(steps, dim=-1).tolist() if steps else [([], []) for _ in texts]
+        )
+        for text, count, (log_probs, entropies) in zip(
+            decoded, counts, paired, strict=True
+        ):
+            rows.append(_aggregate_signals(text, log_probs[:count], entropies[:count]))
+    return result
 
 
 def compute_per_record_signals(
@@ -121,48 +153,16 @@ def compute_per_record_signals(
     *,
     device: str,
     max_new_tokens: int,
+    temperature: float = 1.0,
+    max_source_length: int | None = None,
 ) -> UncertaintySignals:
-    """Run greedy generation on one source string and return uncertainty signals.
-
-    ``output_scores=True, return_dict_in_generate=True`` is required for
-    per-step logits; greedy keeps the argmax decoder aligned with the per-step
-    distribution so the bookkeeping stays simple. Returns zeroed signals when
-    generation produces no usable tokens (e.g. an immediate EOS or pad).
-    """
-    inputs = tokenizer(source_text, return_tensors="pt", truncation=True).to(device)
-    with torch.no_grad():
-        output = model.generate(
-            **inputs,
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            num_beams=1,
-            output_scores=True,
-            return_dict_in_generate=True,
-        )
-
-    decoder_start_id = _resolve_decoder_start_token_id(model, tokenizer)
-    sequence = output.sequences[0]
-    generated_ids = _strip_decoder_start(sequence, decoder_start_id)
-
-    if generated_ids.numel() == 0:
-        return _EMPTY_SIGNALS
-
-    pad_id = getattr(tokenizer, "pad_token_id", None)
-    eos_id = getattr(tokenizer, "eos_token_id", None)
-
-    token_logprobs: list[float] = []
-    token_entropies: list[float] = []
-
-    for step_idx, step_scores in enumerate(output.scores):
-        if step_idx >= generated_ids.shape[0]:
-            break
-        token_id = int(generated_ids[step_idx].item())
-        if token_id == eos_id or token_id == pad_id:
-            break
-
-        log_probs = torch.log_softmax(step_scores[0], dim=-1)
-        token_logprobs.append(float(log_probs[token_id].item()))
-        token_entropies.append(_step_entropy(log_probs))
-
-    decoded = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
-    return _aggregate_signals(decoded, token_logprobs, token_entropies)
+    """Score one record with the shared greedy batch implementation."""
+    return compute_batch_signals(
+        model,
+        tokenizer,
+        [source_text],
+        device=device,
+        max_source_length=max_source_length,
+        max_new_tokens=max_new_tokens,
+        temperatures=(temperature,),
+    )[temperature][0]

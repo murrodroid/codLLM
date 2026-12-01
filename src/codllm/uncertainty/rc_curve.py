@@ -9,8 +9,8 @@ evaluate the chosen metric on the kept set.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Callable, Sequence
 
 import numpy as np
 
@@ -56,6 +56,7 @@ class RcCurvePoint:
 def _kept_indices_for_coverage(
     confidences: Sequence[float],
     coverage: float,
+    ranked: list[int] | None = None,
 ) -> tuple[list[int], float]:
     """Return indices of the top-k most-confident records and the threshold value.
 
@@ -71,11 +72,10 @@ def _kept_indices_for_coverage(
         return [], float("inf")
 
     keep_count = max(1, int(np.floor(coverage * n)))
-    sorted_indices = sorted(
-        range(n), key=lambda idx: confidences[idx], reverse=True
-    )
-    kept = sorted_indices[:keep_count]
-    threshold = float(confidences[sorted_indices[keep_count - 1]])
+    if ranked is None:
+        ranked = sorted(range(n), key=confidences.__getitem__, reverse=True)
+    kept = ranked[:keep_count]
+    threshold = float(confidences[kept[-1]])
     return kept, threshold
 
 
@@ -121,10 +121,13 @@ def compute_rc_curve_by_coverage(
 
     confidences = _orient_as_confidence(raw_scores, direction)
     sorted_coverages = sorted({float(c) for c in coverages}, reverse=True)
+    ranked = sorted(range(len(confidences)), key=confidences.__getitem__, reverse=True)
 
     points: list[RcCurvePoint] = []
     for coverage in sorted_coverages:
-        kept_indices, threshold = _kept_indices_for_coverage(confidences, coverage)
+        kept_indices, threshold = _kept_indices_for_coverage(
+            confidences, coverage, ranked
+        )
         if kept_indices:
             kept_inputs = [metric_inputs[idx] for idx in kept_indices]
             metric_value = float(metric_fn(kept_inputs))

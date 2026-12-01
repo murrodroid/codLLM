@@ -1,53 +1,247 @@
-"""Post-hoc temperature scaling (Guo et al. 2017) for seq2seq next-token logits.
-
-A single learned scalar `T > 0` rescales raw logits before softmax to minimize
-validation NLL. Argmax is preserved, so accuracy and exact_match are unchanged
-and quantile-based RC curves are invariant. We still fit and persist T because:
-
-  * "We applied temperature scaling on val" is a one-line methodology bullet
-    that lets reviewers stop poking at calibration.
-  * Absolute-threshold use cases (e.g. "hand to human if p<0.9") need
-    calibrated probabilities, even if the quantile RC curve does not.
-
-Fit uses teacher-forced forward passes (one per record), which is much
-cheaper than autoregressive generation, and LBFGS for the 1-D optimization.
-"""
+"""Fit one positive temperature to validation-token NLL with bounded logit memory."""
 
 from __future__ import annotations
 
-import json
-import logging
-from dataclasses import dataclass
+import math
+from collections.abc import Callable, Iterator
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
+import numpy as np
 import pandas as pd
 import torch
 
-logger = logging.getLogger(__name__)
+from codllm.config import Config
+from codllm.evaluation.artifacts import write_json
 
 
 @dataclass
 class TemperatureFit:
-    """Result of fitting a temperature scalar on a validation set."""
+    """Validation-token fit and its row-weighted calibration population."""
 
     temperature: float
     nll_before: float
     nll_after: float
     n_tokens: int
     n_records: int
-    max_records: int | None
+    max_records: int | None = None
+    eligible_records: int = 0
+    n_unique_pairs: int = 0
+    source_counts: dict[str, int] = field(default_factory=dict)
+    sampling_seed: int | None = None
+    objective_passes: int = 0
 
     def as_dict(self) -> dict[str, Any]:
-        """Return a JSON-safe representation of the fit summary."""
-        return {
-            "temperature": float(self.temperature),
-            "nll_before": float(self.nll_before),
-            "nll_after": float(self.nll_after),
-            "n_tokens": int(self.n_tokens),
-            "n_records": int(self.n_records),
-            "max_records": (int(self.max_records) if self.max_records else None),
-        }
+        """Return JSON-ready fit statistics and sampling provenance."""
+        return asdict(self)
+
+
+def _eligible_rows(
+    frame: pd.DataFrame,
+    text: str,
+    label: str,
+    tokenizer: Any,
+    batch_size: int,
+    max_target_length: int,
+) -> tuple[pd.DataFrame, dict[str, torch.Tensor]]:
+    """Keep nonmissing pairs with usable target tokens and encode each distinct reference once."""
+    columns = [text, label, *(c for c in ("source_id", "row_uid") if c in frame)]
+    eligible = frame.loc[:, columns].dropna(subset=[text, label]).copy()
+    for column in (text, label):
+        eligible[column] = eligible[column].astype(str)
+        eligible = eligible.loc[eligible[column].str.strip().ne("")]
+    eligible["source_id"] = (
+        eligible.get("source_id", pd.Series("", index=eligible.index))
+        .astype("string")
+        .fillna("")
+    )
+    labels = eligible[label].unique()
+    targets = {}
+    for start in range(0, len(labels), batch_size):
+        names = labels[start : start + batch_size].tolist()
+        encoded = tokenizer(
+            text_target=names,
+            truncation=True,
+            max_length=max_target_length,
+            padding=True,
+            return_tensors="pt",
+            return_attention_mask=True,
+        )
+        ids = encoded["input_ids"]
+        mask = encoded.get("attention_mask")
+        if mask is None:
+            pad = tokenizer.pad_token_id
+            if pad is not None and pad == tokenizer.eos_token_id:
+                raise ValueError(
+                    "A target attention mask is required when the padding and EOS token IDs coincide."
+                )
+            mask = torch.ones_like(ids) if pad is None else ids.ne(pad)
+        for name, row, active in zip(names, ids, mask.bool(), strict=True):
+            tokens = row[active]
+            if tokens.numel():
+                targets[name] = tokens
+    return eligible.loc[eligible[label].isin(targets)], targets
+
+
+def _select_validation_rows(
+    frame: pd.DataFrame, text: str, label: str, max_records: int | None, seed: int
+) -> pd.DataFrame:
+    """Allocate a capped sample proportionally across sources, covering each when feasible."""
+    if max_records is None or max_records >= len(frame):
+        return frame
+    if max_records < 1:
+        raise ValueError("The calibration record cap must be positive.")
+    groups = frame.groupby("source_id", sort=True)
+    sizes = groups.size()
+    targets = max_records * sizes / len(frame)
+    minimum = int(max_records >= len(sizes))
+    quotas = np.floor(targets).astype(int).clip(lower=minimum)
+    while quotas.sum() > max_records:
+        source = (quotas - targets).where(quotas > minimum).idxmax()
+        quotas[source] -= 1
+    while quotas.sum() < max_records:
+        source = (targets - quotas).where(quotas < sizes).idxmax()
+        quotas[source] += 1
+    rng = np.random.default_rng(seed)
+    order = [text, label] + (["row_uid"] if "row_uid" in frame else [])
+    return pd.concat(
+        [
+            part.sort_values(order).sample(n=int(quotas[source]), random_state=rng)
+            for source, part in groups
+        ]
+    )
+
+
+# Each batch carries logits and gold IDs for real target tokens, their multiplicities,
+# and the numbers of original records and distinct input/target pairs represented.
+LogitBatch = tuple[torch.Tensor, torch.Tensor, torch.Tensor, int, int]
+
+
+def _validation_batches(
+    model: Any,
+    tokenizer: Any,
+    pairs: pd.Series,
+    targets: dict[str, torch.Tensor],
+    *,
+    device: str,
+    batch_size: int,
+    max_source_length: int,
+) -> Iterator[LogitBatch]:
+    """Generate bounded teacher-forced batches over distinct exact input/target strings."""
+    for start in range(0, len(pairs), batch_size):
+        batch = pairs.iloc[start : start + batch_size]
+        inputs = tokenizer(
+            batch.index.get_level_values(0).tolist(),
+            max_length=max_source_length,
+            padding=True,
+            truncation=True,
+            return_tensors="pt",
+            return_token_type_ids=False,
+        )
+        ids = torch.nn.utils.rnn.pad_sequence(
+            [targets[name] for name in batch.index.get_level_values(1)],
+            batch_first=True,
+            padding_value=-100,
+        )
+        mask = ids.ne(-100)
+        counts = torch.tensor(batch.to_numpy(), dtype=torch.long)
+        weights = counts[:, None].expand_as(ids)[mask].to(device)
+        ids, mask = ids.to(device), mask.to(device)
+        with torch.no_grad():
+            logits = model(
+                **{name: value.to(device) for name, value in inputs.items()},
+                labels=ids,
+            ).logits
+        if logits.shape[:2] != ids.shape:
+            raise ValueError(
+                "Teacher-forced logits do not align with target token IDs."
+            )
+        yield logits[mask], ids[mask], weights, int(counts.sum()), len(batch)
+
+
+def _fit_batches(
+    batches: Callable[[], Iterator[LogitBatch]],
+    *,
+    max_iter: int = 100,
+    initial_temperature: float = 1.0,
+) -> TemperatureFit:
+    """Minimize convex token NLL in inverse temperature by safeguarded scalar Newton steps."""
+    if (
+        not math.isfinite(initial_temperature)
+        or initial_temperature <= 0
+        or max_iter < 1
+    ):
+        raise ValueError(
+            "Require a finite, positive initial temperature and at least one iteration."
+        )
+    beta = best_beta = 1.0
+    minimum_beta = float(np.finfo(np.float32).eps)
+    lower, upper = minimum_beta, math.inf
+    best_nll = math.inf
+    for step in range(max_iter):
+        total_nll = total_gradient = total_curvature = 0.0
+        n_tokens = n_records = n_pairs = 0
+        for logits, target, weights, records, pairs in batches():
+            with torch.no_grad():
+                values = logits.float()
+                values = values - values.gather(1, target[:, None])
+                log_probs = torch.log_softmax(values * beta, dim=1)
+                probs = log_probs.exp()
+                mean = (probs * values).sum(dim=1)
+                variance = (probs * (values - mean[:, None]).square()).sum(dim=1)
+                loss = -log_probs.gather(1, target[:, None]).flatten()
+                totals = torch.stack(
+                    [
+                        (loss * weights).sum(),
+                        (mean * weights).sum(),
+                        (variance * weights).sum(),
+                    ]
+                ).tolist()
+            total_nll += totals[0]
+            total_gradient += totals[1]
+            total_curvature += totals[2]
+            n_tokens += int(weights.sum())
+            n_records += records
+            n_pairs += pairs
+        if not n_tokens:
+            return TemperatureFit(
+                initial_temperature, 0.0, 0.0, 0, 0, objective_passes=step + 1
+            )
+        nll, gradient, curvature = (
+            x / n_tokens for x in (total_nll, total_gradient, total_curvature)
+        )
+        if not all(math.isfinite(x) for x in (nll, gradient, curvature)):
+            raise ValueError("Non-finite validation logits or temperature objective.")
+        if step == 0:
+            before = nll
+        if nll < best_nll:
+            best_beta, best_nll = beta, nll
+        if abs(gradient) < 1e-6 or (beta == lower and gradient > 0):
+            break
+        if gradient > 0:
+            upper = beta
+        else:
+            lower = beta
+        proposal = beta - gradient / curvature if curvature > 0 else math.inf
+        if step == 0 and initial_temperature != 1.0:
+            proposal = 1.0 / initial_temperature
+        if proposal <= lower and lower == minimum_beta:
+            proposal = lower
+        elif not lower < proposal < upper:
+            proposal = (lower + upper) / 2 if math.isfinite(upper) else 2 * beta
+        if abs(proposal - beta) <= 1e-6 * beta:
+            break
+        beta = proposal
+    return TemperatureFit(
+        1.0 / best_beta,
+        before,
+        best_nll,
+        n_tokens,
+        n_records,
+        n_unique_pairs=n_pairs,
+        objective_passes=step + 1,
+    )
 
 
 def fit_temperature(
@@ -57,106 +251,24 @@ def fit_temperature(
     max_iter: int = 100,
     initial_temperature: float = 1.0,
 ) -> tuple[float, float, float]:
-    """Fit T>0 minimizing cross-entropy of (logits/T) against gold_ids.
-
-    Returns (temperature, nll_before, nll_after). Optimizes log T so the
-    constraint T>0 is enforced implicitly.
-    """
-    if logits.ndim != 2:
-        raise ValueError("logits must be a 2-D tensor of shape [N, vocab].")
-    if gold_ids.ndim != 1 or gold_ids.shape[0] != logits.shape[0]:
-        raise ValueError("gold_ids must be a 1-D tensor matching logits batch size.")
-    if logits.shape[0] == 0:
-        return float(initial_temperature), 0.0, 0.0
-
-    device = logits.device
-    cross_entropy = torch.nn.functional.cross_entropy
-
-    nll_before = float(cross_entropy(logits, gold_ids).item())
-
-    log_temperature = torch.zeros(1, device=device, requires_grad=True)
-    log_temperature.data.fill_(float(torch.log(torch.tensor(initial_temperature)).item()))
-    optimizer = torch.optim.LBFGS(
-        [log_temperature],
-        max_iter=max_iter,
-        line_search_fn="strong_wolfe",
+    """Fit a positive temperature on in-memory token logits and return before/after NLL."""
+    if logits.ndim != 2 or gold_ids.ndim != 1 or len(gold_ids) != len(logits):
+        raise ValueError(
+            "Expected [tokens, vocabulary] logits and one gold ID per token."
+        )
+    batch = (
+        logits.detach(),
+        gold_ids,
+        torch.ones_like(gold_ids),
+        len(gold_ids),
+        len(gold_ids),
     )
-
-    def closure() -> torch.Tensor:
-        optimizer.zero_grad()
-        scale = log_temperature.exp()
-        scaled_logits = logits / scale
-        loss = cross_entropy(scaled_logits, gold_ids)
-        loss.backward()
-        return loss
-
-    optimizer.step(closure)
-
-    with torch.no_grad():
-        scale = log_temperature.exp()
-        nll_after = float(
-            cross_entropy(logits / scale, gold_ids).item()
-        )
-        return float(scale.item()), nll_before, nll_after
-
-
-# ---------------------------------------------------------------------------
-# Validation-set logits collection (teacher-forced forward passes)
-# ---------------------------------------------------------------------------
-
-
-def _collect_logits_for_record(
-    model: Any,
-    tokenizer: Any,
-    source_text: str,
-    target_text: str,
-    *,
-    device: str,
-    max_source_length: int,
-    max_target_length: int,
-) -> tuple[torch.Tensor, torch.Tensor] | None:
-    """Forward one (source, target) pair and return per-token (logits, gold_ids).
-
-    Returns None when the target tokenizes to zero non-padding tokens.
-    """
-    inputs = tokenizer(
-        source_text,
-        return_tensors="pt",
-        truncation=True,
-        max_length=max_source_length,
-    ).to(device)
-    targets = tokenizer(
-        text_target=target_text,
-        return_tensors="pt",
-        truncation=True,
-        max_length=max_target_length,
-    ).to(device)
-    label_ids = targets["input_ids"][0]
-    if label_ids.numel() == 0:
-        return None
-
-    with torch.no_grad():
-        outputs = model(
-            input_ids=inputs["input_ids"],
-            attention_mask=inputs.get("attention_mask"),
-            labels=label_ids.unsqueeze(0),
-        )
-    logits = outputs.logits[0]
-    if logits.shape[0] != label_ids.shape[0]:
-        # Defensive: trim to the shorter of the two so they align.
-        cutoff = min(logits.shape[0], label_ids.shape[0])
-        logits = logits[:cutoff]
-        label_ids = label_ids[:cutoff]
-
-    pad_id = tokenizer.pad_token_id
-    if pad_id is not None:
-        keep_mask = label_ids != pad_id
-        logits = logits[keep_mask]
-        label_ids = label_ids[keep_mask]
-
-    if label_ids.numel() == 0:
-        return None
-    return logits.detach(), label_ids.detach()
+    fit = _fit_batches(
+        lambda: iter([batch]),
+        max_iter=max_iter,
+        initial_temperature=initial_temperature,
+    )
+    return fit.temperature, fit.nll_before, fit.nll_after
 
 
 def collect_val_logits(
@@ -169,64 +281,45 @@ def collect_val_logits(
     max_target_length: int,
     text_column: str,
     label_column: str,
-    max_records: int | None = 2000,
+    max_records: int | None = None,
+    seed: int = Config.seed,
 ) -> tuple[torch.Tensor, torch.Tensor, int]:
-    """Collect per-token (logits, gold_ids) tensors for up to `max_records` rows."""
-    if val_df is None or len(val_df) == 0:
-        return (
-            torch.zeros((0,), device=device),
-            torch.zeros((0,), device=device, dtype=torch.long),
-            0,
-        )
-
-    selected = val_df
-    if max_records is not None and len(val_df) > max_records:
-        selected = val_df.head(max_records)
-
-    logit_chunks: list[torch.Tensor] = []
-    gold_chunks: list[torch.Tensor] = []
-    n_records_used = 0
-    for _, row in selected.iterrows():
-        if pd.isna(row.get(text_column)) or pd.isna(row.get(label_column)):
-            continue
-        source_text = str(row[text_column])
-        gold = str(row[label_column])
-        result = _collect_logits_for_record(
-            model,
-            tokenizer,
-            source_text,
-            gold,
-            device=device,
-            max_source_length=max_source_length,
-            max_target_length=max_target_length,
-        )
-        if result is None:
-            continue
-        logits, gold_ids = result
-        # Accumulate on CPU: holding every record's full per-token logit
-        # vectors (vocab_size wide) on the GPU OOMs on large val sets. A
-        # single temperature scalar is fit from a capped sample anyway.
-        logit_chunks.append(logits.detach().to("cpu"))
-        gold_chunks.append(gold_ids.detach().to("cpu"))
-        n_records_used += 1
-
-    if not logit_chunks:
-        return (
-            torch.zeros((0,)),
-            torch.zeros((0,), dtype=torch.long),
-            0,
-        )
-
-    return (
-        torch.cat(logit_chunks, dim=0),
-        torch.cat(gold_chunks, dim=0).to(torch.long),
-        n_records_used,
+    """Materialize token logits in original row order for diagnostics; production fitting streams them."""
+    empty = (torch.empty(0), torch.empty(0, dtype=torch.long), 0)
+    if val_df is None or val_df.empty:
+        return empty
+    eligible, targets = _eligible_rows(
+        val_df,
+        text_column,
+        label_column,
+        tokenizer,
+        Config.per_device_eval_batch_size,
+        max_target_length,
     )
-
-
-# ---------------------------------------------------------------------------
-# Orchestrator
-# ---------------------------------------------------------------------------
+    rows = _select_validation_rows(
+        eligible,
+        text_column,
+        label_column,
+        max_records,
+        seed,
+    )
+    pairs = pd.Series(
+        1, index=pd.MultiIndex.from_frame(rows[[text_column, label_column]]), dtype=int
+    )
+    values, labels, used = [], [], 0
+    for logits, ids, _, count, _ in _validation_batches(
+        model,
+        tokenizer,
+        pairs,
+        targets,
+        device=device,
+        batch_size=Config.per_device_eval_batch_size,
+        max_source_length=max_source_length,
+    ):
+        values.append(logits.detach().cpu())
+        labels.append(ids.cpu())
+        used += count
+    return (torch.cat(values), torch.cat(labels), used) if used else empty
 
 
 def fit_temperature_on_val(
@@ -239,77 +332,76 @@ def fit_temperature_on_val(
     max_target_length: int,
     text_column: str,
     label_column: str,
-    max_records: int | None = 2000,
+    max_records: int | None = None,
+    batch_size: int = Config.per_device_eval_batch_size,
+    seed: int = Config.seed,
 ) -> TemperatureFit | None:
-    """Run the full val-pass + LBFGS fit; returns None when val is empty."""
-    if val_df is None or len(val_df) == 0:
+    """Fit using every eligible validation record by default, streaming weighted batches per optimizer pass."""
+    if batch_size < 1 or (max_records is not None and max_records < 1):
+        raise ValueError(
+            "Temperature batch size and any requested record cap must be positive."
+        )
+    if val_df is None or val_df.empty or not hasattr(model, "forward"):
         return None
-    if not hasattr(model, "forward"):
-        return None
+    eligible, targets = _eligible_rows(
+        val_df, text_column, label_column, tokenizer, batch_size, max_target_length
+    )
+    rows = _select_validation_rows(
+        eligible, text_column, label_column, max_records, seed
+    )
+    pairs = rows.groupby([text_column, label_column], sort=True).size()
+
+    def batches() -> Iterator[LogitBatch]:
+        """Iterate the same weighted pairs on each exact objective evaluation."""
+        return _validation_batches(
+            model,
+            tokenizer,
+            pairs,
+            targets,
+            device=device,
+            batch_size=batch_size,
+            max_source_length=max_source_length,
+        )
 
     was_training = getattr(model, "training", False)
     if was_training:
         model.eval()
     try:
-        logits, gold_ids, n_records = collect_val_logits(
-            model,
-            tokenizer,
-            val_df,
-            device=device,
-            max_source_length=max_source_length,
-            max_target_length=max_target_length,
-            text_column=text_column,
-            label_column=label_column,
-            max_records=max_records,
-        )
+        fit = _fit_batches(batches)
     finally:
         if was_training:
             model.train()
-
-    if logits.shape[0] == 0:
+    if not fit.n_tokens:
         return None
-
-    # Logits accumulate on CPU; move the (capped) tensor to the fit device once.
-    # Falls back to CPU if the GPU can't host it alongside the model.
-    try:
-        fit_logits = logits.to(device)
-        fit_gold = gold_ids.to(device)
-    except (RuntimeError, torch.cuda.OutOfMemoryError):
-        fit_logits, fit_gold = logits, gold_ids
-    temperature, nll_before, nll_after = fit_temperature(fit_logits, fit_gold)
-    return TemperatureFit(
-        temperature=temperature,
-        nll_before=nll_before,
-        nll_after=nll_after,
-        n_tokens=int(logits.shape[0]),
-        n_records=n_records,
+    return replace(
+        fit,
         max_records=max_records,
+        eligible_records=len(eligible),
+        source_counts=rows["source_id"].value_counts().to_dict(),
+        sampling_seed=seed if len(rows) < len(eligible) else None,
     )
 
 
 def write_temperature_json(fit: TemperatureFit, path: Path) -> Path:
-    """Persist a temperature fit summary to disk."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(fit.as_dict(), indent=2, sort_keys=True),
-        encoding="utf-8",
-    )
+    """Persist a temperature fit summary atomically."""
+    write_json(path, fit.as_dict())
     return path
 
 
-def log_temperature_to_wandb(fit: TemperatureFit, *, namespace: str = "uncertainty") -> None:
-    """Log temperature scalar + before/after NLL to the current W&B run."""
+def log_temperature_to_wandb(
+    fit: TemperatureFit, *, namespace: str = "uncertainty"
+) -> None:
+    """Log temperature and before/after NLL to the current W&B run."""
     try:
         import wandb
     except ImportError:
         return
-    if getattr(wandb, "run", None) is None:
-        return
-    wandb.log(
-        {
-            f"{namespace}/temperature": float(fit.temperature),
-            f"{namespace}/temperature_nll_before": float(fit.nll_before),
-            f"{namespace}/temperature_nll_after": float(fit.nll_after),
-            f"{namespace}/temperature_n_tokens": int(fit.n_tokens),
-        }
-    )
+    if getattr(wandb, "run", None) is not None:
+        wandb.log(
+            {
+                f"{namespace}/temperature": fit.temperature,
+                f"{namespace}/temperature_nll_before": fit.nll_before,
+                f"{namespace}/temperature_nll_after": fit.nll_after,
+                f"{namespace}/temperature_n_tokens": fit.n_tokens,
+            }
+        )

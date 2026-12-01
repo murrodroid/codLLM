@@ -41,6 +41,11 @@ def parse_args() -> argparse.Namespace:
         help="Override the configured Hugging Face model identifier or local model path.",
     )
     parser.add_argument(
+        "--correctness-model",
+        type=Path,
+        help="Private fitted estimator for the selected local seq2seq checkpoint.",
+    )
+    parser.add_argument(
         "--model-task",
         choices=["seq2seq", "sequence_classification"],
         default=None,
@@ -60,6 +65,8 @@ def _emit_stdout_predictions(outputs: object) -> None:
             "prediction_raw_text": row["prediction_raw_text"],
             "prediction_invalid_codes_json": row["prediction_invalid_codes_json"],
         }
+        if "p_exact_correct" in row:
+            payload["p_exact_correct"] = float(row["p_exact_correct"])
         print(json.dumps(payload, ensure_ascii=True))
 
 
@@ -71,6 +78,8 @@ def main() -> None:
         cfg.seed = args.seed
     if args.hf_model is not None:
         cfg.hf_model = args.hf_model
+    if args.correctness_model is not None:
+        cfg.correctness_model_path = str(args.correctness_model)
     if args.model_task is not None:
         cfg.model_task = args.model_task
 

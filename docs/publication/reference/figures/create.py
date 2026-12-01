@@ -46,6 +46,8 @@ class Config:
     coverage_input: str = "label_coverage.json"
     source_pilot_input: str = "source_transfer_pilot_results.json"
     uncertainty_input: str = "holdout_uncertainty.json"
+    correctness_input: str = "holdout_correctness.json"
+    review_f1_input: str = "holdout_review_f1.json"
     presentation_run_id: str = "cod-p20/floor-0_synthetic-0.3_pretrain-48"
     presentation_metrics: tuple[str, ...] = ("micro_f1", "block_micro_f1", "exact_match")
     presentation_titles: tuple[str, ...] = ("Micro F1 (full codes)", "Block micro F1 (A00)", "Exact match")
@@ -1006,6 +1008,215 @@ def presentation_uncertainty(config: Config) -> None:
         save(fig, name, "Uncertainty on held-out Belgium and Copenhagen", note, display, legend=False)
 
 
+def holdout_correctness(config: Config, frontier: dict | None = None) -> None:
+    """Plot same-emission error capture and archive accuracy forecasts from frozen pilot aggregates."""
+    if frontier is None:
+        data = json.loads((config.output.parent / config.correctness_input).read_text())
+        names = ("Belgium", "Copenhagen")
+        reports = [data["archives"][name.lower()]["comparison"] for name in names]
+    else:
+        names = ("Frontier · internal test",)
+        reports = [frontier["comparison"]]
+    prefix = "holdout_correctness" if frontier is None else "frontier_test"
+    cohort = "archive" if frontier is None else "test set"
+    styles = (
+        ("combined", "Decoder + history", "#007A60", "-", 2.4),
+        ("decoder", "Decoder only", "#A74C03", ":", 2.0),
+        ("history", "History only", "#7849A3", "-.", 1.65),
+        ("entropy", "Full-validation entropy", "#1367A3", "-", 1.8),
+        ("legacy_entropy", "First-2,000 entropy", "#6F6477", "--", 1.6),
+    )
+    fig, axes = plt.subplots(1, len(names), figsize=(10.8 if frontier is None else 8.5, 5.55), sharex=True, sharey=True)
+    axes = np.atleast_1d(axes)
+    fig.subplots_adjust(left=.085, right=.985, bottom=.30, top=.82, wspace=.12)
+    for ax, name, report in zip(axes, names, reports, strict=True):
+        bounds = report["benchmark_curve"]
+        ax.fill_between([p["review_percent"] for p in bounds], [100 * p["row_oracle_capture"] for p in bounds],
+                        100, color="#F0F1F2", linewidth=0, zorder=0)
+        ax.plot([0, 100], [0, 100], color="#ACAFB2", ls=":", lw=1.1, label="Random review")
+        for key, label, color, ls, width in reversed(styles):
+            curve = report["methods"][key]["capture_curve"]
+            x = [p["review_percent"] for p in curve]
+            y = [100 * p["error_capture"] for p in curve]
+            ax.plot(x, y, color=color, ls=ls, lw=width, label=label)
+            if key in {"combined", "entropy"}:
+                ax.scatter([20, 50], [y[20], y[50]], color=color, s=22, zorder=5, edgecolors="white", linewidths=.5)
+        ax.set(title=f"{name}  ·  {report['errors']:,} errors", xlabel="Records sent for review (%)",
+               xticks=[0, 20, 50, 75, 100], yticks=[0, 25, 50, 75, 100], xlim=(0, 100), ylim=(0, 102))
+        ax.grid(color="#e6e9eb", linewidth=.7)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("All wrong code sets caught (%)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles[::-1], labels[::-1], loc="lower center", bbox_to_anchor=(.5, .105),
+               ncol=3, frameon=False, handlelength=2.4, columnspacing=2, fontsize=9)
+    save(fig, f"{prefix}_review", "How many errors does review catch?",
+         "Gray lies above the maximum possible capture at each budget. Dots mark 20% and 50% review.\n"
+         "An error is any difference in the full code set. Equal scores follow original record order.", config, legend=False)
+
+    fig, ax = plt.subplots(figsize=(9.4, 4.65))
+    fig.subplots_adjust(left=.16 if frontier is None else .22, right=.94, bottom=.28, top=.82)
+    offsets = (.23, 0, -.23)
+    forecast_styles = (("Observed", "#24292e", "D"), ("Full-validation entropy", "#1367A3", "s"),
+                       ("Decoder + history (mean probability)", "#007A60", "o"))
+    all_values = []
+    for i, report in enumerate(reports):
+        data_row = (
+            report["observed_accuracy"],
+            report["methods"]["entropy"]["forecast"]["atc_accuracy"],
+            report["methods"]["combined"]["forecast"]["mean_probability"],
+        )
+        values = [100 * v for v in data_row]
+        all_values.extend(values)
+        for j, (value, (label, color, marker)) in enumerate(zip(values, forecast_styles, strict=True)):
+            y = len(reports) - 1 - i + offsets[j]
+            ax.scatter(value, y, color=color, marker=marker, s=57, label=label if i == 0 else None)
+            ax.annotate(f"{value:.1f}%", (value, y), xytext=(8, 0), textcoords="offset points", va="center", color=color)
+    low, high = min(all_values), max(all_values)
+    ax.set(xlim=(max(0, 5*np.floor((low-2)/5)), min(106, 5*np.ceil((high+8)/5))), ylim=(-.43, len(reports) - .55),
+           yticks=list(reversed(range(len(reports)))), yticklabels=names, xlabel="Full code sets correct (%)")
+    ax.grid(axis="x", color="#e6e9eb")
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, -.20), ncol=3, frameon=False, fontsize=9)
+    save(fig, f"{prefix}_forecast", "Can the model predict accuracy in a new archive?" if frontier is None else "Frontier internal test · forecast and observed accuracy",
+         "The entropy forecast is the share of records above a cutoff fitted on internal validation.\n"
+         f"The combined detector averages its record-level probabilities. Observed accuracy uses the {cohort} references.",
+         config, legend=False)
+
+    fig, axes = plt.subplots(1, len(names), figsize=(10.5 if frontier is None else 8.6, 4.65), sharex=True)
+    axes = np.atleast_1d(axes)
+    fig.subplots_adjust(left=.18, right=.985, bottom=.28, top=.80, wspace=.55)
+    for ax, name, report in zip(axes, names, reports, strict=True):
+        labels = []
+        for i, (slice_name, title) in enumerate(((None, "All records"), ("frequency_zero", "Code unseen"),
+                                                  ("frequency_1_9", "Code seen 1–9×"))):
+            for key, label, color, marker, offset in (("entropy", "Full-validation entropy", "#1367A3", "s", .10),
+                                                     ("combined", "Decoder + history", "#007A60", "o", -.10)):
+                queue = report["methods"][key]["review"]["20"]
+                subset = queue["slices"][slice_name] if slice_name else queue
+                errors = subset["errors"] if slice_name else report["errors"]
+                if subset["error_capture"] is not None:
+                    point = (100 * subset["error_capture"], 2-i+offset)
+                    ax.scatter(*point, color=color, marker=marker, s=48, label=label if i == 0 else None)
+                    dx = -6 if key == "entropy" else 6
+                    ax.annotate(f"{point[0]:.1f}%", point, xytext=(dx, 0), textcoords="offset points",
+                                ha="right" if dx < 0 else "left", va="center", color=color, fontsize=8)
+            labels.append(f"{title}\n{errors:,} errors")
+        ax.set(title=name, xlim=(0, 100), ylim=(-.45, 2.45), yticks=[2, 1, 0], yticklabels=labels,
+               xticks=[0, 25, 50, 75, 100], xlabel="Errors caught within group (%)")
+        ax.grid(axis="x", color="#e6e9eb")
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5,.105),
+               ncol=2, frameon=False)
+    save(fig, f"{prefix}_tail", "Which rare-code errors reach the reviewer?",
+         f"Each method sends 20% of the entire {cohort} for review. Each point shows the share of a group's errors in that queue.\n"
+         "A record qualifies when any reference code has the indicated frequency in original training. Groups can overlap.",
+         config, legend=False)
+
+
+def holdout_review_f1(config: Config, frontier: dict | None = None) -> None:
+    """Plot unreviewed model F1 and whole-archive F1 under perfect human correction."""
+    if frontier is None:
+        data = json.loads((config.output.parent / config.review_f1_input).read_text())
+        cohorts = [(name, data["archives"][name.lower()]["methods"]) for name in ("Belgium", "Copenhagen")]
+    else:
+        cohorts = [("Frontier internal test", frontier["review_f1"])]
+    fig, axes = plt.subplots(len(cohorts), 2, figsize=(11.6, 7.7 if frontier is None else 5.8),
+                             squeeze=False, sharex=True, sharey=True)
+    fig.subplots_adjust(left=.10, right=.985, bottom=.229 if frontier is None else .29, top=.86, wspace=.085, hspace=.15)
+    axes[0, 0].set_title("Model output on unreviewed records", fontsize=13)
+    axes[0, 1].set_title("Whole archive after perfect review" if frontier is None else "Whole test set after perfect review", fontsize=13)
+    methods = (("entropy", "full-validation entropy", "#1367A3", "s"), ("combined", "decoder + history", "#007A60", "o"))
+    levels = (("full_code", "Full codes", "-"), ("block", "Three-character blocks", "--"))
+    all_scores = []
+    for row, (name, curves) in enumerate(cohorts):
+        axes[row, 0].set_ylabel(f"{name}\nMicro F1 (%)")
+        for col, metric in enumerate(("unreviewed_micro_f1", "whole_archive_micro_f1")):
+            ax = axes[row, col]
+            for method, ranker, color, marker in methods:
+                for level, resolution, style in levels:
+                    points = [(p["review_percent"], 100 * p[level][metric]) for p in curves[method]
+                              if p[level][metric] is not None]
+                    x, y = zip(*points, strict=True)
+                    all_scores.extend(y)
+                    ax.plot(x, y, color=color, linestyle=style, marker=marker, markersize=4, linewidth=1.6,
+                            markerfacecolor="white", label=f"{resolution} · {ranker}")
+            ax.set(xticks=range(0, 101, 10), xlim=(-2, 102))
+            ax.grid(color="#e6e9eb", linewidth=.7)
+            ax.set_axisbelow(True)
+            ax.spines[["top", "right"]].set_visible(False)
+            if row == len(cohorts) - 1:
+                ax.set_xlabel("Archive records sent for review (%)" if frontier is None else "Test records sent for review (%)")
+    low = 10 * np.floor(min(all_scores) / 10)
+    axes[0, 0].set(ylim=(low - 1, 102), yticks=np.arange(low, 101, 10))
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .068 if frontier is None else .085),
+               ncol=2, frameon=False, handlelength=2.7, columnspacing=2, fontsize=9.5)
+    save(fig, "holdout_review_f1" if frontier is None else "frontier_test_f1",
+         "How does F1 change as records go to review?" if frontier is None else "Frontier internal test · F1 as records go to review",
+         "The left panels score only the records coded by the model alone. At 100% review none remain.\n"
+         "The right panels score every record, with each reviewed prediction replaced by its complete reference code set.",
+         config, legend=False)
+
+
+def review_metrics(config: Config) -> None:
+    """Compare equal-label benefit at the primary budget and incremental review yield."""
+    data = json.loads((config.output.parent / "review_metrics.json").read_text())
+    cohorts = (("frontier", "Frontier · internal test"), ("belgium", "Belgium · held out"),
+               ("copenhagen", "Copenhagen · held out"))
+    methods = (("entropy", "Full-validation entropy"), ("combined", "Decoder + history"),
+               ("history", "History only"), ("decoder", "Decoder only"), ("boosted", "Boosted"),
+               ("legacy_entropy", "First-2,000 entropy"))
+    y = np.arange(len(methods))
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.85), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.16, right=.985, bottom=.26, top=.79, wspace=.12)
+    for ax, (cohort, title) in zip(axes, cohorts, strict=True):
+        report = data[cohort]
+        vals = []
+        for level in ("full", "block"):
+            curves = report[level]["methods"]
+            vals.append([100 * (curves[key][2] - curves[key][0]) for key, _ in methods])
+        for pos, (full, block) in enumerate(zip(*vals, strict=True)):
+            ax.plot([full, block], [pos, pos], color="#B9C1C3", lw=1.5)
+            for value, color, side in ((full, "#176897", 1 if full >= block else -1),
+                                       (block, "#9E4A1A", -1 if full >= block else 1)):
+                ax.annotate(f"{value:.1f}", (value, pos), xytext=(5 * side, 0), textcoords="offset points",
+                            color=color, ha="left" if side > 0 else "right", va="center", fontsize=8)
+        ax.scatter(vals[0], y, color="#176897", marker="o", s=45, label="Full codes", zorder=3)
+        ax.scatter(vals[1], y, color="#9E4A1A", marker="D", s=35, label="Three-character blocks", zorder=4)
+        ax.set(title=title, xlabel="Macro F1 gain (percentage points)", yticks=y,
+               yticklabels=[label for _, label in methods], ylim=(len(methods)-.45, -.55))
+        ax.grid(axis="x", color="#E8EAEC")
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_xlim(0, axes[0].get_xlim()[1] + 4)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5,.085), ncol=2, frameon=False)
+    save(fig, "review_macro_gain", "Which review queue improves F1 across the coding vocabulary?",
+         "Gain over the original whole-cohort macro F1 after perfect correction of the first 20% of records.\n"
+         "Each reference-supported full code or block receives equal weight within its cohort.", config, legend=False)
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 5), sharey=True)
+    fig.subplots_adjust(left=.155, right=.985, bottom=.23, top=.76, wspace=.13)
+    for ax, (cohort, title) in zip(axes, cohorts, strict=True):
+        report = data[cohort]
+        values = np.asarray([report["methods"][key]["batch_error_yield"][:5] for key, _ in methods]) * 100
+        ax.imshow(values, vmin=0, vmax=100, cmap="Blues", aspect="auto")
+        for (row, col), value in np.ndenumerate(values):
+            ax.text(col, row, f"{value:.0f}", ha="center", va="center", color="white" if value >= 55 else "#152D43")
+        base = 100 * report["errors"] / report["rows"]
+        ax.set(title=f"{title}\nRandom review: {base:.1f} per 100", yticks=y,
+               yticklabels=[label for _, label in methods], xticks=range(5),
+               xticklabels=["0–10", "10–20", "20–30", "30–40", "40–50"], xlabel="Position in review queue (%)")
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+    save(fig, "review_batch_yield", "How many errors does the next batch of reviews find?",
+         "Each cell gives wrong code sets per 100 records in that slice of the queue, rounded to the nearest record.\n"
+         "Higher values mean more errors found for the same work. Ties use the frozen manifest order.", config, legend=False)
+
+
 def main() -> None:
     """Create all examples using local aggregate evidence only."""
     config = Config()
@@ -1031,6 +1242,19 @@ def main() -> None:
     presentation_tail_accuracy(config)
     if (config.output.parent / config.uncertainty_input).exists():
         presentation_uncertainty(config)
+    if (config.output.parent / config.correctness_input).exists():
+        holdout_correctness(config)
+    if (config.output.parent / config.review_f1_input).exists():
+        holdout_review_f1(config)
+    frontier_path = config.output.parent / "frontier_test.json"
+    if frontier_path.exists():
+        frontier = json.loads(frontier_path.read_text())
+        if frontier["scope"] != "test":
+            raise ValueError("Expected frontier internal test results.")
+        holdout_correctness(config, frontier)
+        holdout_review_f1(config, frontier)
+    if (config.output.parent / "review_metrics.json").exists():
+        review_metrics(config)
     print(f"Created publication PNG/SVG figure pairs in {config.output}")
 
 

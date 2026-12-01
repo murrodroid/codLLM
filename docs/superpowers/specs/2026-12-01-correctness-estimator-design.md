@@ -23,6 +23,11 @@ a direct comparison against a detector trained on the same examples using decode
 [Trust Score](https://proceedings.neurips.cc/paper/2018/hash/7180cffd6a8e829dacfc2a31b3f72ece-Abstract.html) ·
 [Distance-aware calibration](https://aclanthology.org/2024.findings-emnlp.725/)
 
+The implementation indexes normalized **processed model-input COD** on both sides of retrieval. Two
+archival spellings that preprocessing collapses therefore share one index entry and are excluded together
+when that entry matches the query. The publication's seen/unseen wording slices retain the frozen archival
+COD keys.
+
 ## What the pilot artifacts support
 
 Each enhanced pilot has its own checkpoint, original historical training manifest, internal validation

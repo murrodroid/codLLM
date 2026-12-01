@@ -1,0 +1,600 @@
+{
+  "archives": {
+    "belgium": {
+      "holdout_manifest_digest": "1b6bf66a80f10dabfc194e9c66fa7c293c05fac9ec194c757dc43423ab439c9c",
+      "methods": {
+        "combined": [
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.7673818887837905,
+              "whole_archive_micro_f1": 0.7673818887837905
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6578045363774552,
+              "whole_archive_micro_f1": 0.6578045363774552
+            },
+            "review_percent": 0,
+            "reviewed_rows": 0,
+            "unreviewed_rows": 42037
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8184842966659922,
+              "whole_archive_micro_f1": 0.8380925643699366
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7090203468156224,
+              "whole_archive_micro_f1": 0.7404450314163364
+            },
+            "review_percent": 10,
+            "reviewed_rows": 4204,
+            "unreviewed_rows": 37833
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8604248168666474,
+              "whole_archive_micro_f1": 0.8925604802037228
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7511695255067944,
+              "whole_archive_micro_f1": 0.808541958641272
+            },
+            "review_percent": 20,
+            "reviewed_rows": 8408,
+            "unreviewed_rows": 33629
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8666484699602706,
+              "whole_archive_micro_f1": 0.9110261235557174
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7568909407401802,
+              "whole_archive_micro_f1": 0.8378675765437458
+            },
+            "review_percent": 30,
+            "reviewed_rows": 12612,
+            "unreviewed_rows": 29425
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8806124485242095,
+              "whole_archive_micro_f1": 0.9333360346032679
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7965502871740981,
+              "whole_archive_micro_f1": 0.8865081210014049
+            },
+            "review_percent": 40,
+            "reviewed_rows": 16815,
+            "unreviewed_rows": 25222
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8840761478163494,
+              "whole_archive_micro_f1": 0.9474005121743019
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.8169549940693328,
+              "whole_archive_micro_f1": 0.9170713901872712
+            },
+            "review_percent": 50,
+            "reviewed_rows": 21019,
+            "unreviewed_rows": 21018
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9039661767666599,
+              "whole_archive_micro_f1": 0.9660556894080332
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.8356723800759231,
+              "whole_archive_micro_f1": 0.9420439792275235
+            },
+            "review_percent": 60,
+            "reviewed_rows": 25223,
+            "unreviewed_rows": 16814
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9062683298791694,
+              "whole_archive_micro_f1": 0.97563454872582
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.8350668647845468,
+              "whole_archive_micro_f1": 0.9572228307168066
+            },
+            "review_percent": 70,
+            "reviewed_rows": 29426,
+            "unreviewed_rows": 12611
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9412044185770282,
+              "whole_archive_micro_f1": 0.9899384108787121
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.859908545638102,
+              "whole_archive_micro_f1": 0.9760801452023403
+            },
+            "review_percent": 80,
+            "reviewed_rows": 33630,
+            "unreviewed_rows": 8407
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9119638826185101,
+              "whole_archive_micro_f1": 0.9924694356649966
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.8470951645479387,
+              "whole_archive_micro_f1": 0.9869508349640564
+            },
+            "review_percent": 90,
+            "reviewed_rows": 37834,
+            "unreviewed_rows": 4203
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "full_code": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "review_percent": 100,
+            "reviewed_rows": 42037,
+            "unreviewed_rows": 0
+          }
+        ],
+        "entropy": [
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.7673818887837905,
+              "whole_archive_micro_f1": 0.7673818887837905
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6578045363774552,
+              "whole_archive_micro_f1": 0.6578045363774552
+            },
+            "review_percent": 0,
+            "reviewed_rows": 0,
+            "unreviewed_rows": 42037
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.7948398021478543,
+              "whole_archive_micro_f1": 0.8153451249348254
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6853636575849534,
+              "whole_archive_micro_f1": 0.7167942368302567
+            },
+            "review_percent": 10,
+            "reviewed_rows": 4204,
+            "unreviewed_rows": 37833
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8447629864619642,
+              "whole_archive_micro_f1": 0.8796591472609325
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7322103726108837,
+              "whole_archive_micro_f1": 0.7925755372434965
+            },
+            "review_percent": 20,
+            "reviewed_rows": 8408,
+            "unreviewed_rows": 33629
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8729316560920698,
+              "whole_archive_micro_f1": 0.9181730623004004
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7623932161792237,
+              "whole_archive_micro_f1": 0.847233039660945
+            },
+            "review_percent": 30,
+            "reviewed_rows": 12612,
+            "unreviewed_rows": 29425
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8892872621252118,
+              "whole_archive_micro_f1": 0.9428420324640983
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7740397872759504,
+              "whole_archive_micro_f1": 0.8835944476012664
+            },
+            "review_percent": 40,
+            "reviewed_rows": 16815,
+            "unreviewed_rows": 25222
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8894172472003614,
+              "whole_archive_micro_f1": 0.9527236503725388
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7977175463623395,
+              "whole_archive_micro_f1": 0.9137172180191875
+            },
+            "review_percent": 50,
+            "reviewed_rows": 21019,
+            "unreviewed_rows": 21018
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.900121911331807,
+              "whole_archive_micro_f1": 0.965863474222299
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.8137135381047248,
+              "whole_archive_micro_f1": 0.9364778407535462
+            },
+            "review_percent": 60,
+            "reviewed_rows": 25223,
+            "unreviewed_rows": 16814
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9150741416223932,
+              "whole_archive_micro_f1": 0.9782321497530538
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.804139243517564,
+              "whole_archive_micro_f1": 0.949913819324749
+            },
+            "review_percent": 70,
+            "reviewed_rows": 29426,
+            "unreviewed_rows": 12611
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9091233495896277,
+              "whole_archive_micro_f1": 0.9844718603280421
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7461639110265255,
+              "whole_archive_micro_f1": 0.9567271621210585
+            },
+            "review_percent": 80,
+            "reviewed_rows": 33630,
+            "unreviewed_rows": 8407
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.879609802522008,
+              "whole_archive_micro_f1": 0.9897156561858499
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6538187009279086,
+              "whole_archive_micro_f1": 0.9704957923552672
+            },
+            "review_percent": 90,
+            "reviewed_rows": 37834,
+            "unreviewed_rows": 4203
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "full_code": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "review_percent": 100,
+            "reviewed_rows": 42037,
+            "unreviewed_rows": 0
+          }
+        ]
+      },
+      "predictions_sha256": "edcb54e15a6130ec5b7c54fe4ef60dff3a7726f976ea12c8916833462986ac8d",
+      "rows": 42037
+    },
+    "copenhagen": {
+      "holdout_manifest_digest": "0ab415e15fe0c8814e8b61c7d01d4371e78e7b42c7cdfca876c66da2bc0751b6",
+      "methods": {
+        "combined": [
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.7567005647932695,
+              "whole_archive_micro_f1": 0.7567005647932695
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6404898404591122,
+              "whole_archive_micro_f1": 0.6404898404591122
+            },
+            "review_percent": 0,
+            "reviewed_rows": 0,
+            "unreviewed_rows": 501855
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8128299259516308,
+              "whole_archive_micro_f1": 0.8314122847537025
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6860981438926774,
+              "whole_archive_micro_f1": 0.7171897789330128
+            },
+            "review_percent": 10,
+            "reviewed_rows": 50186,
+            "unreviewed_rows": 451669
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8789806237331426,
+              "whole_archive_micro_f1": 0.9030613256360746
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7442132789175475,
+              "whole_archive_micro_f1": 0.7950363798869853
+            },
+            "review_percent": 20,
+            "reviewed_rows": 100371,
+            "unreviewed_rows": 401484
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9031579424248173,
+              "whole_archive_micro_f1": 0.9321025152363369
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7644184712421829,
+              "whole_archive_micro_f1": 0.8347329439798901
+            },
+            "review_percent": 30,
+            "reviewed_rows": 150557,
+            "unreviewed_rows": 351298
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8972093592069993,
+              "whole_archive_micro_f1": 0.9382084647190779
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7923097216726026,
+              "whole_archive_micro_f1": 0.875035219511808
+            },
+            "review_percent": 40,
+            "reviewed_rows": 200742,
+            "unreviewed_rows": 301113
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8809002218437816,
+              "whole_archive_micro_f1": 0.9402990265983613
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7768704200956219,
+              "whole_archive_micro_f1": 0.8880049384774483
+            },
+            "review_percent": 50,
+            "reviewed_rows": 250928,
+            "unreviewed_rows": 250927
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8702143041058449,
+              "whole_archive_micro_f1": 0.9478978032834462
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7598838055890795,
+              "whole_archive_micro_f1": 0.9034245276744599
+            },
+            "review_percent": 60,
+            "reviewed_rows": 301113,
+            "unreviewed_rows": 200742
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8654480329374756,
+              "whole_archive_micro_f1": 0.9594919381794451
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7481614320264557,
+              "whole_archive_micro_f1": 0.9239594914272486
+            },
+            "review_percent": 70,
+            "reviewed_rows": 351299,
+            "unreviewed_rows": 150556
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8658570354839986,
+              "whole_archive_micro_f1": 0.9730123358535615
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7167439698567006,
+              "whole_archive_micro_f1": 0.9430124492390585
+            },
+            "review_percent": 80,
+            "reviewed_rows": 401484,
+            "unreviewed_rows": 100371
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8701006276775929,
+              "whole_archive_micro_f1": 0.9870101921869863
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7890006974195477,
+              "whole_archive_micro_f1": 0.9789002799613434
+            },
+            "review_percent": 90,
+            "reviewed_rows": 451670,
+            "unreviewed_rows": 50185
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "full_code": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "review_percent": 100,
+            "reviewed_rows": 501855,
+            "unreviewed_rows": 0
+          }
+        ],
+        "entropy": [
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.7567005647932695,
+              "whole_archive_micro_f1": 0.7567005647932695
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6404898404591122,
+              "whole_archive_micro_f1": 0.6404898404591122
+            },
+            "review_percent": 0,
+            "reviewed_rows": 0,
+            "unreviewed_rows": 501855
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8193863342414486,
+              "whole_archive_micro_f1": 0.837355912244374
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.694955320689856,
+              "whole_archive_micro_f1": 0.7252610855576704
+            },
+            "review_percent": 10,
+            "reviewed_rows": 50186,
+            "unreviewed_rows": 451669
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8697173329086505,
+              "whole_archive_micro_f1": 0.8957539182003805
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7409270920037475,
+              "whole_archive_micro_f1": 0.7927019027736711
+            },
+            "review_percent": 20,
+            "reviewed_rows": 100371,
+            "unreviewed_rows": 401484
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8962134711840091,
+              "whole_archive_micro_f1": 0.9273495332317103
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7615585628156152,
+              "whole_archive_micro_f1": 0.8330912315310199
+            },
+            "review_percent": 30,
+            "reviewed_rows": 150557,
+            "unreviewed_rows": 351298
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8925752126278175,
+              "whole_archive_micro_f1": 0.9355451275766905
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7389252539744215,
+              "whole_archive_micro_f1": 0.843355152384653
+            },
+            "review_percent": 40,
+            "reviewed_rows": 200742,
+            "unreviewed_rows": 301113
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8908567033440005,
+              "whole_archive_micro_f1": 0.945428460411872
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7362181032730635,
+              "whole_archive_micro_f1": 0.8681093144434149
+            },
+            "review_percent": 50,
+            "reviewed_rows": 250928,
+            "unreviewed_rows": 250927
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9099490888802543,
+              "whole_archive_micro_f1": 0.9639796355521018
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.746794392802702,
+              "whole_archive_micro_f1": 0.8987177571210808
+            },
+            "review_percent": 60,
+            "reviewed_rows": 301113,
+            "unreviewed_rows": 200742
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9185552219772045,
+              "whole_archive_micro_f1": 0.9755666477368962
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7310170302080289,
+              "whole_archive_micro_f1": 0.9193053770511402
+            },
+            "review_percent": 70,
+            "reviewed_rows": 351299,
+            "unreviewed_rows": 150556
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.9251975172111466,
+              "whole_archive_micro_f1": 0.9850395034422293
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.6601010251965209,
+              "whole_archive_micro_f1": 0.9320202050393042
+            },
+            "review_percent": 80,
+            "reviewed_rows": 401484,
+            "unreviewed_rows": 100371
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": 0.8993922486798844,
+              "whole_archive_micro_f1": 0.9899393251038646
+            },
+            "full_code": {
+              "unreviewed_micro_f1": 0.7453820862807612,
+              "whole_archive_micro_f1": 0.974538462304849
+            },
+            "review_percent": 90,
+            "reviewed_rows": 451670,
+            "unreviewed_rows": 50185
+          },
+          {
+            "block": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "full_code": {
+              "unreviewed_micro_f1": null,
+              "whole_archive_micro_f1": 1.0
+            },
+            "review_percent": 100,
+            "reviewed_rows": 501855,
+            "unreviewed_rows": 0
+          }
+        ]
+      },
+      "predictions_sha256": "75e0aa6f2740724ad39cd53c695e03654aebd52d43119be3a917d2cf3f0f3c1d",
+      "rows": 501855
+    }
+  },
+  "comparison_sha256": "02380c964dd1a53857d8885bf4270a12a5ae82149e4d3b3281289e0617c0432a",
+  "scope": "holdout/full"
+}

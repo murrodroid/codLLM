@@ -144,6 +144,18 @@ Only two of five archive pairs are complete. The five-source primary aggregate i
 Madrid, and Ipswich remain unsubmitted. Pilot results do not change the frozen recipe or approve those six
 launches.
 
+### Predicting which full code sets are wrong
+
+At 20% review, the detector combining decoder scores with historical wording caught 42.9% of Belgian
+errors and 43.2% of Copenhagen errors. Entropy fitted on full internal validation caught 38.3% and
+42.0%, respectively. The paired 95% Bayesian intervals for both gains include zero.
+Both methods overestimated whole-archive accuracy. The combined detector forecast 74.1% for Belgium
+and 90.0% for Copenhagen. The observed accuracies were 61.6% and 64.2%.
+[Review-budget curves](reference/figures/holdout_correctness_review.png) ·
+[Archive forecasts](reference/figures/holdout_correctness_forecast.png) ·
+[Rare-code results](reference/figures/holdout_correctness_tail.png) ·
+[Counts, intervals and method](reference/results.md#whole-code-set-correctness-on-the-two-held-out-archives)
+
 ## Phases 3–6 — no results recorded
 
 | Phase | Comparison or assessment | Status |
@@ -158,7 +170,7 @@ launches.
 [Current scores](publication_progress.md), [earlier scores and scalar ledgers](reference/results.md),
 and [study plan](publication_plan.md). All comparisons above describe this seed and these tested settings.
 
-Regenerate the twelve PNG/SVG pairs from the local aggregate evidence with [create.py](reference/figures/create.py):
+Regenerate the PNG and SVG figures from the local aggregate evidence with the figure script. [create.py](reference/figures/create.py)
 
 ```sh
 uv run --no-sync python docs/publication/reference/figures/create.py

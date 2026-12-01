@@ -187,18 +187,19 @@ Belgium/Copenhagen holdouts. It verifies checkpoint weights, contract and predic
 identities and record links, and the separation of the held-out source from training and validation. The frozen
 validation manifest supplies calibration data; it is never reconstructed and holdout labels do not fit temperature.
 
-The shared production pipeline fits temperature on its default first 2,000 validation rows and applies it to token
-logits before computing its existing five uncertainty signals. This application step was fixed on 25 October 2026;
+The archived October implementation fitted temperature on the first 2,000 validation rows and applied it to token
+logits before computing its five uncertainty signals. This application step was fixed on 25 October 2026;
 older pipeline artifacts saved a fit but used unscaled scores. Greedy generation is unchanged. Existing
 `compute_rc_curve_by_coverage` sorting and floor-count semantics are retained, sampled at 1% rejection increments.
 Block micro F1 uses the publication metric after three-character code collapse; no new uncertainty estimator is used.
 
-From an interactive `h100sh` allocation (`a100sh` fallback), source `hpc/env.sh` before running:
+To reproduce the October result, use its archived source snapshot and a fresh output directory from an
+interactive GPU allocation after sourcing `hpc/env.sh`.
 
 ```shell
 uv run --no-sync python -m experiments.publication_holdout_uncertainty \
   --evidence docs/publication/reference/source_transfer_pilot_results.json \
-  --output "$RUN_STORAGE_DIR/analysis/holdout-uncertainty-calibrated-20261025/results"
+  --output "$RUN_STORAGE_DIR/analysis/holdout-uncertainty-october-reproduction"
 ```
 
 The 25 October calculation used interactive H100 job `29814643`, verified `DONE`, with its SSH client closed.
@@ -218,6 +219,83 @@ pairs with `uv run --no-sync python docs/publication/reference/figures/create.py
 The former unscaled validation/exact-match calculation is superseded. Its aggregate ledger
 `validation_uncertainty.json` is retained as history; its exact runner remains under the earlier private HPC
 `analysis/validation-uncertainty-20261025/` directory. Its H100 job `29814466` was verified `DONE`.
+
+### Matched whole-code-set correctness comparison
+
+The December experiment reads the two enhanced pilot checkpoints and their frozen original partitions.
+Run the scoring command on a GPU and the comparison command on CPU after sourcing `hpc/env.sh`.
+Use an experiment-owned output directory and the same batch size for both stages.
+
+```shell
+root=/work3/s234805/codllm-node/uncertainty-20261201/final
+uv run --no-sync python -m experiments.publication_correctness --stage score --device cuda --batch-size 32 --output "$root"
+uv run --no-sync python -m experiments.publication_correctness --stage compare --device cpu --batch-size 32 --output "$root"
+```
+
+Each archive receives matched raw decoder scores and mean entropy at two temperatures. One temperature uses
+all eligible internal validation records and the other is the original October fit. The private estimator
+file is `<private-root>/<archive>/estimator-777`. Its checkpoint and decoding identity are in the adjacent
+`scores.json`. `--archive belgium` or `--archive copenhagen` selects one pilot. The two-archive comparison
+writes the portable `holdout_correctness.json`. Copy that aggregate to `docs/publication/reference/` to
+regenerate the review, archive accuracy and rare-code figures with the existing figure script.
+
+The 1 December run used H100 allocation `30509793` for full scoring and allocation `30510386` for CPU
+fitting, 10,000 paired draws and verification. Both ended in `DONE`. The experiment directory above
+contains both estimators and per-record predictions under their archive names. The sibling
+`source-a6ad55c30a0c` snapshot contains the scoring code and `source-20c2fe7b73a1` the verified code
+and command examples. Normal inference reproduced all 32 sampled emissions per archive. The maximum
+absolute probability difference was zero on the Belgian GPU replay and 0.00000165 on the Copenhagen
+CPU replay against its GPU-scored output.
+
+To score the same review queues at 0%, 10%, …, 100%, run the following command on CPU from the
+repository root. It verifies the saved prediction checksums, frozen holdout references, row order
+and previously measured error capture.
+
+```shell
+root=/work3/s234805/codllm-node/uncertainty-20261201/final
+uv run --no-sync python -m experiments.publication_review_f1 --root "$root"
+```
+
+The resulting `holdout_review_f1.json` contains aggregate full-code and three-character-block micro F1
+for the unreviewed records and for the entire archive after perfect correction. Copy the file to
+`docs/publication/reference/` and run the existing figure script to regenerate the PNG and SVG.
+DTU job `30513745` used the `review-f1-312ee57cefbd` source snapshot and finished in `DONE`.
+Direct replacement at the 10% review budget reproduced both F1 scores for each archive, ranking and code resolution.
+
+### Frontier internal test
+
+The frontier evaluation selects the COD-only patience-20 run with balance floor 0, multi-COD synthesis
+0.30 and 48 masterlist pretraining epochs from the frozen Phase 1 ledger. Run the first command on GPU
+and the second on CPU, from the repository root with the HPC environment sourced. Use a fresh private
+output directory for a new scoring run.
+
+```shell
+root=/work3/s234805/codllm-node/frontier-test-20261201/results
+uv run --no-sync python -m experiments.publication_frontier_test --output "$root" --stage score
+uv run --no-sync python -m experiments.publication_frontier_test --output "$root" --stage report
+```
+
+The first stage fits temperature on internal validation and scores the frozen validation and test
+manifests. The second fits the correctness detector on validation, verifies the test partition,
+and produces `frontier_test.json`. Copy only this aggregate to `docs/publication/reference/` to
+regenerate the four frontier figures with the publication figure script.
+The 1 December scoring and reporting snapshots are `source-2815748971f8` and `source-ce497d45c17a`
+beside the private results directory. H100 job `30514486` and CPU analysis job `30514572` both finished in `DONE`.
+
+### Equal-label F1 and review yield
+
+The CPU analysis reuses the saved predictions, confidence scores and original reference manifests.
+It checks each reconstructed ranking against the frozen error-capture curve at all 101 budgets.
+
+```shell
+base=/work3/s234805/codllm-node
+uv run --no-sync python -m experiments.publication_review_metrics \
+  --holdouts "$base/uncertainty-20261201/final" --frontier "$base/frontier-test-20261201/results" \
+  --output "$base/review-metrics-20261201/review_metrics.json"
+```
+
+Copy `review_metrics.json` to `docs/publication/reference/` and run the existing figure script to
+regenerate the label-balanced F1 and incremental review-yield figures.
 
 ### Coverage and all Phase 1 comparisons
 
@@ -277,7 +355,7 @@ Regenerate the [figure examples](results.md#figure-examples) locally:
 uv run --no-sync python docs/publication/reference/figures/create.py
 ```
 
-This writes twelve PNG previews and editable SVGs beside the script, including three simplified figures
+This writes PNG previews and editable SVGs beside the script, including three simplified figures
 linked from [the presentation figure reference](../publication_presentation.md) and the Phase 2 pilot
 holdout comparison from `source_transfer_pilot_results.json`. It also reads the two reviewed
 checkpoint ledgers, aggregate bootstrap/coverage ledgers, and legacy tables in `results.md`;

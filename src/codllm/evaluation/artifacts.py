@@ -157,6 +157,8 @@ def training_recipe(configuration: dict[str, Any]) -> dict[str, Any]:
             "publication_audit_top_groups",
             "publication_decisions_path",
             "evaluation_checkpoint",
+            "correctness_model_path",
+            "uncertainty_temperature_max_records",
             "evaluation_reference_dir",
             "evaluation_data_path",
             "evaluation_scope",

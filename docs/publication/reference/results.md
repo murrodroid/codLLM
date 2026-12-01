@@ -422,3 +422,134 @@ not held-out calibration estimates. Fresh pipeline predictions differ from archi
 and 32 Copenhagen rows (74 of 543,892 total). Full-holdout block F1 differs by less than 0.004 percentage points
 from the recorded values. The pipeline preserves observed non-monotonic curve segments.
 Interactive H100 job `29814643` was verified `DONE`, and its SSH client closed.
+
+### Whole-code-set correctness on the two held-out archives
+
+The 1 December comparison ranks the same 42,037 Belgian and 501,855 Copenhagen records with each
+method. A record is wrong if its emitted set of full ICD10h codes differs from the reference, including
+an extra or missing code. Every original record counts. The two enhanced pilot checkpoints were frozen.
+The rebuilt entropy baseline fitted its temperature to all 74,117 eligible internal validation records
+for Belgium and all 50,505 for Copenhagen. The fitted temperatures were 1.8939 and 1.8079. The learned
+detector combines decoder signals with code-set support from similar phrases in original training.
+Its fitting, probability calibration and threshold development used separate groups within internal
+validation. That validation set had already guided coder checkpoint selection. Archive labels were
+used to score the finished methods. [Implementation plan](../../superpowers/plans/2026-12-01-uncertainty.md)
+
+| Held-out archive | Records reviewed | Errors caught by original entropy | Errors caught by full-validation entropy | Errors caught by decoder + history | Extra errors caught vs full-validation entropy | Paired difference, pp (95% Bayesian interval) |
+|---|---:|---:|---:|---:|---:|---:|
+| Belgium | 20% | 38.4% | 38.3% | 42.9% | +754 | +4.68 (−1.67 to +19.32) |
+| Belgium | 50% | 73.6% | 73.7% | 75.4% | +283 | +1.76 (−6.52 to +10.72) |
+| Copenhagen | 20% | 41.5% | 42.0% | 43.2% | +2,240 | +1.25 (−8.54 to +12.27) |
+| Copenhagen | 50% | 63.2% | 63.2% | 69.2% | +10,876 | +6.05 (−9.94 to +23.20) |
+
+Belgium had 16,124 errors and Copenhagen had 179,686. At 20% review, even filling every slot with
+an error could capture at most 52.1% and 55.9% of those errors. Historical evidence alone caught
+43.5% and 43.8% at this budget. At 50% review, the accuracy of the records left for automatic coding
+was 79.8% with entropy and 81.1% with the combined detector in Belgium, and 73.6% and 78.0% in Copenhagen.
+Intervals use 10,000 shared Bayesian draws over connected wording and source-record groups within each
+archive, seed 777. All four paired intervals include zero. [Error capture across review budgets](figures/holdout_correctness_review.png)
+
+| Held-out archive | Observed exact accuracy | Full-validation entropy forecast¹ | Decoder + history forecast² | Combined detector's overestimate |
+|---|---:|---:|---:|---:|
+| Belgium | 61.6% | 74.7% | 74.1% | 12.5 pp |
+| Copenhagen | 64.2% | 88.3% | 90.0% | 25.8 pp |
+
+¹ The entropy forecast is the share of the new archive above a confidence cutoff calibrated to accuracy
+on internal data. ² The combined forecast is the average predicted probability of a correct full code set.
+A separate review cutoff chosen to flag 20% of internal threshold-development records flagged 56.0%
+of Belgium and 17.2% of Copenhagen with the combined detector. [Archive accuracy forecasts](figures/holdout_correctness_forecast.png)
+
+| Archive and reference-code frequency in original training | Wrong records | Errors caught by entropy at 20% review | Errors caught by decoder + history at 20% review |
+|---|---:|---:|---:|
+| Belgium, unseen | 721 | 50.3% | 56.4% |
+| Belgium, seen 1–9 times | 1,667 | 38.9% | 51.0% |
+| Copenhagen, unseen | 1,421 | 35.3% | 69.4% |
+| Copenhagen, seen 1–9 times | 1,092 | 42.8% | 22.3% |
+
+Each method took the top 20% of the entire archive. The table counts errors from each subgroup that
+landed in that queue. A multi-code record can qualify for both frequency groups.
+The regenerated emissions differed from the archived predictions on 42 Belgian and 32 Copenhagen
+records. All methods here used the regenerated emissions. The aggregate also contains component-only
+and boosted models, donor-cutoff performance, probability scores, and the expected capture when boundary
+ties are broken at random. [Rare-code error capture](figures/holdout_correctness_tail.png) · [Aggregate results](holdout_correctness.json)
+
+### Model-only and corrected-archive F1
+
+The same uncertainty scores select records at 0%, 10%, …, 100% review, retaining earlier records in
+frozen manifest order when confidence ties. Model-only micro F1 pools predictions and references on the
+unreviewed subset. For whole-archive micro F1, each reviewed record contributes its complete reference
+set as its final prediction. This credits every corrected reference code as a true positive and removes
+all false positives and false negatives on those records. The simulation assumes perfect review.
+
+At 50% review, the learned detector gave 81.70% full-code micro F1 on unreviewed records in Belgium
+and 91.71% across the corrected archive. In Copenhagen the corresponding scores were 77.69% and 88.80%.
+With full-validation entropy, the respective scores were 79.77% and 91.37% in Belgium, and 73.62% and
+86.81% in Copenhagen. These are descriptive scores for the two frozen archives.
+[F1 curves](figures/holdout_review_f1.png) · [All deciles and row counts](holdout_review_f1.json)
+
+### Frontier internal test
+
+The COD-only, floor-0, synthesis-0.30, 48-pretraining-epoch checkpoint `checkpoint-808832` was evaluated
+on its 76,929 original test records across the five archives. Exact match was 85.48%, full-code micro F1
+was 86.83% and three-character-block micro F1 was 88.73%. The fitted validation temperature was 2.1141
+on 75,536 rows. The first-2,000 comparator gave 1.9307. Regenerating validation predictions in batches
+of 32 gave a different full code set from the original selected export on 35 of 75,536 rows. All test
+methods ranked identical emissions. Direct code-set replacement reproduced both F1 measures at every
+decile for both methods.
+
+At 20% review, the learned detector’s difference from entropy in error capture was −0.47 percentage
+points (95% paired Bayesian interval −56.66 to +27.21). At 50% the difference was −34.72 points
+(−62.39 to +20.59). These intervals use 10,000 shared draws over connected test wording and source-record
+groups. The reported gains and losses describe the observed internal test population.
+[Test figures and score table](../publication_presentation.md#e-frontier-model-on-its-internal-test-set) · [Aggregate measurements](frontier_test.json)
+
+### Comparing uncertainty rankings across review goals
+
+Selective-prediction studies distinguish two questions. Can the score rank failures early enough for
+review, and does its numerical value predict the probability of being correct? The second question
+requires comparing forecast accuracy with observed accuracy on each archive. For the first, the
+precision–recall literature motivates counting an incorrect code set as the positive event and
+measuring what fraction of a review queue consists of actual errors. We report average precision
+over the entire ranking and a workload view of errors found in successive batches. [Ding et al.](https://arxiv.org/abs/1903.02050) · [Saito and Rehmsmeier](https://doi.org/10.1371/journal.pone.0118432)
+
+The six methods rank the same emitted code sets *within each cohort*. The frontier checkpoint used
+floor 0, multi-COD synthesis 0.30 and 48 pretraining epochs. Belgium and Copenhagen each use their
+own archive-held-out checkpoint. We evaluated 76,929, 42,037 and 501,855 records respectively.
+For each ranking and review budget, we replaced all selected predictions with their reference sets.
+Full-code macro F1 averages the resulting per-code F1 across every code in the original cohort
+references. Block macro F1 first collapses both sets to unique three-character prefixes. These
+denominators stay fixed across budgets. The table gives corrected **whole-cohort** scores at 20%
+review. Average precision (AP) instead uses the original exact-set errors and all score thresholds,
+grouping equal scores. Each fixed-budget queue retains frozen manifest order within ties.
+
+| Ranking | Frontier full / block F1 | Belgium full / block F1 | Copenhagen full / block F1 | Frontier error AP | Belgium error AP | Copenhagen error AP |
+|---|---:|---:|---:|---:|---:|---:|
+| Before review | 70.76 / 74.25 | 29.18 / 38.60 | 55.29 / 63.27 | — | — | — |
+| Full-validation entropy | 86.15 / 88.74 | 70.34 / 78.16 | 76.38 / 84.59 | 27.87 | 65.25 | 63.19 |
+| Decoder + history | 93.70 / 95.02 | 76.53 / 81.78 | 76.57 / 83.32 | 23.46 | 71.73 | 60.31 |
+| History only | 94.52 / 95.58 | **78.91 / 83.62** | 77.06 / 84.58 | 25.70 | **71.96** | 58.07 |
+| Decoder only | 88.63 / 91.99 | 71.45 / 78.43 | 67.70 / 72.82 | **38.00** | 67.50 | 42.70 |
+| Boosted | **94.82 / 96.34** | 68.84 / 74.54 | **79.69 / 87.97** | 20.79 | 68.13 | **67.28** |
+| First-2,000 entropy | 91.03 / 93.51 | 70.45 / 78.26 | 75.80 / 84.57 | 31.30 | 66.41 | 59.72 |
+
+All entries are percentages. For context, random review would find 14.5, 38.4 and 35.8 wrong code
+sets per 100 records, respectively. Within the first 10%, decoder only finds 44 errors per 100 on
+the frontier test. Boosted finds just 2 there, yet yields the largest corrected macro F1 at 20%.
+Counting wrong records and giving every code equal weight answer different review questions.
+[Macro F1 gains](figures/review_macro_gain.png) · [Review yield by batch](figures/review_batch_yield.png) · [All budgets and counts](review_metrics.json)
+
+**For prioritizing a fixed 20% of a new archive, use history only as the leading candidate.** This
+supervised detector uses agreement with similar historical training examples. It caught the largest
+share of all errors in both held-out archives. Its advantage over full-validation entropy was
+5.26 percentage points in Belgium (95% paired Bayesian interval −1.79 to +21.14) and 1.79 points in
+Copenhagen (−9.66 to +12.90). The advantage also depends on which tail matters. In Copenhagen,
+history only caught 69.4% of errors involving a code absent from training and 23.1% involving a code
+seen 1–9 times. Entropy caught 35.3% and 42.8%, respectively. The macro-F1 comparisons above are
+point estimates. Both archives informed this recommendation, so its transfer to a third archive is
+an open question. [Held-out measurements and paired intervals](holdout_correctness.json)
+
+**For forecasting accuracy before review, none of the six has demonstrated reliable transfer across
+both archives.** For example, history only forecast 74.2% exact accuracy in Belgium and 90.9% in
+Copenhagen, against observed accuracies of 61.6% and 64.2%. A random labeled audit in a new archive
+would directly estimate accuracy while leaving the uncertainty ranking available to prioritize the
+remaining review. [Archive forecast measurements](holdout_correctness.json)

@@ -8,8 +8,7 @@ checkpoint is being scored. Produces three downstream-ready artifacts:
   * test_rows.parquet - the exact test split used (text / label / source_id)
   * rc_curves.json    - per-signal, per-metric coverage points
 
-All three are logged as W&B artifacts so the cross-source generalization
-analysis and selective-prediction notebooks become offline operations.
+The row-level files stay private. W&B receives aggregate curves and temperature statistics.
 """
 
 from __future__ import annotations
@@ -17,14 +16,17 @@ from __future__ import annotations
 import json
 import logging
 import os
+import tempfile
 import time
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 import pandas as pd
 
 from codllm.config import Config
+from codllm.evaluation.artifacts import write_json, write_parquet
 from codllm.uncertainty.calibration import (
     TemperatureFit,
     fit_temperature_on_val,
@@ -42,7 +44,7 @@ from codllm.uncertainty.rc_curve import (
 )
 from codllm.uncertainty.signals import (
     UncertaintySignals,
-    compute_per_record_signals,
+    compute_batch_signals,
 )
 
 logger = logging.getLogger(__name__)
@@ -167,16 +169,21 @@ def _rc_curves_to_serializable(
 def write_predictions_jsonl(records: Iterable[dict[str, Any]], path: Path) -> Path:
     """Write per-record JSONL with predictions + uncertainty signals."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
-        for record in records:
-            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        temporary = Path(directory) / path.name
+        with temporary.open("x", encoding="utf-8") as handle:
+            for record in records:
+                handle.write(
+                    json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n"
+                )
+        temporary.chmod(0o600)
+        temporary.replace(path)
     return path
 
 
 def write_test_rows_parquet(test_df: pd.DataFrame, path: Path) -> Path:
     """Persist the exact test split rows used for end-of-training evaluation."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    test_df.to_parquet(path, index=False)
+    write_parquet(path, test_df)
     return path
 
 
@@ -185,9 +192,7 @@ def write_rc_curves_json(
     path: Path,
 ) -> Path:
     """Persist the full RC-curve table for offline plotting."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = _rc_curves_to_serializable(curves)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+    write_json(path, _rc_curves_to_serializable(curves))
     return path
 
 
@@ -299,7 +304,7 @@ def run_end_of_training_uncertainty(
     val_df: pd.DataFrame | None = None,
     device: str | None = None,
     log_every: int = 50,
-    temperature_max_records: int | None = 2000,
+    temperature_max_records: int | None = None,
 ) -> dict[str, Any] | None:
     """Score the test split with output_scores, save artifacts, log RC curves.
 
@@ -323,7 +328,6 @@ def run_end_of_training_uncertainty(
         )
         return None
 
-    has_source_id = "source_id" in test_df.columns
     resolved_device = device or _resolve_device_from_model(model)
     max_new_tokens = cfg.resolved_max_target_length()
     label_separator = cfg.label_separator
@@ -331,99 +335,115 @@ def run_end_of_training_uncertainty(
     temperature_fit: TemperatureFit | None = None
     temperature_path: Path | None = None
     if val_df is not None and len(val_df) > 0:
-        try:
-            temperature_fit = fit_temperature_on_val(
-                model,
-                tokenizer,
-                val_df,
-                device=resolved_device,
-                max_source_length=cfg.max_source_length,
-                max_target_length=max_new_tokens,
-                text_column=text_column,
-                label_column=label_column,
-                max_records=temperature_max_records,
+        temperature_fit = fit_temperature_on_val(
+            model,
+            tokenizer,
+            val_df,
+            device=resolved_device,
+            max_source_length=cfg.max_source_length,
+            max_target_length=max_new_tokens,
+            text_column=text_column,
+            label_column=label_column,
+            max_records=cfg.uncertainty_temperature_max_records
+            if temperature_max_records is None
+            else temperature_max_records,
+            batch_size=cfg.per_device_eval_batch_size,
+            seed=cfg.resolved_data_seed(),
+        )
+        if temperature_fit is None:
+            raise ValueError(
+                "The supplied validation set produced no temperature calibration fit."
             )
-        except Exception as exc:  # pragma: no cover - defensive
-            logger.warning("Temperature fit skipped due to error: %r", exc)
-            temperature_fit = None
-        if temperature_fit is not None:
-            temperature_path = write_temperature_json(
-                temperature_fit, Path(run_dir) / "temperature.json"
-            )
-            log_temperature_to_wandb(temperature_fit)
-
-    was_training = getattr(model, "training", False)
-    if was_training:
-        model.eval()
-
     t_start = time.time()
     records: list[dict[str, Any]] = []
     total = len(test_df)
-    for idx, (_, row) in enumerate(test_df.iterrows()):
-        source_text = str(row[text_column]) if pd.notna(row[text_column]) else ""
-        gold = str(row[label_column]) if pd.notna(row[label_column]) else ""
-        source_id = str(row["source_id"]) if has_source_id else ""
-        signals = compute_per_record_signals(
+    temperature = temperature_fit.temperature if temperature_fit is not None else 1.0
+    batch_size = cfg.per_device_eval_batch_size
+    if batch_size < 1:
+        raise ValueError("Uncertainty evaluation batch size must be positive.")
+    columns = [
+        text_column,
+        label_column,
+        *(k for k in ("source_id", "row_uid", "record_id") if k in test_df),
+    ]
+    for start in range(0, total, batch_size):
+        batch = (
+            test_df.iloc[start : start + batch_size][columns]
+            .astype("string")
+            .fillna("")
+        )
+        texts = batch[text_column].astype(str).tolist()
+        scored = compute_batch_signals(
             model,
             tokenizer,
-            source_text,
+            texts,
             device=resolved_device,
+            max_source_length=cfg.max_source_length,
             max_new_tokens=max_new_tokens,
-        )
-        records.append(
-            _build_record_row(
-                idx=idx,
-                source_text=source_text,
-                gold=gold,
-                source_id=source_id,
+            temperatures=(temperature,),
+        )[temperature]
+        for text, row, signals in zip(
+            texts, batch.to_dict("records"), scored, strict=True
+        ):
+            entry = _build_record_row(
+                idx=len(records),
+                source_text=text,
+                gold=str(row[label_column]),
+                source_id=str(row.get("source_id", "")),
                 signals=signals,
                 label_separator=label_separator,
             )
-        )
-        if log_every > 0 and (idx + 1) % log_every == 0:
+            for key in ("row_uid", "record_id"):
+                if key in row:
+                    entry[key] = str(row[key])
+            records.append(entry)
+        if log_every > 0 and start // log_every < len(records) // log_every:
             elapsed = time.time() - t_start
-            rate = (idx + 1) / max(elapsed, 1e-6)
+            rate = len(records) / max(elapsed, 1e-6)
             logger.info(
                 "uncertainty pass %d/%d  rate=%.1f rec/s",
-                idx + 1,
+                len(records),
                 total,
                 rate,
             )
 
-    if was_training:
-        model.train()
-
     run_dir = Path(run_dir)
-    predictions_path = write_predictions_jsonl(
-        records, run_dir / "predictions.jsonl"
-    )
-    test_rows_path = write_test_rows_parquet(
-        test_df, run_dir / "test_rows.parquet"
-    )
+    predictions_path = write_predictions_jsonl(records, run_dir / "predictions.jsonl")
+    test_rows_path = write_test_rows_parquet(test_df, run_dir / "test_rows.parquet")
 
     curves = compute_all_rc_curves(records, label_separator=label_separator)
     rc_curves_path = write_rc_curves_json(curves, run_dir / "rc_curves.json")
-    _log_rc_curves_to_wandb(curves)
-    artifact_files = [predictions_path, test_rows_path, rc_curves_path]
+    if temperature_fit is not None:
+        temperature_path = write_temperature_json(
+            temperature_fit, run_dir / "temperature.json"
+        )
+    artifact_files = [rc_curves_path]
     if temperature_path is not None:
         artifact_files.append(temperature_path)
-    _log_artifacts_to_wandb(
-        artifact_name="end_of_training_eval",
-        file_paths=artifact_files,
-        metadata={
-            "n_records": len(records),
-            "max_new_tokens": int(max_new_tokens),
-            "label_separator": label_separator,
-            "temperature": (
-                float(temperature_fit.temperature)
+    try:
+        if temperature_fit is not None:
+            log_temperature_to_wandb(temperature_fit)
+        _log_rc_curves_to_wandb(curves)
+        _log_artifacts_to_wandb(
+            artifact_name="end_of_training_eval",
+            file_paths=artifact_files,
+            metadata={
+                "n_records": len(records),
+                "max_new_tokens": int(max_new_tokens),
+                "label_separator": label_separator,
+                "temperature": temperature_fit.temperature
                 if temperature_fit is not None
-                else None
-            ),
-        },
-    )
+                else None,
+            },
+        )
+    except Exception as exc:  # noqa: BLE001 - telemetry is optional after local files are complete
+        logger.warning(
+            "Uncertainty results saved locally; W&B telemetry failed: %r", exc
+        )
 
     return {
         "n_records": len(records),
+        "temperature_applied": temperature_fit is not None,
         "predictions_path": str(predictions_path),
         "test_rows_path": str(test_rows_path),
         "rc_curves_path": str(rc_curves_path),
@@ -431,9 +451,7 @@ def run_end_of_training_uncertainty(
             str(temperature_path) if temperature_path is not None else None
         ),
         "temperature": (
-            float(temperature_fit.temperature)
-            if temperature_fit is not None
-            else None
+            float(temperature_fit.temperature) if temperature_fit is not None else None
         ),
         "rc_curves": _rc_curves_to_serializable(curves),
     }

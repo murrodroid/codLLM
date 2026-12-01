@@ -170,6 +170,7 @@ def config_from_env(base: Optional[Config] = None) -> Config:
         "continuation_parent_wandb_run",
         "continuation_lr_schedule",
         "evaluation_checkpoint",
+        "correctness_model_path",
         "evaluation_reference_dir",
         "evaluation_data_path",
         "evaluation_scope",
@@ -436,6 +437,12 @@ def config_from_env(base: Optional[Config] = None) -> Config:
             uncertainty_eval = legacy
     if uncertainty_eval is not None:
         cfg.uncertainty_eval = uncertainty_eval
+
+    temperature_max_records = _parse_env_int("CODLLM_UNCERTAINTY_TEMPERATURE_MAX_RECORDS")
+    if temperature_max_records is not None:
+        if temperature_max_records < 1:
+            raise ValueError("CODLLM_UNCERTAINTY_TEMPERATURE_MAX_RECORDS must be positive.")
+        cfg.uncertainty_temperature_max_records = temperature_max_records
 
     final_test_eval_enabled = _parse_env_bool("CODLLM_FINAL_TEST_EVAL_ENABLED")
     if final_test_eval_enabled is not None:
