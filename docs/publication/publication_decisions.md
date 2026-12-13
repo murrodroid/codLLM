@@ -1,6 +1,6 @@
 # Publication decisions
 
-Updated: 2026-10-28. Dates marked “recorded” refer to the existing documentation, not a recovered approval date.
+Updated: 2026-12-13. Dates marked “recorded” refer to the existing documentation, not a recovered approval date.
 
 ## Decisions made
 
@@ -24,6 +24,20 @@ Updated: 2026-10-28. Dates marked “recorded” refer to the existing documenta
 On 2026-10-28, Lucas requested launch of the remaining six Phase 2 dataset-holdout runs: plain and enhanced
 models for Amsterdam, Madrid, and Ipswich. This authorizes the unchanged pilot recipe and stopping policy
 across the remaining folds; it does not select an overall winner or authorize later phases.
+
+On 2026-12-13, Lucas named the published seed-777 grouped-COD checkpoint **codLLM Frontier v1**.
+Its run ID is `cod-p20/floor-0_synthetic-0.3_pretrain-48` and its selected weights are `checkpoint-808832`.
+Use this name when citing the internal-test results. Identify archive-excluded fits by their held-out
+archive and council repeats by training seed. The [frozen evaluation ledger](reference/frontier_test.json)
+records the checkpoint SHA-256.
+
+The three **frontier-council** members each start from FLAN-T5-base and repeat masterlist
+pretraining and historical fine-tuning with the Frontier recipe. Their training seeds are
+777, 778 and 779. The [training spec](../../runs/publication/frontier_council.toml) uses
+patience 20 from the start. All members reserve the same grouped final test (2.5%) and
+calibration (1%). Each validates on a different 2.5% and trains on the remaining 94%.
+Percentages target original rows. Whole linked groups stay together, and augmentation
+uses only that member’s training pool. Frontier v1 remains a separately trained reference.
 
 ## Decisions pending
 

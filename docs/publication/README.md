@@ -1,9 +1,7 @@
 # Publication
 
-Phase 1 is complete. Phase 2 compares plain fine-tuning with a selected enhanced recipe across five
-held-out archives. All four Belgium/Copenhagen pilots are complete, with results recovered on
-2026-10-25. The remaining six Amsterdam/Madrid/Ipswich jobs were requested and submitted on 2026-10-28
-as H100 array `29834986[1-6]`, using the unchanged pilot recipe.
+Phase 1 and all ten Phase 2 archive-holdout runs are complete. The last Ipswich run finished on 2 December.
+The [five-archive results](publication_results.md#phase-2--all-five-held-out-archives) report both recipes and their equal-archive average.
 
 | Document | Purpose |
 |---|---|

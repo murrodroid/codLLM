@@ -1,0 +1,38 @@
+name = "frontier-council"
+command = "train"
+description = "Three fresh Frontier recipe fits with a shared sealed test and calibration pool."
+base = "protocol_v1.toml"
+force_reprocess = false
+
+[env]
+CODLLM_TRAIN_SIZE = 0.94
+CODLLM_VAL_SIZE = 0.025
+CODLLM_COUNCIL_CALIBRATION_SIZE = 0.01
+CODLLM_TEST_SIZE = 0.025
+CODLLM_EARLY_STOPPING_PATIENCE = 20
+CODLLM_PROCESSED_FILENAME = "frontier-council-v1.parquet"
+
+[[variants]]
+name = "frontier-council-1"
+[variants.env]
+CODLLM_COUNCIL_MEMBER = 1
+CODLLM_SEED = 777
+WANDB_NAME = "frontier-council-1"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-council/frontier-council-1"
+
+[[variants]]
+name = "frontier-council-2"
+[variants.env]
+CODLLM_COUNCIL_MEMBER = 2
+CODLLM_SEED = 778
+WANDB_NAME = "frontier-council-2"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-council/frontier-council-2"
+
+[[variants]]
+name = "frontier-council-3"
+[variants.env]
+CODLLM_COUNCIL_MEMBER = 3
+CODLLM_SEED = 779
+WANDB_NAME = "frontier-council-3"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-council/frontier-council-3"
+

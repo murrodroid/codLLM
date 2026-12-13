@@ -42,9 +42,14 @@ def linked_groups(frame: pd.DataFrame, *, by_cod: bool) -> np.ndarray:
 
 def grouped_split(frame: pd.DataFrame, cfg: Config) -> DataSplits:
     """Assign whole connected groups to approximate row-count targets deterministically."""
+    if cfg.council_member is not None:
+        frame = frame.sort_values("row_uid", kind="stable").reset_index(drop=True)
     groups = linked_groups(frame, by_cod=cfg.evaluation_protocol == "cod")
     identities, sizes = np.unique(groups, return_counts=True)
     fractions = np.asarray([cfg.train_size, cfg.val_size, cfg.test_size])
+    if cfg.council_member is not None:
+        fractions = np.asarray([cfg.train_size - 2 * cfg.val_size, *([cfg.val_size] * 3),
+                                cfg.council_calibration_size, cfg.test_size])
     active = np.flatnonzero(fractions > 0)
     if len(identities) < len(active):
         raise ValueError(
@@ -53,7 +58,7 @@ def grouped_split(frame: pd.DataFrame, cfg: Config) -> DataSplits:
     rng = np.random.default_rng(cfg.resolved_data_seed())
     order = rng.permutation(len(identities))
     targets = fractions * len(frame)
-    counts = np.zeros(3)
+    counts = np.zeros(len(fractions))
     assignments: dict[int, int] = {}
     for position, offset in enumerate(order):
         remaining = len(order) - position
@@ -63,6 +68,14 @@ def grouped_split(frame: pd.DataFrame, cfg: Config) -> DataSplits:
         assignments[int(identities[offset])] = split
         counts[split] += sizes[offset]
     membership = np.asarray([assignments[int(group)] for group in groups])
+    if cfg.council_member is not None:
+        val = membership == cfg.council_member
+        return DataSplits(
+            train=frame.loc[(membership < 4) & ~val].reset_index(drop=True),
+            val=frame.loc[val].reset_index(drop=True),
+            calibration=frame.loc[membership == 4].reset_index(drop=True),
+            test=frame.loc[membership == 5].reset_index(drop=True),
+        )
     pieces = [
         frame.loc[membership == index].reset_index(drop=True) for index in range(3)
     ]
@@ -74,7 +87,10 @@ def validate_group_integrity(splits: DataSplits, cfg: Config) -> None:
     train = splits.original_train if splits.original_train is not None else splits.train
     seen_records: set[tuple[str, str]] = set()
     seen_cods: set[str] = set()
-    for name, frame in (("train", train), ("val", splits.val), ("test", splits.test)):
+    partitions = [("train", train), ("val", splits.val), ("test", splits.test)]
+    if splits.calibration is not None:
+        partitions.append(("calibration", splits.calibration))
+    for name, frame in partitions:
         records = set(
             zip(
                 frame.loc[frame["record_id"].fillna("").ne(""), "source_id"].astype(

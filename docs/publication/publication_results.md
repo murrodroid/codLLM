@@ -1,6 +1,6 @@
 # Publication results
 
-Updated: 2026-10-25. Phase 1 and the four Phase 2a pilots are complete. Scores below are percentages; differences
+Updated 2026-12-10. Phase 1 and all ten Phase 2 runs are complete. Scores below are percentages and differences
 are percentage points (pp).
 Recipe notation is **balance floor / synthetic ratio / pretraining epochs**.
 
@@ -107,6 +107,24 @@ These B−9…B windows describe checkpoint behavior, not seed uncertainty, and 
 
 ![Ten completed checkpoints preceding and including each selected checkpoint](reference/figures/consistency.png)
 
+## Phase 2 — all five held-out archives
+
+The enhanced recipe improved full-holdout reference macro F1 in every archive. Giving each archive equal
+weight, the primary score rose from **23.55% to 28.01% (+4.46 pp)**. Ipswich had the largest gain.
+Madrid was the only archive where micro F1 fell (−1.05 pp), despite higher reference macro F1 and block micro F1.
+
+| Held-out archive | Plain reference macro F1 | Enhanced reference macro F1 | Change (pp) | Plain → enhanced micro F1 |
+|---|---:|---:|---:|---:|
+| Amsterdam | 10.70% | 12.79% | +2.09 | 57.41% → 59.63% |
+| Belgium | 24.59% | 29.22% | +4.63 | 58.26% → 65.78% |
+| Copenhagen | 51.68% | 55.30% | +3.62 | 58.38% → 64.05% |
+| Ipswich | 19.47% | 28.00% | +8.53 | 54.62% → 62.78% |
+| Madrid | 11.33% | 14.75% | +3.42 | 57.83% → 56.78% |
+
+These are selected-checkpoint point estimates. The original train, validation, test and holdout manifest files
+matched byte for byte within each archive pair. Paired intervals below cover the two pilots.
+[Remaining six runs and secondary metrics](reference/results.md#phase-2b-results).
+
 ## Phase 2 — Belgium and Copenhagen pilots
 
 All four pilots completed by 23 October; artifacts were verified on HPC on 25 October. The enhanced arm uses floor
@@ -139,10 +157,6 @@ of trained models on the observed archives; they do not estimate training-seed o
 correct validation selection. No equivalence margin has been approved.
 
 ![Phase 2 full-holdout scores and paired differences](reference/figures/source_pilots.png)
-
-Only two of five archive pairs are complete. The five-source primary aggregate is not yet available; Amsterdam,
-Madrid, and Ipswich remain unsubmitted. Pilot results do not change the frozen recipe or approve those six
-launches.
 
 ### Predicting which full code sets are wrong
 

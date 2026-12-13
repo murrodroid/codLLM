@@ -13,6 +13,7 @@ class DataSplits:
     holdout: pd.DataFrame | None = None
     holdout_eval: pd.DataFrame | None = None
     original_train: pd.DataFrame | None = None
+    calibration: pd.DataFrame | None = None
 
 
 def resolve_training_frames(

@@ -67,7 +67,7 @@ with a code absent from original historical training. These are descriptive resu
 
 **Caption:** Full-archive evaluation on Belgium (42,037 records) and Copenhagen (501,855 records), with the named
 archive excluded entirely from training. Plain uses direct fine-tuning; enhanced adds supervised masterlist
-pretraining, synthetic multi-COD examples, and COD text perturbation. Two of five archive pairs are complete.
+pretraining, synthetic multi-COD examples, and COD text perturbation. This October figure covers the two pilot archives.
 Separate models were trained for the internal validation and each archive-held-out comparison.
 
 **Evidence:** [Verified holdout results](reference/source_transfer_pilot_results.json).
@@ -230,7 +230,7 @@ A record with multiple reference codes can belong to both groups.
 
 ## E. Frontier model on its internal test set
 
-The COD-only frontier run used balance floor 0, multi-COD synthesis 0.30 and 48 masterlist pretraining
+**codLLM Frontier v1** used COD-only input, balance floor 0, multi-COD synthesis 0.30 and 48 masterlist pretraining
 epochs. Its selected checkpoint scored all 76,929 records in the original grouped-COD test partition.
 All five archives contributed training and test records. The uncertainty detector learned from internal
 validation outcomes, and the entropy baseline fitted its temperature on all 75,536 validation records.
@@ -317,3 +317,12 @@ Its confidence also overestimates accuracy in both. [Measurements and method com
 The overview figures use the same three metrics. Macro F1 and additional slices remain in the
 [full results](publication_results.md) and [reference tables](reference/results.md).
 Figures are generated from existing aggregate evidence by [create.py](reference/figures/create.py).
+
+## Frontier council data split
+
+![How each Frontier council member uses the six grouped record pools](reference/figures/frontier_council_split.png)
+
+The three fresh models train on a common 89% plus two of the three 2.5% validation slices.
+All three reserve the same 1% for calibration and 2.5% for final evaluation. The figure shows
+target fractions of original historical records before synthetic training examples are generated.
+[Vector figure](reference/figures/frontier_council_split.svg) · [Training specification](../../runs/publication/frontier_council.toml)

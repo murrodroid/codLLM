@@ -272,8 +272,25 @@ confidence interval or training-seed estimate.
 | Copenhagen | Enhanced | 68–77 | 62.1571 | 0.3483 | 88.4054 | 0.2324 |
 
 Allocation GPU-hours, actual final pretraining steps, and demographic slice results are not included in this
-recovery. The approved pretraining ceiling is 48 epochs; it is not used as a substitute for measured compute. The
-five-source aggregate remains unavailable until the other three archive pairs are completed.
+recovery. The approved pretraining ceiling is 48 epochs; it is not used as a substitute for measured compute.
+
+## Phase 2b results
+
+The six runs used the unchanged pilot recipe. Scores are fractions. Validation macro F1 selected the checkpoint.
+The remaining score columns cover the full natural held-out archive. All six stopped 20 epochs after their best epoch.
+
+| Archive | Arm | Holdout rows | Best / stop epoch | Validation macro F1 | Holdout reference macro F1 | Micro F1 | Exact match | Sample F1 | Block micro F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Amsterdam | [Plain](https://wandb.ai/codllmdev/codllm/runs/0tj3hwnq) | 576,163 | 50 / 70 | 0.541260 | 0.107025 | 0.574115 | 0.528288 | 0.584315 | 0.739803 |
+| Amsterdam | [Enhanced](https://wandb.ai/codllmdev/codllm/runs/6i9uazum) | 576,163 | 46 / 66 | 0.544212 | 0.127949 | 0.596296 | 0.557498 | 0.603564 | 0.762146 |
+| Ipswich | [Plain](https://wandb.ai/codllmdev/codllm/runs/tw1p20lv) | 39,237 | 89 / 109 | 0.595857 | 0.194677 | 0.546227 | 0.408747 | 0.540145 | 0.639585 |
+| Ipswich | [Enhanced](https://wandb.ai/codllmdev/codllm/runs/roap387c) | 39,237 | 95 / 115 | 0.591369 | 0.280014 | 0.627797 | 0.518669 | 0.636931 | 0.744891 |
+| Madrid | [Plain](https://wandb.ai/codllmdev/codllm/runs/vxbuqrtb) | 365,420 | 83 / 103 | 0.664253 | 0.113320 | 0.578320 | 0.576197 | 0.588556 | 0.694950 |
+| Madrid | [Enhanced](https://wandb.ai/codllmdev/codllm/runs/4j170xuk) | 365,420 | 84 / 104 | 0.656765 | 0.147473 | 0.567782 | 0.560637 | 0.576642 | 0.773900 |
+
+Recovered on 10 December from each run’s `publication/predictions/holdout/full/selected.json` under
+`checkpoints/publication-v1/source-comparison/`. Final LSF logs for Amsterdam (enhanced/plain) were
+`29845660_1` / `29834986_2`, Madrid `29845904_3` / `29850556_4`, and Ipswich `30503375_5` / `30503375_6`.
 
 ## Aggregate inputs
 
@@ -361,8 +378,7 @@ or base COD perturbation. Enhanced uses 48 masterlist-pretraining epochs, synthe
 base COD perturbation rate .50. Both use floor 0 and no masterlist injection.
 Block micro F1 (A00) groups labels by their first three ICD10h characters.
 Solid intervals are 95% Bayesian group-bootstrap intervals; dashed intervals are
-ordinary-bootstrap sensitivity. Checkpoints were selected using internal validation only. Two of five archive pairs
-are complete; this is not the five-source aggregate or a recipe-selection decision.
+ordinary-bootstrap sensitivity. Checkpoints were selected using internal validation only. The figure covers the two October pilots.
 
 ![Full pilot holdout scores and paired differences](figures/source_pilots.png)
 

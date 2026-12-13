@@ -1,10 +1,10 @@
 # Publication progress
 
-Updated: 2026-10-28. **Phase 1 complete**, confirmed by Lucas; **Phase 2a pilots 4/4 complete**;
-**Phase 2b six runs submitted**.
+Updated 2026-12-13. **Phase 1 complete**, confirmed by Lucas. **Phase 2 runs complete** across all five archives.
 
 | Work | Status |
 |---|---|
+| Frontier council | Submitted three fresh fits on 13 December as LSF `30759425[1-3]` in `gpuh100`, seeds 777–779. The three elements were pending at submission. |
 | Exploratory curves | 20/20 complete: 7 floor, 7 synthesis, 6 pretraining-dose runs. |
 | Phase 0 | Data/split audits and HPC smoke completed. |
 | Phase 1: COD-only, patience 10 | 8/8 complete; last finished 17 September. |
@@ -14,10 +14,13 @@ Updated: 2026-10-28. **Phase 1 complete**, confirmed by Lucas; **Phase 2a pilots
 | Checkpoint consistency | All eight continuation windows recovered for each input setting. |
 | Paired prediction uncertainty | Completed 20 October on interactive A100 job `29760834`: 32 selected models, 144 paired comparisons, 10,000 Bayesian and 10,000 ordinary group-bootstrap draws per model; six reported metrics plus macro-support sensitivity. |
 | Phase 2a: Copenhagen/Belgium pilots | 4/4 complete. Initial LSF `29760677[1-4]`, patience 20 / max 120; selected validation and full-holdout exports recovered on 25 October. |
-| Phase 2b: remaining source folds | Six runs submitted on 28 October as H100 array `29834986[1-6]`, with the unchanged pilot recipe, patience 20 / max 120 and one-week auto-resume policy. |
+| Phase 2b: remaining source folds | 6/6 complete. Initial H100 array `29834986[1-6]`. Amsterdam and Madrid finished in October. Ipswich plain finished 1 December and enhanced on 2 December after resuming under `30503375[5-6]`. |
 | Phase 3 onward | No results recorded. |
 
-Next: monitor the remaining six source-fold runs and recover their paired full-holdout results after completion.
+On 10 December LSF showed no active jobs. All six Phase 2b state directories had training and final-evaluation
+completion markers and no pending resume request. Each selected checkpoint had saved weights, validation predictions
+and full-holdout predictions. [Per-run scores and epochs](reference/results.md#phase-2b-results) ·
+[Five-archive comparison](publication_results.md#phase-2--all-five-held-out-archives).
 
 Remaining-fold array mapping: `[1]` enhanced Amsterdam, `[2]` plain Amsterdam, `[3]` enhanced Madrid,
 `[4]` plain Madrid, `[5]` enhanced Ipswich, `[6]` plain Ipswich. All six data caches were built before submission.

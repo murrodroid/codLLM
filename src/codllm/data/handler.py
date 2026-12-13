@@ -232,6 +232,9 @@ class DataHandler:
             },
             "processing": self._build_processing_metadata(),
             "split_config": {
+                **({"council_member": self.cfg.council_member,
+                    "council_calibration_size": self.cfg.council_calibration_size,
+                    "council_split_version": 1} if self.cfg.council_member is not None else {}),
                 "dataset_size": self.cfg.dataset_size,
                 "train_size": self.cfg.train_size,
                 "val_size": self.cfg.val_size,
@@ -343,6 +346,7 @@ class DataHandler:
             "train": splits.train,
             "val": splits.val,
             "test": splits.test,
+            "calibration": splits.calibration,
             "holdout": splits.holdout,
             "holdout_eval": splits.holdout_eval,
             "original_train": splits.original_train,
@@ -399,6 +403,7 @@ class DataHandler:
             "holdout",
             "holdout_eval",
             "original_train",
+            "calibration",
         ):
             present = bool(frame_presence.get(name, False))
             if not present:
@@ -412,6 +417,8 @@ class DataHandler:
         for required_name in ("train", "val", "test"):
             if loaded_frames[required_name] is None:
                 return None
+        if self.cfg.council_member is not None and loaded_frames["calibration"] is None:
+            return None
         metrics = payload.get("masterlist_inject_metrics")
         self._masterlist_inject_metrics = metrics if isinstance(metrics, dict) else None
         balance_metrics = payload.get("training_balance_metrics")
@@ -419,6 +426,7 @@ class DataHandler:
             balance_metrics if isinstance(balance_metrics, dict) else None
         )
         return DataSplits(
+            calibration=loaded_frames["calibration"],
             train=loaded_frames["train"],
             val=loaded_frames["val"],
             test=loaded_frames["test"],
@@ -536,6 +544,8 @@ class DataHandler:
         record("original_train", splits.train)
         record("val", splits.val)
         record("test", splits.test)
+        if splits.calibration is not None:
+            record("calibration", splits.calibration)
         if holdout_df is not None:
             record("holdout", holdout_df)
         _log_data_progress(
@@ -1360,9 +1370,18 @@ class DataHandler:
         if self.cfg.train_size <= 0:
             raise ValueError("train_size must be greater than 0.")
 
-        total = self.cfg.train_size + self.cfg.val_size + self.cfg.test_size
+        calibration = self.cfg.council_calibration_size
+        if self.cfg.council_member is None and calibration != 0:
+            raise ValueError("A calibration split requires a council member.")
+        if self.cfg.council_member is not None:
+            if self.cfg.council_member not in (1, 2, 3) or self.cfg.evaluation_protocol != "cod":
+                raise ValueError("Council training requires a member in 1..3 and grouped COD splits.")
+            if not (0 < calibration < 1 and self.cfg.val_size > 0 and self.cfg.test_size > 0
+                    and self.cfg.train_size > 2 * self.cfg.val_size):
+                raise ValueError("Council partitions must all be positive.")
+        total = self.cfg.train_size + self.cfg.val_size + self.cfg.test_size + calibration
         if abs(total - 1.0) > 1e-9:
-            raise ValueError("train_size, val_size, and test_size must sum to 1.0.")
+            raise ValueError("Split sizes including any council calibration fraction must sum to 1.0.")
 
 
 __all__ = [

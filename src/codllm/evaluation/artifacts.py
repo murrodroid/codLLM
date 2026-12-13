@@ -93,7 +93,7 @@ def persist_training_contract(
     else:
         write_json(contract_path, payload)
     manifests = {}
-    for name in ("original_train", "val", "test", "holdout"):
+    for name in ("original_train", "val", "test", "holdout", "calibration"):
         frame = getattr(splits, name, None)
         if frame is None:
             continue
@@ -144,8 +144,8 @@ def training_recipe(configuration: dict[str, Any]) -> dict[str, Any]:
     return {
         key: value
         for key, value in configuration.items()
-        if key
-        not in {
+        if (key not in {"council_member", "council_calibration_size"} or configuration.get("council_member") is not None)
+        and key not in {
             "output_dir",
             "wandb",
             "device",

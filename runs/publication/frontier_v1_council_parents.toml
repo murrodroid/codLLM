@@ -1,0 +1,17 @@
+name = "publication_v1_frontier_council_parents"
+command = "train"
+description = "Grouped-COD Frontier v1 council repeats, initial patience-10 stage."
+base = "protocol_v1.toml"
+force_reprocess = false
+
+[[variants]]
+name = "seed-778"
+[variants.env]
+CODLLM_SEED = 778
+CODLLM_OUTPUT_DIR = "checkpoints/publication-v1/frontier-council/seed-778/parent"
+
+[[variants]]
+name = "seed-779"
+[variants.env]
+CODLLM_SEED = 779
+CODLLM_OUTPUT_DIR = "checkpoints/publication-v1/frontier-council/seed-779/parent"

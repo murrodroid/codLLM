@@ -643,6 +643,13 @@ def config_from_env(base: Optional[Config] = None) -> Config:
             raise ValueError("CODLLM_WEIGHT_DECAY must be non-negative.")
         cfg.weight_decay = weight_decay
 
+    member = _parse_env_int("CODLLM_COUNCIL_MEMBER")
+    if member is not None:
+        cfg.council_member = member
+    calibration = _parse_env_float("CODLLM_COUNCIL_CALIBRATION_SIZE")
+    if calibration is not None:
+        cfg.council_calibration_size = calibration
+
     train_size = _parse_env_float("CODLLM_TRAIN_SIZE")
     if train_size is not None:
         cfg.train_size = train_size

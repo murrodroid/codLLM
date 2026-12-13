@@ -2,6 +2,7 @@
 
 import json
 import re
+import tomllib
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
+from matplotlib.patches import Rectangle
 from matplotlib.ticker import MaxNLocator
 
 from experiments.checkpoint_consistency import analyze
@@ -1217,12 +1219,62 @@ def review_metrics(config: Config) -> None:
          "Higher values mean more errors found for the same work. Ties use the frozen manifest order.", config, legend=False)
 
 
+def frontier_council_split(config: Config) -> None:
+    """Draw target membership directly from the three-member training specification."""
+    spec_path = Path(__file__).resolve().parents[4] / "runs/publication/frontier_council.toml"
+    spec = tomllib.loads(spec_path.read_text())
+    members = sorted(spec["variants"], key=lambda v: v["env"]["CODLLM_COUNCIL_MEMBER"])
+    env = spec["env"]
+    train, val, cal, test = [100 * env[k] for k in (
+        "CODLLM_TRAIN_SIZE", "CODLLM_VAL_SIZE", "CODLLM_COUNCIL_CALIBRATION_SIZE", "CODLLM_TEST_SIZE"
+    )]
+    common = train - (len(members) - 1) * val
+    frac = [common] + [val] * len(members) + [cal, test]
+    labels = ["Shared training", "Slice A", "Slice B", "Slice C", "Calibration", "Final test"]
+    pool_colors = ["#237065", "#e7bb78", "#dcae67", "#c99a55", "#6687ae", "#675a8a"]
+    roles = {"Train": ("#d5eae4", "#164d45"), "Validate": ("#f8e4bf", "#624317"),
+             "Reserve": ("#dce7f3", "#294d70"), "Seal": ("#e6e1ef", "#4d3e67")}
+    fig, ax = plt.subplots(figsize=(12, 6.1))
+    fig.subplots_adjust(left=.035, right=.985, bottom=.025, top=.985)
+    ax.set(xlim=(0, 100), ylim=(0, 100))
+    ax.axis("off")
+    def label(x, y, txt, size=11, color="#193335", **kwargs):
+        ax.text(x, y, txt, fontsize=size, color=color, va="center", **kwargs)
+    label(0, 94, "How Frontier Council shares the historical records", 23, weight="bold")
+    label(0, 86, "Target allocation of original records before augmentation", 13)
+    left = 0
+    for value, color in zip(frac, pool_colors, strict=True):
+        ax.add_patch(Rectangle((left, 74), value, 7, color=color, linewidth=0))
+        left += value
+    label(2, 77.5, f"{common:g}% trains all three members", 12, "white", weight="bold")
+    label(0, 65, "Role of each pool for each member", 14, weight="bold")
+    left, width = 21, 13
+    for i, (name, value) in enumerate(zip(labels, frac, strict=True)):
+        label(left + (i + .5) * width, 56, name, 11, ha="center", weight="bold")
+        label(left + (i + .5) * width, 51, f"{value:g}%", 11, ha="center")
+    for j, member in enumerate(members):
+        y = 44 - j * 8
+        label(0, y, member["name"], 12, weight="bold")
+        for i in range(len(labels)):
+            role = "Validate" if i == j + 1 else ("Reserve" if i == 4 else "Seal" if i == 5 else "Train")
+            bg, fg = roles[role]
+            ax.add_patch(Rectangle((left + i * width + .22, y - 3.4), width - .44, 6.8, color=bg, linewidth=0))
+            label(left + (i + .5) * width, y, role, 11, fg, ha="center", weight="bold")
+    label(0, 18, f"Each member trains on {train:g}% and selects checkpoints on its own {val:g}% validation slice.", 12)
+    label(0, 12, f"All three reserve {cal:g}% for council calibration and seal {test:g}% for final evaluation.", 12)
+    label(0, 4, "Percentages are targets. Matching cause descriptions and linked records move together, so row counts can vary.", 10)
+    for ext in ("png", "svg"):
+        fig.savefig(config.output / f"frontier_council_split.{ext}", dpi=config.dpi, metadata={"Date": None} if ext == "svg" else {})
+    plt.close(fig)
+
+
 def main() -> None:
     """Create all examples using local aggregate evidence only."""
     config = Config()
     plt.rcParams.update(
         {"font.size": 10, "svg.fonttype": "none", "svg.hashsalt": "codllm-publication"}
     )
+    frontier_council_split(config)
     runs, recipes, scores = load(config)
     data = evidence(config)
     sensitivity = evidence(config, sensitivity=True)

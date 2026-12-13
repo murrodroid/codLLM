@@ -192,6 +192,8 @@ class Config:
 
     dataset_size: float = 0.5
     train_sample_fraction: float = 1.0
+    council_member: int | None = None
+    council_calibration_size: float = 0.0
     train_size: float = 0.9
     val_size: float = 0.05
     test_size: float = 0.05
