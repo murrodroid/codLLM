@@ -11,7 +11,8 @@ from codllm.config import Config
 from codllm.evaluation.campaign_analysis import file_sha256
 from codllm.evaluation.cli import checkpoint_digest
 from codllm.inference.generation import _resolve_model_device
-from codllm.uncertainty import signals
+from codllm.models.icd_decoder import configure_decoder
+from codllm.uncertainty import require_legacy_decoder, signals
 from codllm.uncertainty.signals import compute_batch_signals
 
 
@@ -33,6 +34,8 @@ def load_frozen_coder(cfg: Config) -> tuple[Any, Any]:
         .to(cfg.device)
         .eval()
     )
+    configure_decoder(cfg, model, tokenizer, allow_new_hierarchy=False)
+    require_legacy_decoder(model)
     return model, tokenizer
 
 
@@ -42,6 +45,7 @@ def generation_identity(
     """Identify the frozen weights, tokenizer, input contract and numerical decoding policy."""
     if cfg.model_task != "seq2seq":
         raise ValueError("Correctness estimation requires a seq2seq checkpoint.")
+    require_legacy_decoder(model)
     if checkpoint_sha256 is None:
         directory = Path(cfg.hf_model)
         if not directory.is_dir():
@@ -78,6 +82,7 @@ def score_frame(
     legacy_temperature: float | None = None,
 ) -> pd.DataFrame:
     """Score each distinct *exact* model input once and restore original rows, indices and weights."""
+    require_legacy_decoder(model)
     text = frame[cfg.dataset_text_column].fillna("").astype(str)
     positions, distinct = pd.factorize(text, sort=False)
     temperatures = tuple(

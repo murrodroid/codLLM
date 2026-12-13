@@ -14,6 +14,7 @@ from transformers import (
 )
 
 from codllm import run_markers
+from codllm.models.icd_decoder import verify_trainer_checkpoint
 from codllm.metrics import (
     reset_metric_artifact_scope,
     reset_metric_source_ids,
@@ -456,6 +457,16 @@ class StageScopedSeq2SeqTrainer(Seq2SeqTrainer):
     ) -> None:
         self.stage_name = stage_name
         super().__init__(*args, **kwargs)
+
+    def _load_from_checkpoint(self, resume_from_checkpoint: str, model: Any = None) -> None:
+        """Check target-token identity before resuming the optimizer and model."""
+        verify_trainer_checkpoint(self.model if model is None else model, resume_from_checkpoint)
+        super()._load_from_checkpoint(resume_from_checkpoint, model=model)
+
+    def _load_best_model(self) -> None:
+        """Check target-token identity before restoring selected weights."""
+        verify_trainer_checkpoint(self.model, self.state.best_model_checkpoint)
+        super()._load_best_model()
 
     def log(self, logs: dict[str, float], start_time: float | None = None) -> None:
         """Log stage-scoped metrics to callbacks/reporters."""

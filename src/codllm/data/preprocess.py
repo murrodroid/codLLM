@@ -3,6 +3,16 @@ from typing import Any, Callable, Dict, Optional
 from codllm.config import Config
 
 
+def decode_target_ids(
+    tokenizer: Any, sequences: Any, *, references: bool = False
+) -> list[str]:
+    """Decode generated actions or training labels to ordinary code strings."""
+    codec = getattr(tokenizer, "icd10h_codec", None)
+    if codec is not None and (codec.mode == "hierarchy" or not references):
+        return codec.decode_batch(sequences)
+    return tokenizer.batch_decode(sequences, skip_special_tokens=True)
+
+
 def build_preprocess_fn(
     cfg: Config, tokenizer: Any, max_target_length: Optional[int] = None
 ) -> Callable[[Dict[str, Any]], Dict[str, Any]]:
@@ -32,12 +42,15 @@ def build_preprocess_fn(
             max_length=cfg.max_source_length,
             truncation=True,
         )
-        labels = tokenizer(
-            text_target=targets,
-            max_length=target_max_length,
-            truncation=True,
-        )
-        model_inputs["labels"] = labels["input_ids"]
+        codec = getattr(tokenizer, "icd10h_codec", None)
+        if codec is not None and codec.mode == "hierarchy":
+            model_inputs["labels"] = codec.encode_targets(targets, target_max_length)
+        else:
+            model_inputs["labels"] = tokenizer(
+                text_target=targets,
+                max_length=target_max_length,
+                truncation=True,
+            )["input_ids"]
         return model_inputs
 
     return preprocess

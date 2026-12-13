@@ -168,6 +168,11 @@ def main() -> int:
     print(f"[offline-eval] loading checkpoint: {ckpt}", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(str(ckpt))
     model = AutoModelForSeq2SeqLM.from_pretrained(str(ckpt))
+    if getattr(model.config, "icd10h_decoder", None) is not None:
+        raise ValueError(
+            "This size-sweep evaluator reconstructs the legacy splits. "
+            "Use publication-evaluate with the original frozen manifests for a hierarchy checkpoint."
+        )
     if torch.cuda.is_available():
         model = model.to("cuda")
         print("[offline-eval] model on CUDA", flush=True)

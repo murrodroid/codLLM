@@ -10,6 +10,7 @@ The [five-archive results](publication_results.md#phase-2--all-five-held-out-arc
 | [Results](publication_results.md) | Concise phase-by-phase findings and figures. |
 | [Presentation figure reference](publication_presentation.md) | Simplified preliminary-results figures for reuse; not a slide deck or script. |
 | [Decisions](publication_decisions.md) | Choices made and choices still pending. |
+| [Ideas](publication_ideas.md) | Progress, results, and publication decisions for exploratory work. |
 
 Supporting material:
 

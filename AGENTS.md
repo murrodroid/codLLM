@@ -255,6 +255,10 @@ unexpected dependency downloads.
 
 * Follow existing code style.
 * Keep line length within 120 characters.
+* Optional seq2seq hierarchy training uses `CODLLM_ICD10H_DECODER_MODE=hierarchy` and an optional four-number
+  `CODLLM_ICD10H_DEPTH_WEIGHTS` JSON array. Use a fresh output root and disable legacy uncertainty scoring for
+  constrained runs. `legal_text` is an inference/frozen-evaluation control for ordinary checkpoints. Preserve
+  decoder metadata, tokenizer files and weights together when moving or resuming a hierarchy checkpoint.
 * Use f-strings for formatting.
 * Use type hints
 * Do not add inline comments unless absolutely necessary.
@@ -346,7 +350,9 @@ unexpected dependency downloads.
   `docs/publication/`. Keep the root `README.md` as a short navigation entrypoint and retain `AGENTS.md` at the
   repository root for agent discovery. Run and experiment directory READMEs stay beside the files they describe.
 * Keep `docs/publication/` to its index, `publication_plan.md`, `publication_progress.md`,
-  `publication_results.md`, `publication_decisions.md`, and the explicitly requested `publication_presentation.md`.
+  `publication_results.md`, `publication_decisions.md`, `publication_presentation.md`, and `publication_ideas.md`.
+  Use the ideas file as a working record of exploratory progress, results, and decisions about publication.
+  Keep implementation plans separate under `docs/superpowers/plans/`.
   The presentation file is a figure reference only, not a slide deck, outline, or script. Keep validation and
   dataset-holdout figures clearly labelled; never relabel validation as test results.
   Results summarizes observed phase-by-phase

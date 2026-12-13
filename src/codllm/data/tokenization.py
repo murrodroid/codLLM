@@ -64,17 +64,12 @@ def _tokenize_dataframe(
     sources = dataframe[cfg.dataset_text_column].fillna("").astype(str).tolist()
     targets = dataframe[cfg.dataset_label_column].fillna("").astype(str).tolist()
 
-    model_inputs = tokenizer(
-        sources,
-        max_length=cfg.max_source_length,
-        truncation=True,
+    preprocess = build_preprocess_fn(
+        cfg, tokenizer, max_target_length=target_max_length
     )
-    labels = tokenizer(
-        text_target=targets,
-        max_length=target_max_length,
-        truncation=True,
+    model_inputs = preprocess(
+        {cfg.dataset_text_column: sources, cfg.dataset_label_column: targets}
     )
-    model_inputs["labels"] = labels["input_ids"]
     source_ids: list[str] | None = None
     if "source_id" in dataframe.columns:
         source_ids = dataframe["source_id"].fillna("").astype(str).tolist()

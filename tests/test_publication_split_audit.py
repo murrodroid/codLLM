@@ -308,6 +308,8 @@ def test_real_phase_1a_cells_share_original_split(
                 context.setenv(key, value)
             configs.append(config_from_env())
     assert len(configs) == 8
+    configs[-1].icd10h_decoder_mode = "hierarchy"
+    configs[-1].icd10h_depth_weights = [1.5, 1.25, 1, 1]
     split_audit.validate_shared_audit_configs(configs)
     configs[-1].data_seed = 101
     with pytest.raises(ValueError, match="audit separately"):

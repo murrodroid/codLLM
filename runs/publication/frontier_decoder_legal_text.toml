@@ -1,0 +1,11 @@
+name = "frontier-decoder-legal-text"
+command = "publication-evaluate"
+base = "protocol_v1.toml"
+description = "Evaluation-only legal-text control on the original Frontier validation manifest."
+
+[env]
+CODLLM_ICD10H_DECODER_MODE = "legal_text"
+CODLLM_EVALUATION_SCOPE = "val"
+CODLLM_AUTO_RESUME = false
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-decoder-trial/legal-text"
+WANDB_NAME = "frontier-decoder-legal-text"

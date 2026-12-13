@@ -126,7 +126,7 @@ def test_run_inference_writes_seq2seq_predictions(
     monkeypatch.setattr(
         pipeline_module,
         "load_base_model",
-        lambda cfg: (model, tokenizer),
+        lambda cfg, **kwargs: (model, tokenizer),
     )
 
     cfg = Config(
@@ -157,7 +157,7 @@ def test_run_inference_supports_sequence_classification(
     monkeypatch.setattr(
         pipeline_module,
         "load_base_model",
-        lambda cfg: (DummyClassifierModel(), DummyTokenizer()),
+        lambda cfg, **kwargs: (DummyClassifierModel(), DummyTokenizer()),
     )
 
     cfg = Config(
@@ -172,3 +172,51 @@ def test_run_inference_supports_sequence_classification(
 
     assert outputs["prediction_label"].tolist() == ["A00.000", "B00.000"]
     assert outputs["prediction_code_count"].tolist() == [1, 1]
+
+
+def test_inference_accepts_assignable_parent_from_checkpoint(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    input_path = tmp_path / "input.txt"
+    input_path.write_text("cholera\n")
+    tokenizer = DummyTokenizer()
+    tokenizer.icd10h_codec = SimpleNamespace(
+        codes=("A00", "A00.000"),
+        mode="hierarchy",
+        decode_batch=lambda ids: ["A00"] * len(ids),
+    )
+    monkeypatch.setattr(
+        pipeline_module,
+        "load_base_model",
+        lambda cfg, **kwargs: (DummySeq2SeqModel(), tokenizer),
+    )
+    output = run_inference(Config(), InferenceRequest(input_path))
+    assert output["prediction_label"].tolist() == ["A00"]
+    assert output["prediction_invalid_code_count"].tolist() == [0]
+    monkeypatch.setattr(
+        pipeline_module, "configure_registry_validation", lambda path: None
+    )
+    monkeypatch.setattr(
+        "codllm.inference.decoding.is_valid_code", lambda code: code == "B01"
+    )
+    with_registry = run_inference(
+        Config(), InferenceRequest(input_path, validate_registry=True)
+    )
+    assert with_registry["prediction_label"].tolist() == [""]
+    assert with_registry["prediction_invalid_code_count"].tolist() == [1]
+
+
+@pytest.mark.parametrize(
+    "model",
+    [
+        SimpleNamespace(icd10h_codec=object()),
+        SimpleNamespace(config=SimpleNamespace(icd10h_decoder={})),
+    ],
+)
+def test_constrained_uncertainty_rejects_live_and_persisted_codecs(
+    model: object,
+) -> None:
+    from codllm.uncertainty.scored_inference import generation_identity
+
+    with pytest.raises(ValueError, match="CODLLM_UNCERTAINTY_EVAL=false"):
+        generation_identity(Config(), model, checkpoint_sha256="fixture")

@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import torch
 
 from codllm.config import Config, config_from_env
+from codllm.data.preprocess import decode_target_ids
 from codllm.evaluation.artifacts import PublicationReporter, load_manifest, write_json
 from codllm.evaluation.context import evaluation_rows
 from codllm.evaluation.provenance import evaluation_records, load_external_table
@@ -136,6 +137,27 @@ def evaluate_checkpoint(cfg: Config) -> dict[str, float]:
         .to(cfg.device)
         .eval()
     )
+    from codllm.models.icd_decoder import configure_decoder
+
+    configure_decoder(cfg, model, tokenizer, allow_new_hierarchy=False)
+    if cfg.uncertainty_eval:
+        from codllm.uncertainty import require_legacy_decoder
+
+        require_legacy_decoder(model)
+    codec = getattr(model, "icd10h_codec", None)
+    target_budget = cfg.resolved_max_target_length()
+    generation_limits = (
+        {"max_length": target_budget}
+        if codec is None
+        else {"max_new_tokens": target_budget}
+    )
+    decoder_metadata = {}
+    if codec is not None:
+        decoder_metadata = {
+            "icd10h_decoder_mode": codec.mode,
+            "icd10h_decoder_fingerprint": codec.fingerprint,
+            "generation_max_new_tokens": target_budget,
+        }
     decoded = []
     texts = frame[cfg.dataset_text_column].fillna("").astype(str).tolist()
     amp_dtype = None
@@ -160,10 +182,8 @@ def evaluate_checkpoint(cfg: Config) -> dict[str, float]:
                 max_length=cfg.max_source_length,
                 return_tensors="pt",
             ).to(cfg.device)
-            generated = model.generate(
-                **inputs, max_length=cfg.resolved_max_target_length()
-            )
-            decoded.extend(tokenizer.batch_decode(generated, skip_special_tokens=True))
+            generated = model.generate(**inputs, **generation_limits)
+            decoded.extend(decode_target_ids(tokenizer, generated.cpu().tolist()))
     predictions = [
         {part.strip() for part in value.split(cfg.label_separator) if part.strip()}
         for value in decoded
@@ -175,12 +195,13 @@ def evaluate_checkpoint(cfg: Config) -> dict[str, float]:
     reporter = PublicationReporter(cfg, load_reference(directory))
     reporter.exporting = True
     reporter.trainer = SimpleNamespace(
+        model=model,
         state=SimpleNamespace(
             best_model_checkpoint=str(model_path),
             global_step=None,
             epoch=None,
             best_metric=None,
-        )
+        ),
     )
     rows_token = evaluation_rows.set(evaluation_records(frame, cfg))
     scope_token = set_metric_artifact_scope(cfg.evaluation_scope)
@@ -197,6 +218,7 @@ def evaluate_checkpoint(cfg: Config) -> dict[str, float]:
             "scope": cfg.evaluation_scope,
             "evaluation_batch_size": cfg.per_device_eval_batch_size,
             "autocast_dtype": str(amp_dtype),
+            **decoder_metadata,
             "metrics": metrics,
         },
     )
@@ -215,7 +237,9 @@ def evaluate_checkpoint(cfg: Config) -> dict[str, float]:
     from codllm.evaluation.telemetry import log_completed_evaluation
 
     log_completed_evaluation(
-        cfg, {cfg.evaluation_scope: metrics}, {"checkpoint_sha256": digest}
+        cfg,
+        {cfg.evaluation_scope: metrics},
+        {"checkpoint_sha256": digest, **decoder_metadata},
     )
     return metrics
 

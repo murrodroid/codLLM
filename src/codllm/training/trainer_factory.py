@@ -129,7 +129,10 @@ def run_training_stage(
                 holdout_eval_ds,
                 target_max_length,
             )
-        collator = DataCollatorForSeq2Seq(tokenizer=tokenizer, model=model)
+        collator = DataCollatorForSeq2Seq(
+            tokenizer=tokenizer,
+            model=None if getattr(model, "icd10h_codec", None) is not None else model,
+        )
         train_classes = collect_label_classes(
             train_ds,
             label_column=cfg.dataset_label_column,
@@ -153,7 +156,7 @@ def run_training_stage(
         cfg=cfg,
         has_eval=processed_eval_ds is not None,
         stage=stage,
-        generation_max_length=target_max_length,
+        generation_max_length=target_max_length + int(getattr(tokenizer, "icd10h_codec", None) is not None),
         disable_fp16=disable_fp16,
         include_inputs_for_metrics=(
             processed_eval_ds is not None or processed_holdout_eval_ds is not None

@@ -86,6 +86,8 @@ def validate_shared_audit_configs(configs: list[Config]) -> None:
             "balance_floor",
             "multicod_synthetic_ratio",
             "pretrain_num_train_epochs",
+            "icd10h_decoder_mode",
+            "icd10h_depth_weights",
         ):
             values.pop(field)
         values["wandb"].pop("run_name", None)

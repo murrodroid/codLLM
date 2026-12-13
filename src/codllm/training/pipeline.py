@@ -304,6 +304,12 @@ def train(
     force_reprocess: bool = False,
 ) -> tuple[Trainer, Any, DataSplits]:
     """Train normally, or lock and validate an explicitly prepared continuation branch."""
+    from codllm.models.icd_decoder import resolve_training_decoder
+
+    resolve_training_decoder(cfg)
+    cfg.validate_icd10h_decoder()
+    if cfg.icd10h_decoder_mode == "legal_text":
+        raise ValueError("legal_text is an inference or frozen-evaluation mode. Train the baseline with legacy decoding.")
     if not cfg.continuation_source_run_dir:
         return _train(cfg, data_handler, force_reprocess)
     from filelock import FileLock

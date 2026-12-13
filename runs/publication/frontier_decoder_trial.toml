@@ -1,0 +1,22 @@
+name = "frontier-decoder-trial"
+command = "train"
+base = "protocol_v1.toml"
+description = "Seed-777 Frontier decoder trial on the original grouped-COD validation partition."
+
+[env]
+CODLLM_ICD10H_DECODER_MODE = "hierarchy"
+CODLLM_EARLY_STOPPING_PATIENCE = 20
+
+[[variants]]
+name = "equal"
+[variants.env]
+CODLLM_ICD10H_DEPTH_WEIGHTS = "[1,1,1,1]"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-decoder-trial/equal"
+WANDB_NAME = "frontier-decoder-equal"
+
+[[variants]]
+name = "early-weighted"
+[variants.env]
+CODLLM_ICD10H_DEPTH_WEIGHTS = "[1.5,1.25,1,1]"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-decoder-trial/early-weighted"
+WANDB_NAME = "frontier-decoder-early-weighted"

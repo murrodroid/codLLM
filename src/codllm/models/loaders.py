@@ -1,4 +1,6 @@
+import json
 import os
+from pathlib import Path
 from typing import Callable, Dict, Optional, Tuple
 
 import torch
@@ -12,6 +14,7 @@ from transformers import (
 )
 
 from codllm.config import Config
+from codllm.models.icd_decoder import configure_decoder
 
 Loader = Callable[[Config], Tuple[PreTrainedModel, PreTrainedTokenizerBase]]
 
@@ -77,6 +80,13 @@ def load_default_seq2seq(
     _apply_hf_runtime_env(cfg)
     token = _resolve_hf_token(cfg)
     model_kwargs = _build_model_kwargs(cfg, token)
+    local = Path(cfg.hf_model)
+    if (
+        (local / "config.json").is_file()
+        and ((local / "model.safetensors").is_file() or (local / "model.safetensors.index.json").is_file())
+        and json.loads((local / "config.json").read_text()).get("icd10h_decoder") is not None
+    ):
+        model_kwargs["use_safetensors"] = True
     model = AutoModelForSeq2SeqLM.from_pretrained(cfg.hf_model, **model_kwargs)
     tokenizer = AutoTokenizer.from_pretrained(
         cfg.hf_model,
@@ -119,9 +129,15 @@ def load_base_model(
     cfg: Config,
     label2id: Optional[dict[str, int]] = None,
     id2label: Optional[dict[int, str]] = None,
+    *,
+    allow_new_hierarchy: bool = True,
 ) -> Tuple[PreTrainedModel, PreTrainedTokenizerBase]:
     """Load a model using task type and optional registry overrides."""
+    cfg.validate_icd10h_decoder()
     if cfg.model_task == "sequence_classification":
-        return load_default_sequence_classifier(cfg, label2id, id2label)
-    loader = MODEL_REGISTRY.get(cfg.hf_model, load_default_seq2seq)
-    return loader(cfg)
+        model, tokenizer = load_default_sequence_classifier(cfg, label2id, id2label)
+    else:
+        loader = MODEL_REGISTRY.get(cfg.hf_model, load_default_seq2seq)
+        model, tokenizer = loader(cfg)
+    configure_decoder(cfg, model, tokenizer, allow_new_hierarchy=allow_new_hierarchy)
+    return model, tokenizer

@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -242,6 +243,28 @@ class Config:
     base_perturbation_rate: float = 0.05
 
     wandb: WandbConfig = field(default_factory=WandbConfig)
+    icd10h_decoder_mode: str | None = None
+    icd10h_depth_weights: list[float] | None = None
+
+    def validate_icd10h_decoder(self) -> None:
+        """Validate explicit decoder overrides before constructing model assets."""
+        mode = self.icd10h_decoder_mode
+        if mode not in (None, "legacy", "legal_text", "hierarchy"):
+            raise ValueError("CODLLM_ICD10H_DECODER_MODE must be legacy, legal_text, or hierarchy.")
+        if mode in ("hierarchy", "legal_text") and self.model_task != "seq2seq":
+            raise ValueError("Constrained ICD10h decoding requires a seq2seq model.")
+        weights = self.icd10h_depth_weights
+        if weights is None:
+            return
+        if mode != "hierarchy":
+            raise ValueError("CODLLM_ICD10H_DEPTH_WEIGHTS requires hierarchy mode.")
+        from codllm.labels.hierarchy import LEVEL_LENGTHS
+
+        if not isinstance(weights, list) or len(weights) != len(LEVEL_LENGTHS) or any(
+            type(weight) not in (int, float) or not math.isfinite(weight) or weight <= 0
+            for weight in weights
+        ):
+            raise ValueError("CODLLM_ICD10H_DEPTH_WEIGHTS needs one positive finite number per hierarchy level.")
 
     def resolved_max_target_length(self) -> int:
         """Return effective target length using code-format-aware lower bounds."""

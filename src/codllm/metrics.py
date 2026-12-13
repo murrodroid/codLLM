@@ -4,6 +4,8 @@ from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
 
+from codllm.data.preprocess import decode_target_ids
+
 MetricArtifactLogger = Callable[..., None]
 
 
@@ -209,6 +211,8 @@ def collect_label_classes(
 
 def _tokenizer_max_token_id(tokenizer: Any) -> int | None:
     """Return the highest valid tokenizer id when the tokenizer exposes a vocab size."""
+    if getattr(tokenizer, "icd10h_codec", None) is not None:
+        return len(tokenizer) - 1
     raw_vocab_size = getattr(tokenizer, "vocab_size", None)
     if isinstance(raw_vocab_size, int) and raw_vocab_size > 0:
         return int(raw_vocab_size) - 1
@@ -928,11 +932,9 @@ def build_exact_match_accuracy_metric(
             pad_token_id=pad_token_id,
             max_token_id=max_token_id,
         )
-        decoded_predictions = tokenizer.batch_decode(
-            prediction_ids.tolist(), skip_special_tokens=True
-        )
-        decoded_labels = tokenizer.batch_decode(
-            label_ids.tolist(), skip_special_tokens=True
+        decoded_predictions = decode_target_ids(tokenizer, prediction_ids.tolist())
+        decoded_labels = decode_target_ids(
+            tokenizer, label_ids.tolist(), references=True
         )
 
         normalized_predictions = [

@@ -5,6 +5,7 @@ from typing import Any, Mapping
 import torch
 
 from codllm.config import Config
+from codllm.data.preprocess import decode_target_ids
 
 
 def _batched_texts(texts: list[str], batch_size: int) -> list[list[str]]:
@@ -93,9 +94,8 @@ def generate_predictions(
                     **model_inputs,
                     max_new_tokens=cfg.resolved_max_target_length(),
                 )
-                decoded_predictions = tokenizer.batch_decode(
-                    generated_ids.detach().cpu().tolist(),
-                    skip_special_tokens=True,
+                decoded_predictions = decode_target_ids(
+                    tokenizer, generated_ids.detach().cpu().tolist()
                 )
                 raw_predictions.extend(str(text) for text in decoded_predictions)
 

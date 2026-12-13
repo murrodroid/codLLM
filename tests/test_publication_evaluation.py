@@ -279,8 +279,9 @@ def test_new_configuration_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         config_from_env()
 
 
+@pytest.mark.parametrize("decoder_mode", [None, "hierarchy"])
 def test_tiny_cpu_training_exports_selected_validation(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, decoder_mode: str | None
 ) -> None:
     """Exercise a real Trainer/model/tokenizer without downloads, GPUs, or W&B."""
     import torch
@@ -307,7 +308,7 @@ def test_tiny_cpu_training_exports_selected_validation(
     cfg.save_strategy = "best"
     cfg.save_strategy_best_metric = "macro_f1"
     cfg.load_best_model_at_end = True
-    cfg.max_target_length = 8
+    cfg.max_target_length = 5 if decoder_mode == "hierarchy" else 8
     cfg.max_label_count = 1
     cfg.label_code_length = 1
     cfg.max_target_length_buffer = 0
@@ -353,11 +354,17 @@ def test_tiny_cpu_training_exports_selected_validation(
             eos_token_id=1,
         )
     )
-    monkeypatch.setattr(
-        pipeline,
-        "initialize_training_components",
-        lambda **kwargs: (model, tokenizer, True),
-    )
+    base = tmp_path / "tiny-t5"
+    model.save_pretrained(base)
+    tokenizer.save_pretrained(base)
+    cfg.hf_model = str(base)
+    cfg.use_safetensors = True
+    cfg.torch_dtype = "float32"
+    cfg.load_in_8bit = False
+    cfg.icd10h_decoder_mode = decoder_mode
+    if decoder_mode == "hierarchy":
+        cfg.icd10h_depth_weights = [1.5, 1.25, 1, 1]
+    monkeypatch.setattr(DataHandler, "get_masterlist_label_vocabulary", lambda _: ["A00.000", "B00.000"])
     trainer, _, _ = pipeline.train(cfg, data_handler=FixtureHandler())
     assert trainer.args.device.type == "cpu"
     assert trainer.state.best_model_checkpoint
@@ -371,6 +378,12 @@ def test_tiny_cpu_training_exports_selected_validation(
         == trainer.state.best_model_checkpoint
     )
     assert summary["metrics"]["pub_v1_row_count"] == len(splits.val)
+    if decoder_mode:
+        import pickle
+
+        assert pickle.loads(pickle.dumps(trainer.data_collator)).model is None
+        assert summary["identity"]["icd10h_decoder_mode"] == decoder_mode
+        assert summary["metrics"]["pub_v1_invalid_prediction_count"] == 0
     assert not list(
         (Path(cfg.output_dir) / "publication" / "predictions" / "test").glob("*")
     )
@@ -380,6 +393,8 @@ def test_tiny_cpu_training_exports_selected_validation(
     cfg.evaluation_reference_dir = str(Path(cfg.output_dir) / "publication")
     cfg.evaluation_scope = "val"
     cfg.output_dir = str(tmp_path / "frozen")
+    cfg.icd10h_decoder_mode = None
+    cfg.icd10h_depth_weights = None
     metrics = evaluate_checkpoint(cfg)
     assert metrics["pub_v1_accuracy"] == summary["metrics"]["pub_v1_accuracy"]
     assert (Path(cfg.output_dir) / "publication" / "frozen_evaluation.json").exists()

@@ -55,18 +55,20 @@ def run_inference(cfg: Config, request: InferenceRequest) -> pd.DataFrame:
         probabilities = detector.predict(evidence)["combined"].to_numpy()
         raw_predictions = evidence["prediction"].tolist()
     else:
-        model, tokenizer = load_base_model(cfg)
+        model, tokenizer = load_base_model(cfg, allow_new_hierarchy=False)
         raw_predictions = generate_predictions(
             cfg=cfg,
             model=model,
             tokenizer=tokenizer,
             texts=inputs[cfg.dataset_text_column].tolist(),
         )
+    codec = getattr(tokenizer, "icd10h_codec", None)
     outputs = build_prediction_dataframe(
         inputs=inputs,
         raw_predictions=raw_predictions,
         label_separator=cfg.label_separator,
         validate_registry=validate_registry,
+        terminal_codes=frozenset(codec.codes) if codec is not None else None,
     )
     if probabilities is not None:
         outputs["p_exact_correct"] = probabilities

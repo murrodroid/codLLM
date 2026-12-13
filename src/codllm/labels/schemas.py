@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 
 _ICD10H_RE = re.compile(r"^[A-Z]\d{2}\.\d{3}$")
 
@@ -16,8 +16,13 @@ class ICD10hCode(BaseModel):
 
     @field_validator("code")
     @classmethod
-    def _check_format(cls, v: str) -> str:
+    def _check_format(cls, v: str, info: ValidationInfo) -> str:
         v = v.strip()
+        terminal_codes = (info.context or {}).get("terminal_codes")
+        if terminal_codes is not None:
+            if v not in terminal_codes:
+                raise ValueError(f"{v!r} is absent from the decoder masterlist.")
+            return v
         if not _ICD10H_RE.match(v):
             raise ValueError(
                 f"'{v}' does not match ICD10h format [A-Z]\\d{{2}}.\\d{{3}}"

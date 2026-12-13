@@ -141,6 +141,11 @@ def persist_training_contract(
 
 def training_recipe(configuration: dict[str, Any]) -> dict[str, Any]:
     """Extract the frozen recipe, keeping legacy digests stable for operational additions."""
+    if configuration.get("icd10h_decoder_mode") != "hierarchy":
+        configuration = {
+            key: value for key, value in configuration.items()
+            if key not in {"icd10h_decoder_mode", "icd10h_depth_weights"}
+        }
     return {
         key: value
         for key, value in configuration.items()
@@ -205,6 +210,10 @@ class PublicationReporter:
                 "scope": scope,
                 "wandb_run_id": os.getenv("WANDB_RUN_ID"),
             }
+            codec = getattr(getattr(self.trainer, "model", None), "icd10h_codec", None)
+            if codec is not None:
+                identity["icd10h_decoder_mode"] = codec.mode
+                identity["icd10h_decoder_fingerprint"] = codec.fingerprint
             digest = content_digest({"identity": identity, "records": records})
             directory = (
                 Path(self.cfg.output_dir) / "publication" / "predictions" / scope

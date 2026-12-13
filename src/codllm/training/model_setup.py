@@ -48,7 +48,17 @@ def initialize_training_components(
 ) -> tuple[Any, Any, bool]:
     """Load model/tokenizer once and apply training-safety dtype guards."""
     configure_reproducibility(cfg)
+    declared_decoder = (cfg.icd10h_decoder_mode, cfg.icd10h_depth_weights, cfg.label_separator)
     model, tokenizer = load_base_model(cfg, label2id=label2id, id2label=id2label)
+    if declared_decoder != (cfg.icd10h_decoder_mode, cfg.icd10h_depth_weights, cfg.label_separator):
+        raise ValueError(
+            "Decoder settings changed after data preparation. Use the local hierarchy checkpoint "
+            "or supply its decoder mode, depth weights and label separator before training."
+        )
+    if cfg.final_test_eval_enabled and cfg.uncertainty_eval and getattr(model, "icd10h_codec", None) is not None:
+        from codllm.uncertainty import require_legacy_decoder
+
+        require_legacy_decoder(model)
     validate_trainable_model(model)
     upcasted_fp16_model = upcast_trainable_fp16_params(model)
     disable_fp16 = model_uses_trainable_fp16_params(model)

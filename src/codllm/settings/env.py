@@ -1156,4 +1156,16 @@ def config_from_env(base: Optional[Config] = None) -> Config:
     if wandb_run_name is not None and wandb_run_name.strip() != "":
         cfg.wandb.run_name = wandb_run_name.strip()
 
+    decoder_mode = os.getenv("CODLLM_ICD10H_DECODER_MODE")
+    if decoder_mode is not None:
+        cfg.icd10h_decoder_mode = decoder_mode.strip().lower()
+    depth_weights = os.getenv("CODLLM_ICD10H_DEPTH_WEIGHTS")
+    if depth_weights is not None:
+        try:
+            cfg.icd10h_depth_weights = json.loads(depth_weights)
+        except json.JSONDecodeError as exc:
+            raise ValueError("CODLLM_ICD10H_DEPTH_WEIGHTS must be a JSON array.") from exc
+        if cfg.icd10h_depth_weights is None:
+            raise ValueError("CODLLM_ICD10H_DEPTH_WEIGHTS must be a JSON array.")
+    cfg.validate_icd10h_decoder()
     return cfg

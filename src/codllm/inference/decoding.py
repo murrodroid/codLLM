@@ -25,6 +25,7 @@ def parse_model_output(
     raw_text: str,
     separator: str = " | ",
     validate_registry: bool = False,
+    terminal_codes: frozenset[str] | None = None,
 ) -> ParseResult:
     """Parse one raw output string into validated ICD10h codes."""
     tokens = [token.strip() for token in raw_text.split(separator) if token.strip()]
@@ -33,7 +34,9 @@ def parse_model_output(
 
     for token in tokens:
         try:
-            code = ICD10hCode(code=token)
+            code = ICD10hCode.model_validate(
+                {"code": token}, context={"terminal_codes": terminal_codes}
+            )
         except ValidationError:
             invalid_codes.append(token)
             continue
@@ -51,6 +54,7 @@ def parse_batch_outputs(
     raw_texts: list[str],
     separator: str = " | ",
     validate_registry: bool = False,
+    terminal_codes: frozenset[str] | None = None,
 ) -> list[ParseResult]:
     """Parse a batch of raw model outputs."""
     return [
@@ -58,6 +62,7 @@ def parse_batch_outputs(
             raw_text=raw_text,
             separator=separator,
             validate_registry=validate_registry,
+            terminal_codes=terminal_codes,
         )
         for raw_text in raw_texts
     ]
@@ -74,12 +79,14 @@ def build_prediction_dataframe(
     *,
     label_separator: str,
     validate_registry: bool = False,
+    terminal_codes: frozenset[str] | None = None,
 ) -> pd.DataFrame:
     """Append parsed prediction columns to an inference input dataframe."""
     parsed_predictions = parse_batch_outputs(
         raw_texts=raw_predictions,
         separator=label_separator,
         validate_registry=validate_registry,
+        terminal_codes=terminal_codes,
     )
     result = inputs.copy()
     result["prediction_raw_text"] = [item.raw_text for item in parsed_predictions]
