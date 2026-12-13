@@ -826,3 +826,37 @@ The preferred citation is provided in [CITATION.cff](../CITATION.cff); this requ
 
 The historical datasets used for training and evaluation are not public and require separate agreements with the data
 providers.
+
+### Use a frozen model council
+
+Run these commands in the training workspace once selected checkpoints and their private
+publication contracts exist. Supply each member's local checkpoint and its own contract.
+The primary identifies whose emitted answer receives the primary-support score.
+For the three fresh Frontier fits, designate one member explicitly.
+
+```sh
+uv run python -m codllm.inference council create --out council.json \
+  --primary frontier-council-1 \
+  --member frontier-council-1 "$CHECKPOINT_1" "$PUBLICATION_1/contract.json" \
+  --member frontier-council-2 "$CHECKPOINT_2" "$PUBLICATION_2/contract.json" \
+  --member frontier-council-3 "$CHECKPOINT_3" "$PUBLICATION_3/contract.json"
+uv run python -m codllm.inference council predict --manifest council.json \
+  --input model_ready.parquet --id-column row_uid --out private-predictions
+uv run python -m codllm.inference council inspect --manifest council.json \
+  --bundle private-predictions --kind block_only --block A23
+```
+
+Creation verifies each member's effective configuration, processed-data curation metadata,
+model resources and scoring policy. With external curation enabled, keep the processed
+Parquet's metadata sidecar and its harmonization workbook available during creation.
+Use `--registry` with that workbook to reject out-of-vocabulary emissions. An optional
+`--primary-detector` accepts a trusted local correctness-estimator bundle for the primary.
+
+Prediction accepts the same model-ready text column as single-model inference. Its private
+output directory contains the per-record decisions, every member's raw output and scores,
+and a checksum index. Inspection works with the council JSON and bundle alone. Use
+`--kind all` for every result, `exact` for any full-set disagreement, `block_only` for
+a unanimous block set with conflicting full sets, or `no_majority` for unresolved records.
+A strict majority selects a complete emitted code set. Invalid or empty emissions stay in the
+denominator. Vote shares measure agreement; the primary detector's optional probability applies
+to the primary's answer.

@@ -13,17 +13,25 @@ def _read_text_lines(path: Path, text_column: str) -> pd.DataFrame:
     return pd.DataFrame({text_column: lines})
 
 
-def _read_structured_input(path: Path) -> pd.DataFrame:
+def _read_structured_input(path: Path, strict_id: str | None = None) -> pd.DataFrame:
     """Read one structured inference input file into a dataframe."""
+    dtype = {strict_id: str} if strict_id else None
     suffix = path.suffix.lower()
     if suffix == ".csv":
-        return pd.read_csv(path)
+        return pd.read_csv(path, dtype=dtype, keep_default_na=strict_id is None)
     if suffix == ".tsv":
-        return pd.read_csv(path, sep="\t")
+        return pd.read_csv(
+            path, sep="\t", dtype=dtype, keep_default_na=strict_id is None
+        )
     if suffix == ".parquet":
         return pd.read_parquet(path)
     if suffix == ".jsonl":
-        return pd.read_json(path, lines=True)
+        return pd.read_json(
+            path,
+            lines=True,
+            dtype=dtype if strict_id else True,
+            convert_dates=strict_id is None,
+        )
     raise ValueError(
         "Unsupported inference input format. Use .csv, .tsv, .parquet, .jsonl, or .txt."
     )
@@ -44,7 +52,9 @@ def _ensure_record_id_column(dataframe: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
-def load_inference_inputs(path: str | Path, text_column: str) -> pd.DataFrame:
+def load_inference_inputs(
+    path: str | Path, text_column: str, *, strict_id: str | None = None
+) -> pd.DataFrame:
     """Load inference input rows into a canonical dataframe."""
     input_path = Path(path)
     if not input_path.exists():
@@ -53,7 +63,7 @@ def load_inference_inputs(path: str | Path, text_column: str) -> pd.DataFrame:
     if input_path.suffix.lower() == ".txt":
         dataframe = _read_text_lines(input_path, text_column=text_column)
     else:
-        dataframe = _read_structured_input(input_path)
+        dataframe = _read_structured_input(input_path, strict_id)
 
     if text_column not in dataframe.columns:
         raise KeyError(
@@ -62,6 +72,14 @@ def load_inference_inputs(path: str | Path, text_column: str) -> pd.DataFrame:
     if dataframe.empty:
         raise ValueError("Inference input is empty.")
 
+    if strict_id is not None and strict_id in dataframe:
+        ids = dataframe[strict_id]
+        if (
+            ids.isna().any()
+            or ids.astype(str).str.strip().eq("").any()
+            or ids.astype(str).duplicated().any()
+        ):
+            raise ValueError("Invalid or duplicate council row IDs.")
     result = _ensure_record_id_column(dataframe)
     result[text_column] = result[text_column].fillna("").astype(str)
     return result.reset_index(drop=True)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from codllm.config import config_from_env
@@ -72,6 +73,11 @@ def _emit_stdout_predictions(outputs: object) -> None:
 
 def main() -> None:
     """Run the codllm inference CLI."""
+    if sys.argv[1:2] == ["council"]:
+        from codllm.inference.council_run import council_cli
+
+        council_cli(sys.argv[2:])
+        return
     args = parse_args()
     cfg = config_from_env()
     if args.seed is not None:
