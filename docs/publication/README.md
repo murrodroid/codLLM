@@ -14,6 +14,9 @@ The [five-archive results](publication_results.md#phase-2--all-five-held-out-arc
 
 Supporting material:
 
+- [Frontier experiment guide](reference/results.md#frontier-experiment-guide) covers decoding, reranking,
+  council entropy, review queues and archive transfer. It links each test to its measurements.
+- [Frontier regression tests](reference/commands.md#frontier-regression-tests) run locally on synthetic inputs.
 - [Earlier results and consistency summaries](reference/results.md)
 - [Figure examples](reference/results.md#figure-examples)
 - [Data audits](reference/audits.md)

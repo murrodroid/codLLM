@@ -1,10 +1,21 @@
 # Publication progress
 
-Updated 2026-12-13. **Phase 1 complete**, confirmed by Lucas. **Phase 2 runs complete** across all five archives.
+Updated 2026-12-29. **Phase 1 complete**, confirmed by Lucas. **Phase 2 runs complete** across all five archives.
+
+The [Frontier experiment guide](reference/results.md#frontier-experiment-guide) links each comparison to its
+population, outcome and limitations.
 
 | Work | Status |
 |---|---|
-| Frontier council | Submitted three fresh fits on 13 December as LSF `30759425[1-3]` in `gpuh100`, seeds 777–779. The three elements were pending at submission. |
+| Internal test after dispute exclusion | [Filtered comparison](reference/results.md#frontier-internal-test-without-disputed-descriptions) completed 29 December. All 27 unfiltered control matrices matched. Of 55,235 remaining records, 90.84% matched before review and 98.37% after simulated perfect correction of the 10% selected by C1b. |
+| Frontier council | 3/3 complete by 22 December. [Member validation scores](reference/results.md#frontier-council) use different folds. |
+| Council entropy | [Internal test](reference/results.md#council-referral-on-the-shared-internal-test) complete on 31,031 rows. The comparison with B2 uses 508 common rows. |
+| B2 and B3 | [Cross-fitted validation](reference/results.md#candidate-ranking-and-expansion) complete on 75,536 rows. [Full B2 internal test](reference/results.md#b2-on-the-full-decoder-test) complete on 76,929 rows. |
+| C1b, C1d and B2 source exclusions | Both [hierarchy fits](../../runs/publication/frontier_b2_holdouts.toml) finished 27 December. [Full-city reruns](reference/results.md#full-city-results-with-final-hierarchy-weights) completed 28 December using Copenhagen step 571235 and Amsterdam step 389300. [Interim results](reference/results.md#full-city-results-with-interim-hierarchy-weights) and [disagreement sensitivity](reference/results.md#sensitivity-to-consistent-coding) remain separate. [Procedure](reference/commands.md#archive-excluded-frontier-review). |
+| Disputed descriptions excluded | [Filtered review and accuracy curves](reference/results.md#review-after-excluding-disputed-descriptions) completed 28 December on 404,840 Copenhagen and 461,226 Amsterdam records. At 20% review, perfect correction with C1d yielded 91.25% and 82.48% exact match. |
+| Frontier decoder trial | 2/2 hierarchy fits complete by 23 December. [Matched validation results](reference/results.md#frontier-decoder-trial). Corrected legal-text replay remains unverified. |
+| Frontier hierarchy search | [A1–A3 validation](reference/results.md#frozen-hierarchy-search) complete on 23 December, interactive H100 job `31074089`. |
+| Frontier beam and set loss | [Combined fit](publication_ideas.md#combined-beam-ranking-and-set-likelihood) started as LSF `31074980`. Continuation `31105046` pending on 25 December at 14:04 CET. Separate from the city exclusions. |
 | Exploratory curves | 20/20 complete: 7 floor, 7 synthesis, 6 pretraining-dose runs. |
 | Phase 0 | Data/split audits and HPC smoke completed. |
 | Phase 1: COD-only, patience 10 | 8/8 complete; last finished 17 September. |
