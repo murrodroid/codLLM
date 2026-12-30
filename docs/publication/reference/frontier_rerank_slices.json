@@ -1,0 +1,197 @@
+{
+  "multi": {
+    "a3": {
+      "exact": 10030,
+      "gain_keys": 0,
+      "gains": 0,
+      "loss_keys": 0,
+      "losses": 0
+    },
+    "b2": {
+      "exact": 10115,
+      "gain_keys": 135,
+      "gains": 165,
+      "loss_keys": 68,
+      "losses": 80
+    },
+    "b2_b3": {
+      "exact": 10127,
+      "gain_keys": 145,
+      "gains": 177,
+      "loss_keys": 68,
+      "losses": 80
+    },
+    "descriptions": 5564,
+    "greedy": {
+      "exact": 10005,
+      "gain_keys": 16,
+      "gains": 21,
+      "loss_keys": 33,
+      "losses": 46
+    },
+    "ordinary": {
+      "exact": 10019,
+      "gain_keys": 192,
+      "gains": 228,
+      "loss_keys": 189,
+      "losses": 239
+    },
+    "records": 11447
+  },
+  "once": {
+    "a3": {
+      "exact": 4725,
+      "gain_keys": 0,
+      "gains": 0,
+      "loss_keys": 0,
+      "losses": 0
+    },
+    "b2": {
+      "exact": 4822,
+      "gain_keys": 191,
+      "gains": 191,
+      "loss_keys": 94,
+      "losses": 94
+    },
+    "b2_b3": {
+      "exact": 4829,
+      "gain_keys": 203,
+      "gains": 203,
+      "loss_keys": 99,
+      "losses": 99
+    },
+    "descriptions": 6212,
+    "greedy": {
+      "exact": 4707,
+      "gain_keys": 18,
+      "gains": 18,
+      "loss_keys": 36,
+      "losses": 36
+    },
+    "ordinary": {
+      "exact": 4736,
+      "gain_keys": 253,
+      "gains": 253,
+      "loss_keys": 242,
+      "losses": 242
+    },
+    "records": 6212
+  },
+  "single": {
+    "a3": {
+      "exact": 56660,
+      "gain_keys": 0,
+      "gains": 0,
+      "loss_keys": 0,
+      "losses": 0
+    },
+    "b2": {
+      "exact": 55995,
+      "gain_keys": 101,
+      "gains": 241,
+      "loss_keys": 45,
+      "losses": 906
+    },
+    "b2_b3": {
+      "exact": 55948,
+      "gain_keys": 102,
+      "gains": 222,
+      "loss_keys": 51,
+      "losses": 934
+    },
+    "descriptions": 2664,
+    "greedy": {
+      "exact": 56666,
+      "gain_keys": 8,
+      "gains": 12,
+      "loss_keys": 6,
+      "losses": 6
+    },
+    "ordinary": {
+      "exact": 56131,
+      "gain_keys": 119,
+      "gains": 1132,
+      "loss_keys": 110,
+      "losses": 1661
+    },
+    "records": 64089
+  },
+  "single_once": {
+    "a3": {
+      "exact": 1075,
+      "gain_keys": 0,
+      "gains": 0,
+      "loss_keys": 0,
+      "losses": 0
+    },
+    "b2": {
+      "exact": 1118,
+      "gain_keys": 74,
+      "gains": 74,
+      "loss_keys": 31,
+      "losses": 31
+    },
+    "b2_b3": {
+      "exact": 1115,
+      "gain_keys": 76,
+      "gains": 76,
+      "loss_keys": 36,
+      "losses": 36
+    },
+    "descriptions": 1676,
+    "greedy": {
+      "exact": 1074,
+      "gain_keys": 5,
+      "gains": 5,
+      "loss_keys": 6,
+      "losses": 6
+    },
+    "ordinary": {
+      "exact": 1081,
+      "gain_keys": 82,
+      "gains": 82,
+      "loss_keys": 76,
+      "losses": 76
+    },
+    "records": 1676
+  },
+  "unique_label": {
+    "a3": {
+      "exact": 2846,
+      "gain_keys": 0,
+      "gains": 0,
+      "loss_keys": 0,
+      "losses": 0
+    },
+    "b2": {
+      "exact": 2888,
+      "gain_keys": 103,
+      "gains": 103,
+      "loss_keys": 61,
+      "losses": 61
+    },
+    "b2_b3": {
+      "exact": 2894,
+      "gain_keys": 113,
+      "gains": 113,
+      "loss_keys": 65,
+      "losses": 65
+    },
+    "descriptions": 3767,
+    "greedy": {
+      "exact": 2833,
+      "gain_keys": 12,
+      "gains": 12,
+      "loss_keys": 25,
+      "losses": 25
+    },
+    "ordinary": {
+      "exact": 2839,
+      "gain_keys": 146,
+      "gains": 146,
+      "loss_keys": 153,
+      "losses": 153
+    },
+    "records": 3767
+  }
+}
