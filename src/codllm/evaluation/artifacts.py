@@ -141,6 +141,8 @@ def persist_training_contract(
 
 def training_recipe(configuration: dict[str, Any]) -> dict[str, Any]:
     """Extract the frozen recipe, keeping legacy digests stable for operational additions."""
+    if configuration.get("icd10h_training_objective", "path") == "path":
+        configuration = {k: v for k, v in configuration.items() if k != "icd10h_training_objective"}
     if configuration.get("icd10h_decoder_mode") != "hierarchy":
         configuration = {
             key: value for key, value in configuration.items()

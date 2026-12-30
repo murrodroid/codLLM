@@ -187,6 +187,10 @@ def run_training_stage(
 
     callbacks: list[TrainerCallback] = []
     seq2seq_trainer_class = StageScopedSeq2SeqTrainer
+    if cfg.icd10h_training_objective == "beam_set_v1" and stage.name in {"train", "finetune"}:
+        from codllm.training.beam_set import BeamSetTrainer
+
+        seq2seq_trainer_class = BeamSetTrainer
     classifier_trainer_class = StageScopedTrainer
     early_stopping_class = EarlyStoppingCallback
     sigterm_class = SigtermSaveCallback

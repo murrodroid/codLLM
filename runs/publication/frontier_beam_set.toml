@@ -1,0 +1,17 @@
+name = "frontier-beam-set"
+command = "train"
+description = "Fresh matched Frontier fit with permutation-marginalized set likelihood and beam ranking."
+base = "protocol_v1.toml"
+force_reprocess = false
+extra_args = [
+  "--compare-validation-run", "checkpoints/frontier-decoder-trial/equal/run-30775423_1",
+  "--compare-validation-run", "checkpoints/frontier-decoder-trial/early-weighted/run-30760033_2",
+]
+
+[env]
+CODLLM_ICD10H_DECODER_MODE = "hierarchy"
+CODLLM_ICD10H_DEPTH_WEIGHTS = "[1,1,1,1]"
+CODLLM_ICD10H_TRAINING_OBJECTIVE = "beam_set_v1"
+CODLLM_EARLY_STOPPING_PATIENCE = 20
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-decoder-trial/beam-set-v1"
+WANDB_NAME = "frontier-decoder-beam-set-v1"

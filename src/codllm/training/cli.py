@@ -1,5 +1,8 @@
 import argparse
+import os
+from pathlib import Path
 
+from codllm import run_markers
 from codllm.config import config_from_env
 from codllm.training.pipeline import train
 
@@ -69,6 +72,12 @@ def parse_args() -> argparse.Namespace:
             "either save_strategy='best' or load_best_model_at_end=True."
         ),
     )
+    parser.add_argument(
+        "--compare-validation-run",
+        action="append",
+        type=Path,
+        help="Compare final validation exports with a run directory relative to RUN_STORAGE_DIR. Repeat per run.",
+    )
     return parser.parse_args()
 
 
@@ -97,3 +106,8 @@ def main() -> None:
     print(
         f"Training completed. train={len(splits.train)}, val={len(splits.val)}, test={len(splits.test)}."
     )
+    if args.compare_validation_run and run_markers.is_training_complete(run_markers.run_state_dir(cfg.output_dir)):
+        from codllm.evaluation.validation_comparison import compare_validation
+
+        root = Path(os.environ.get("RUN_STORAGE_DIR", "."))
+        compare_validation(Path(cfg.output_dir), [root / path for path in args.compare_validation_run])

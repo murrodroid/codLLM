@@ -1167,5 +1167,8 @@ def config_from_env(base: Optional[Config] = None) -> Config:
             raise ValueError("CODLLM_ICD10H_DEPTH_WEIGHTS must be a JSON array.") from exc
         if cfg.icd10h_depth_weights is None:
             raise ValueError("CODLLM_ICD10H_DEPTH_WEIGHTS must be a JSON array.")
+    objective = os.getenv("CODLLM_ICD10H_TRAINING_OBJECTIVE")
+    if objective is not None:
+        cfg.icd10h_training_objective = objective.strip().lower()
     cfg.validate_icd10h_decoder()
     return cfg

@@ -245,6 +245,7 @@ class Config:
     wandb: WandbConfig = field(default_factory=WandbConfig)
     icd10h_decoder_mode: str | None = None
     icd10h_depth_weights: list[float] | None = None
+    icd10h_training_objective: str = "path"
 
     def validate_icd10h_decoder(self) -> None:
         """Validate explicit decoder overrides before constructing model assets."""
@@ -253,6 +254,15 @@ class Config:
             raise ValueError("CODLLM_ICD10H_DECODER_MODE must be legacy, legal_text, or hierarchy.")
         if mode in ("hierarchy", "legal_text") and self.model_task != "seq2seq":
             raise ValueError("Constrained ICD10h decoding requires a seq2seq model.")
+        if self.icd10h_training_objective not in {"path", "beam_set_v1"}:
+            raise ValueError("CODLLM_ICD10H_TRAINING_OBJECTIVE must be path or beam_set_v1.")
+        if self.icd10h_training_objective == "beam_set_v1":
+            if mode != "hierarchy" or self.icd10h_depth_weights not in (None, [1.0] * 4):
+                raise ValueError("beam_set_v1 requires the equal-weight hierarchy.")
+            if self.max_label_count > 5 or self.resolved_max_target_length() < 30:
+                raise ValueError("beam_set_v1 supports up to five labels and requires a budget of at least 30.")
+            if self.continuation_source_run_dir:
+                raise ValueError("beam_set_v1 requires a fresh run, not a parent continuation.")
         weights = self.icd10h_depth_weights
         if weights is None:
             return
