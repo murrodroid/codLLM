@@ -1,0 +1,2697 @@
+{
+  "b2": {
+    "1": {
+      "accepted_accuracy": 0.8655050617786473,
+      "accepted_risk": 0.1344949382213527,
+      "accuracy": 0.8638744816649118,
+      "capture": 0.05016691394658754,
+      "caught": 541,
+      "fn": 10243,
+      "fp": 229,
+      "multi": {
+        "caught": 192,
+        "errors": 826,
+        "flagged": 262,
+        "records": 6710
+      },
+      "once": {
+        "caught": 290,
+        "errors": 807,
+        "flagged": 400,
+        "records": 3668
+      },
+      "random_tie_caught": 541,
+      "reviewed": 770,
+      "single": {
+        "caught": 349,
+        "errors": 9958,
+        "flagged": 508,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 108,
+        "errors": 305,
+        "flagged": 151,
+        "records": 958
+      },
+      "tn": 65916,
+      "tp": 541
+    },
+    "2": {
+      "accepted_accuracy": 0.87433346597692,
+      "accepted_risk": 0.12566653402307998,
+      "accuracy": 0.8738707119551794,
+      "capture": 0.12147626112759644,
+      "caught": 1310,
+      "fn": 9474,
+      "fp": 229,
+      "multi": {
+        "caught": 192,
+        "errors": 826,
+        "flagged": 262,
+        "records": 6710
+      },
+      "once": {
+        "caught": 290,
+        "errors": 807,
+        "flagged": 400,
+        "records": 3668
+      },
+      "random_tie_caught": 1310,
+      "reviewed": 1539,
+      "single": {
+        "caught": 1118,
+        "errors": 9958,
+        "flagged": 1277,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 108,
+        "errors": 305,
+        "flagged": 151,
+        "records": 958
+      },
+      "tn": 65916,
+      "tp": 1310
+    },
+    "5": {
+      "accepted_accuracy": 0.8900550067047973,
+      "accepted_risk": 0.10994499329520264,
+      "accuracy": 0.8812801414291099,
+      "capture": 0.2549146884272997,
+      "caught": 2749,
+      "fn": 8035,
+      "fp": 1098,
+      "multi": {
+        "caught": 250,
+        "errors": 826,
+        "flagged": 360,
+        "records": 6710
+      },
+      "once": {
+        "caught": 388,
+        "errors": 807,
+        "flagged": 552,
+        "records": 3668
+      },
+      "random_tie_caught": 2749,
+      "reviewed": 3847,
+      "single": {
+        "caught": 2499,
+        "errors": 9958,
+        "flagged": 3487,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 150,
+        "errors": 305,
+        "flagged": 218,
+        "records": 958
+      },
+      "tn": 65047,
+      "tp": 2749
+    },
+    "10": {
+      "accepted_accuracy": 0.898246576925299,
+      "accepted_risk": 0.10175342307470102,
+      "accuracy": 0.8570240091512954,
+      "capture": 0.3467173590504451,
+      "caught": 3739,
+      "fn": 7045,
+      "fp": 3954,
+      "multi": {
+        "caught": 460,
+        "errors": 826,
+        "flagged": 970,
+        "records": 6710
+      },
+      "once": {
+        "caught": 638,
+        "errors": 807,
+        "flagged": 1221,
+        "records": 3668
+      },
+      "random_tie_caught": 3739,
+      "reviewed": 7693,
+      "single": {
+        "caught": 3279,
+        "errors": 9958,
+        "flagged": 6723,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 239,
+        "errors": 305,
+        "flagged": 450,
+        "records": 958
+      },
+      "tn": 62191,
+      "tp": 3739
+    },
+    "15": {
+      "accepted_accuracy": 0.8995396779274801,
+      "accepted_risk": 0.10046032207251984,
+      "accuracy": 0.8193919068231746,
+      "capture": 0.390856824925816,
+      "caught": 4215,
+      "fn": 6569,
+      "fp": 7325,
+      "multi": {
+        "caught": 516,
+        "errors": 826,
+        "flagged": 1234,
+        "records": 6710
+      },
+      "once": {
+        "caught": 693,
+        "errors": 807,
+        "flagged": 1472,
+        "records": 3668
+      },
+      "random_tie_caught": 4215,
+      "reviewed": 11540,
+      "single": {
+        "caught": 3699,
+        "errors": 9958,
+        "flagged": 10306,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 259,
+        "errors": 305,
+        "flagged": 533,
+        "records": 958
+      },
+      "tn": 58820,
+      "tp": 4215
+    },
+    "20": {
+      "accepted_accuracy": 0.8932778707570317,
+      "accepted_risk": 0.10672212924296832,
+      "accuracy": 0.7694237543709135,
+      "capture": 0.3909495548961424,
+      "caught": 4216,
+      "fn": 6568,
+      "fp": 11170,
+      "multi": {
+        "caught": 516,
+        "errors": 826,
+        "flagged": 1248,
+        "records": 6710
+      },
+      "once": {
+        "caught": 694,
+        "errors": 807,
+        "flagged": 1490,
+        "records": 3668
+      },
+      "random_tie_caught": 4216,
+      "reviewed": 15386,
+      "single": {
+        "caught": 3700,
+        "errors": 9958,
+        "flagged": 14138,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 260,
+        "errors": 305,
+        "flagged": 541,
+        "records": 958
+      },
+      "tn": 54975,
+      "tp": 4216
+    },
+    "25": {
+      "accepted_accuracy": 0.8861619523017193,
+      "accepted_risk": 0.11383804769828064,
+      "accuracy": 0.719416604921421,
+      "capture": 0.3909495548961424,
+      "caught": 4216,
+      "fn": 6568,
+      "fp": 15017,
+      "multi": {
+        "caught": 516,
+        "errors": 826,
+        "flagged": 1248,
+        "records": 6710
+      },
+      "once": {
+        "caught": 694,
+        "errors": 807,
+        "flagged": 1490,
+        "records": 3668
+      },
+      "random_tie_caught": 4216,
+      "reviewed": 19233,
+      "single": {
+        "caught": 3700,
+        "errors": 9958,
+        "flagged": 17985,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 260,
+        "errors": 305,
+        "flagged": 541,
+        "records": 958
+      },
+      "tn": 51128,
+      "tp": 4216
+    },
+    "30": {
+      "accepted_accuracy": 0.8926648096564531,
+      "accepted_risk": 0.1073351903435469,
+      "accuracy": 0.6899088770164697,
+      "capture": 0.46402077151335314,
+      "caught": 5004,
+      "fn": 5780,
+      "fp": 18075,
+      "multi": {
+        "caught": 747,
+        "errors": 826,
+        "flagged": 1961,
+        "records": 6710
+      },
+      "once": {
+        "caught": 741,
+        "errors": 807,
+        "flagged": 1883,
+        "records": 3668
+      },
+      "random_tie_caught": 5004,
+      "reviewed": 23079,
+      "single": {
+        "caught": 4257,
+        "errors": 9958,
+        "flagged": 21118,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 279,
+        "errors": 305,
+        "flagged": 660,
+        "records": 958
+      },
+      "tn": 48070,
+      "tp": 5004
+    },
+    "40": {
+      "accepted_accuracy": 0.9792014212362156,
+      "accepted_risk": 0.020798578763784475,
+      "accuracy": 0.7152179282195271,
+      "capture": 0.9109792284866469,
+      "caught": 9824,
+      "fn": 960,
+      "fp": 20948,
+      "multi": {
+        "caught": 749,
+        "errors": 826,
+        "flagged": 2006,
+        "records": 6710
+      },
+      "once": {
+        "caught": 742,
+        "errors": 807,
+        "flagged": 1927,
+        "records": 3668
+      },
+      "random_tie_caught": 7917.018822518264,
+      "reviewed": 30772,
+      "single": {
+        "caught": 9075,
+        "errors": 9958,
+        "flagged": 28766,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 280,
+        "errors": 305,
+        "flagged": 671,
+        "records": 958
+      },
+      "tn": 45197,
+      "tp": 9824
+    },
+    "50": {
+      "accepted_accuracy": 0.9817231697171381,
+      "accepted_risk": 0.018276830282861898,
+      "accuracy": 0.621898113845234,
+      "capture": 0.9348108308605341,
+      "caught": 10081,
+      "fn": 703,
+      "fp": 28384,
+      "multi": {
+        "caught": 752,
+        "errors": 826,
+        "flagged": 2103,
+        "records": 6710
+      },
+      "once": {
+        "caught": 748,
+        "errors": 807,
+        "flagged": 2030,
+        "records": 3668
+      },
+      "random_tie_caught": 10081,
+      "reviewed": 38465,
+      "single": {
+        "caught": 9329,
+        "errors": 9958,
+        "flagged": 36362,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 283,
+        "errors": 305,
+        "flagged": 694,
+        "records": 958
+      },
+      "tn": 37761,
+      "tp": 10081
+    },
+    "accuracy": 0.8598187939528656,
+    "description_accuracy": 0.8059716221657299,
+    "descriptions": 4859,
+    "errors": 10784,
+    "largest": 11635,
+    "largest_errors": 4814,
+    "records": 76929,
+    "selected": {
+      "accepted_accuracy": 0.8910357979163454,
+      "accuracy": 0.865200379570773,
+      "fn": 7771,
+      "fp": 2599,
+      "tn": 63546,
+      "tp": 3013
+    },
+    "threshold": 0.6237351586328302,
+    "vs_a3": {
+      "description_accuracy": 0.7928271994450056,
+      "errors": 10883,
+      "gains": 365,
+      "losses": 266
+    }
+  },
+  "b2_on_ordinary_errors": {
+    "1": {
+      "accepted_accuracy": 0.8617234995207395,
+      "accepted_risk": 0.1382765004792605,
+      "accuracy": 0.8614306698384224,
+      "capture": 0.05737558181167204,
+      "caught": 641,
+      "fn": 10531,
+      "fp": 129,
+      "multi": {
+        "caught": 208,
+        "errors": 894,
+        "flagged": 262,
+        "records": 6710
+      },
+      "once": {
+        "caught": 319,
+        "errors": 870,
+        "flagged": 400,
+        "records": 3668
+      },
+      "random_tie_caught": 641,
+      "reviewed": 770,
+      "single": {
+        "caught": 433,
+        "errors": 10278,
+        "flagged": 508,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 121,
+        "errors": 323,
+        "flagged": 151,
+        "records": 958
+      },
+      "tn": 65628,
+      "tp": 641
+    },
+    "2": {
+      "accepted_accuracy": 0.8705133306804616,
+      "accepted_risk": 0.1294866693195384,
+      "accuracy": 0.8714269001286901,
+      "capture": 0.12620837808807733,
+      "caught": 1410,
+      "fn": 9762,
+      "fp": 129,
+      "multi": {
+        "caught": 208,
+        "errors": 894,
+        "flagged": 262,
+        "records": 6710
+      },
+      "once": {
+        "caught": 319,
+        "errors": 870,
+        "flagged": 400,
+        "records": 3668
+      },
+      "random_tie_caught": 1410,
+      "reviewed": 1539,
+      "single": {
+        "caught": 1202,
+        "errors": 10278,
+        "flagged": 1277,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 121,
+        "errors": 323,
+        "flagged": 151,
+        "records": 958
+      },
+      "tn": 65628,
+      "tp": 1410
+    },
+    "5": {
+      "accepted_accuracy": 0.8886182644153143,
+      "accepted_risk": 0.1113817355846857,
+      "accuracy": 0.8835939632648286,
+      "capture": 0.2713927676333691,
+      "caught": 3032,
+      "fn": 8140,
+      "fp": 815,
+      "multi": {
+        "caught": 268,
+        "errors": 894,
+        "flagged": 360,
+        "records": 6710
+      },
+      "once": {
+        "caught": 413,
+        "errors": 870,
+        "flagged": 552,
+        "records": 3668
+      },
+      "random_tie_caught": 3032,
+      "reviewed": 3847,
+      "single": {
+        "caught": 2764,
+        "errors": 10278,
+        "flagged": 3487,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 165,
+        "errors": 323,
+        "flagged": 218,
+        "records": 958
+      },
+      "tn": 64942,
+      "tp": 3032
+    },
+    "10": {
+      "accepted_accuracy": 0.8978710497429083,
+      "accepted_risk": 0.10212895025709169,
+      "accuracy": 0.8613916728411912,
+      "capture": 0.367078410311493,
+      "caught": 4101,
+      "fn": 7071,
+      "fp": 3592,
+      "multi": {
+        "caught": 524,
+        "errors": 894,
+        "flagged": 970,
+        "records": 6710
+      },
+      "once": {
+        "caught": 700,
+        "errors": 870,
+        "flagged": 1221,
+        "records": 3668
+      },
+      "random_tie_caught": 4101,
+      "reviewed": 7693,
+      "single": {
+        "caught": 3577,
+        "errors": 10278,
+        "flagged": 6723,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 256,
+        "errors": 323,
+        "flagged": 450,
+        "records": 958
+      },
+      "tn": 62165,
+      "tp": 4101
+    },
+    "15": {
+      "accepted_accuracy": 0.899478505559039,
+      "accepted_risk": 0.10052149444096102,
+      "accuracy": 0.8243315264724617,
+      "capture": 0.4116541353383459,
+      "caught": 4599,
+      "fn": 6573,
+      "fp": 6941,
+      "multi": {
+        "caught": 580,
+        "errors": 894,
+        "flagged": 1234,
+        "records": 6710
+      },
+      "once": {
+        "caught": 756,
+        "errors": 870,
+        "flagged": 1472,
+        "records": 3668
+      },
+      "random_tie_caught": 4599,
+      "reviewed": 11540,
+      "single": {
+        "caught": 4019,
+        "errors": 10278,
+        "flagged": 10306,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 277,
+        "errors": 323,
+        "flagged": 533,
+        "records": 958
+      },
+      "tn": 58816,
+      "tp": 4599
+    },
+    "20": {
+      "accepted_accuracy": 0.8932778707570317,
+      "accepted_risk": 0.10672212924296832,
+      "accuracy": 0.774467366012817,
+      "capture": 0.4121016827783745,
+      "caught": 4604,
+      "fn": 6568,
+      "fp": 10782,
+      "multi": {
+        "caught": 584,
+        "errors": 894,
+        "flagged": 1248,
+        "records": 6710
+      },
+      "once": {
+        "caught": 757,
+        "errors": 870,
+        "flagged": 1490,
+        "records": 3668
+      },
+      "random_tie_caught": 4604,
+      "reviewed": 15386,
+      "single": {
+        "caught": 4020,
+        "errors": 10278,
+        "flagged": 14138,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 278,
+        "errors": 323,
+        "flagged": 541,
+        "records": 958
+      },
+      "tn": 54975,
+      "tp": 4604
+    },
+    "25": {
+      "accepted_accuracy": 0.8861619523017193,
+      "accepted_risk": 0.11383804769828064,
+      "accuracy": 0.7244602165633246,
+      "capture": 0.4121016827783745,
+      "caught": 4604,
+      "fn": 6568,
+      "fp": 14629,
+      "multi": {
+        "caught": 584,
+        "errors": 894,
+        "flagged": 1248,
+        "records": 6710
+      },
+      "once": {
+        "caught": 757,
+        "errors": 870,
+        "flagged": 1490,
+        "records": 3668
+      },
+      "random_tie_caught": 4604,
+      "reviewed": 19233,
+      "single": {
+        "caught": 4020,
+        "errors": 10278,
+        "flagged": 17985,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 278,
+        "errors": 323,
+        "flagged": 541,
+        "records": 958
+      },
+      "tn": 51128,
+      "tp": 4604
+    },
+    "30": {
+      "accepted_accuracy": 0.8926648096564531,
+      "accepted_risk": 0.1073351903435469,
+      "accuracy": 0.6949524886583733,
+      "capture": 0.48263515932688866,
+      "caught": 5392,
+      "fn": 5780,
+      "fp": 17687,
+      "multi": {
+        "caught": 815,
+        "errors": 894,
+        "flagged": 1961,
+        "records": 6710
+      },
+      "once": {
+        "caught": 804,
+        "errors": 870,
+        "flagged": 1883,
+        "records": 3668
+      },
+      "random_tie_caught": 5392,
+      "reviewed": 23079,
+      "single": {
+        "caught": 4577,
+        "errors": 10278,
+        "flagged": 21118,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 297,
+        "errors": 323,
+        "flagged": 660,
+        "records": 958
+      },
+      "tn": 48070,
+      "tp": 5392
+    },
+    "40": {
+      "accepted_accuracy": 0.9792014212362156,
+      "accepted_risk": 0.020798578763784475,
+      "accuracy": 0.7202615398614307,
+      "capture": 0.9140708915145005,
+      "caught": 10212,
+      "fn": 960,
+      "fp": 20560,
+      "multi": {
+        "caught": 817,
+        "errors": 894,
+        "flagged": 2006,
+        "records": 6710
+      },
+      "once": {
+        "caught": 805,
+        "errors": 870,
+        "flagged": 1927,
+        "records": 3668
+      },
+      "random_tie_caught": 8305.018822518265,
+      "reviewed": 30772,
+      "single": {
+        "caught": 9395,
+        "errors": 10278,
+        "flagged": 28766,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 298,
+        "errors": 323,
+        "flagged": 671,
+        "records": 958
+      },
+      "tn": 45197,
+      "tp": 10212
+    },
+    "50": {
+      "accepted_accuracy": 0.9817231697171381,
+      "accepted_risk": 0.018276830282861898,
+      "accuracy": 0.6269417254871374,
+      "capture": 0.9370748299319728,
+      "caught": 10469,
+      "fn": 703,
+      "fp": 27996,
+      "multi": {
+        "caught": 820,
+        "errors": 894,
+        "flagged": 2103,
+        "records": 6710
+      },
+      "once": {
+        "caught": 811,
+        "errors": 870,
+        "flagged": 2030,
+        "records": 3668
+      },
+      "random_tie_caught": 10469,
+      "reviewed": 38465,
+      "single": {
+        "caught": 9649,
+        "errors": 10278,
+        "flagged": 36362,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 301,
+        "errors": 323,
+        "flagged": 694,
+        "records": 958
+      },
+      "tn": 37761,
+      "tp": 10469
+    },
+    "accuracy": 0.8547751823109621,
+    "description_accuracy": 0.7890688957624405,
+    "descriptions": 4859,
+    "errors": 11172,
+    "largest": 11635,
+    "largest_errors": 4814,
+    "records": 76929,
+    "selected": null,
+    "threshold": null
+  },
+  "ordinary": {
+    "1": {
+      "accepted_accuracy": 0.8612245433894877,
+      "accepted_risk": 0.13877545661051222,
+      "accuracy": 0.8604427459085651,
+      "capture": 0.05397422126745435,
+      "caught": 603,
+      "fn": 10569,
+      "fp": 167,
+      "multi": {
+        "caught": 113,
+        "errors": 894,
+        "flagged": 174,
+        "records": 6710
+      },
+      "once": {
+        "caught": 192,
+        "errors": 870,
+        "flagged": 282,
+        "records": 3668
+      },
+      "random_tie_caught": 603,
+      "reviewed": 770,
+      "single": {
+        "caught": 490,
+        "errors": 10278,
+        "flagged": 596,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 81,
+        "errors": 323,
+        "flagged": 110,
+        "records": 958
+      },
+      "tn": 65590,
+      "tp": 603
+    },
+    "2": {
+      "accepted_accuracy": 0.8652341159304947,
+      "accepted_risk": 0.13476588406950524,
+      "accuracy": 0.8610796968633415,
+      "capture": 0.09058360186179736,
+      "caught": 1012,
+      "fn": 10160,
+      "fp": 527,
+      "multi": {
+        "caught": 170,
+        "errors": 894,
+        "flagged": 301,
+        "records": 6710
+      },
+      "once": {
+        "caught": 292,
+        "errors": 870,
+        "flagged": 482,
+        "records": 3668
+      },
+      "random_tie_caught": 1012,
+      "reviewed": 1539,
+      "single": {
+        "caught": 842,
+        "errors": 10278,
+        "flagged": 1238,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 128,
+        "errors": 323,
+        "flagged": 194,
+        "records": 958
+      },
+      "tn": 65230,
+      "tp": 1012
+    },
+    "5": {
+      "accepted_accuracy": 0.8609780794176405,
+      "accepted_risk": 0.13902192058235954,
+      "accuracy": 0.8310780069934615,
+      "capture": 0.09058360186179736,
+      "caught": 1012,
+      "fn": 10160,
+      "fp": 2835,
+      "multi": {
+        "caught": 170,
+        "errors": 894,
+        "flagged": 301,
+        "records": 6710
+      },
+      "once": {
+        "caught": 292,
+        "errors": 870,
+        "flagged": 482,
+        "records": 3668
+      },
+      "random_tie_caught": 1012,
+      "reviewed": 3847,
+      "single": {
+        "caught": 842,
+        "errors": 10278,
+        "flagged": 3546,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 128,
+        "errors": 323,
+        "flagged": 194,
+        "records": 958
+      },
+      "tn": 62922,
+      "tp": 1012
+    },
+    "10": {
+      "accepted_accuracy": 0.8532555318042637,
+      "accepted_risk": 0.14674446819573633,
+      "accuracy": 0.7810838565430462,
+      "capture": 0.09058360186179736,
+      "caught": 1012,
+      "fn": 10160,
+      "fp": 6681,
+      "multi": {
+        "caught": 170,
+        "errors": 894,
+        "flagged": 301,
+        "records": 6710
+      },
+      "once": {
+        "caught": 292,
+        "errors": 870,
+        "flagged": 482,
+        "records": 3668
+      },
+      "random_tie_caught": 1012,
+      "reviewed": 7693,
+      "single": {
+        "caught": 842,
+        "errors": 10278,
+        "flagged": 7392,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 128,
+        "errors": 323,
+        "flagged": 194,
+        "records": 958
+      },
+      "tn": 59076,
+      "tp": 1012
+    },
+    "15": {
+      "accepted_accuracy": 0.8613069476517458,
+      "accepted_risk": 0.1386930523482543,
+      "accuracy": 0.7594405230797229,
+      "capture": 0.18823845327604727,
+      "caught": 2103,
+      "fn": 9069,
+      "fp": 9437,
+      "multi": {
+        "caught": 326,
+        "errors": 894,
+        "flagged": 866,
+        "records": 6710
+      },
+      "once": {
+        "caught": 503,
+        "errors": 870,
+        "flagged": 1161,
+        "records": 3668
+      },
+      "random_tie_caught": 2103,
+      "reviewed": 11540,
+      "single": {
+        "caught": 1777,
+        "errors": 10278,
+        "flagged": 10674,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 203,
+        "errors": 323,
+        "flagged": 397,
+        "records": 958
+      },
+      "tn": 56320,
+      "tp": 2103
+    },
+    "20": {
+      "accepted_accuracy": 0.8628438652649367,
+      "accepted_risk": 0.1371561347350633,
+      "accuracy": 0.7257731154701088,
+      "capture": 0.24445041174364482,
+      "caught": 2731,
+      "fn": 8441,
+      "fp": 12655,
+      "multi": {
+        "caught": 468,
+        "errors": 894,
+        "flagged": 1783,
+        "records": 6710
+      },
+      "once": {
+        "caught": 680,
+        "errors": 870,
+        "flagged": 1988,
+        "records": 3668
+      },
+      "random_tie_caught": 2731,
+      "reviewed": 15386,
+      "single": {
+        "caught": 2263,
+        "errors": 10278,
+        "flagged": 13603,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 266,
+        "errors": 323,
+        "flagged": 620,
+        "records": 958
+      },
+      "tn": 53102,
+      "tp": 2731
+    },
+    "25": {
+      "accepted_accuracy": 0.8566798391569607,
+      "accepted_risk": 0.1433201608430394,
+      "accuracy": 0.6802376217031288,
+      "capture": 0.25984604368063013,
+      "caught": 2903,
+      "fn": 8269,
+      "fp": 16330,
+      "multi": {
+        "caught": 550,
+        "errors": 894,
+        "flagged": 2901,
+        "records": 6710
+      },
+      "once": {
+        "caught": 763,
+        "errors": 870,
+        "flagged": 2550,
+        "records": 3668
+      },
+      "random_tie_caught": 2903,
+      "reviewed": 19233,
+      "single": {
+        "caught": 2353,
+        "errors": 10278,
+        "flagged": 16332,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 296,
+        "errors": 323,
+        "flagged": 746,
+        "records": 958
+      },
+      "tn": 49427,
+      "tp": 2903
+    },
+    "30": {
+      "accepted_accuracy": 0.8537975858867224,
+      "accepted_risk": 0.1462024141132776,
+      "accuracy": 0.6405386785217538,
+      "capture": 0.2952918009308987,
+      "caught": 3299,
+      "fn": 7873,
+      "fp": 19780,
+      "multi": {
+        "caught": 584,
+        "errors": 894,
+        "flagged": 3389,
+        "records": 6710
+      },
+      "once": {
+        "caught": 790,
+        "errors": 870,
+        "flagged": 2796,
+        "records": 3668
+      },
+      "random_tie_caught": 3299,
+      "reviewed": 23079,
+      "single": {
+        "caught": 2715,
+        "errors": 10278,
+        "flagged": 19690,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 304,
+        "errors": 323,
+        "flagged": 808,
+        "records": 958
+      },
+      "tn": 45977,
+      "tp": 3299
+    },
+    "40": {
+      "accepted_accuracy": 0.8580930303095955,
+      "accepted_risk": 0.14190696969040448,
+      "accuracy": 0.5749327301797762,
+      "capture": 0.4137128535624776,
+      "caught": 4622,
+      "fn": 6550,
+      "fp": 26150,
+      "multi": {
+        "caught": 586,
+        "errors": 894,
+        "flagged": 3494,
+        "records": 6710
+      },
+      "once": {
+        "caught": 793,
+        "errors": 870,
+        "flagged": 2859,
+        "records": 3668
+      },
+      "random_tie_caught": 4622,
+      "reviewed": 30772,
+      "single": {
+        "caught": 4036,
+        "errors": 10278,
+        "flagged": 27278,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 305,
+        "errors": 323,
+        "flagged": 822,
+        "records": 958
+      },
+      "tn": 39607,
+      "tp": 4622
+    },
+    "50": {
+      "accepted_accuracy": 0.8335326539101497,
+      "accepted_risk": 0.16646734608985025,
+      "accuracy": 0.47875313600852737,
+      "capture": 0.4268707482993197,
+      "caught": 4769,
+      "fn": 6403,
+      "fp": 33696,
+      "multi": {
+        "caught": 593,
+        "errors": 894,
+        "flagged": 3690,
+        "records": 6710
+      },
+      "once": {
+        "caught": 801,
+        "errors": 870,
+        "flagged": 2911,
+        "records": 3668
+      },
+      "random_tie_caught": 4769,
+      "reviewed": 38465,
+      "single": {
+        "caught": 4176,
+        "errors": 10278,
+        "flagged": 34775,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 306,
+        "errors": 323,
+        "flagged": 836,
+        "records": 958
+      },
+      "tn": 32061,
+      "tp": 4769
+    },
+    "accuracy": 0.8547751823109621,
+    "description_accuracy": 0.7890688957624405,
+    "descriptions": 4859,
+    "errors": 11172,
+    "largest": 11635,
+    "largest_errors": 4814,
+    "records": 76929,
+    "selected": {
+      "accepted_accuracy": 0.8562292146328985,
+      "accuracy": 0.7606624289929675,
+      "fn": 9554,
+      "fp": 8858,
+      "tn": 56899,
+      "tp": 1618
+    },
+    "threshold": 0.5
+  },
+  "ordinary_entropy": {
+    "1": {
+      "accepted_accuracy": 0.8562612429259838,
+      "accepted_risk": 0.1437387570740162,
+      "accuracy": 0.8506155026062994,
+      "capture": 0.020139634801288938,
+      "caught": 225,
+      "fn": 10947,
+      "fp": 545,
+      "multi": {
+        "caught": 96,
+        "errors": 894,
+        "flagged": 370,
+        "records": 6710
+      },
+      "once": {
+        "caught": 128,
+        "errors": 870,
+        "flagged": 215,
+        "records": 3668
+      },
+      "random_tie_caught": 225,
+      "reviewed": 770,
+      "single": {
+        "caught": 129,
+        "errors": 10278,
+        "flagged": 400,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 47,
+        "errors": 323,
+        "flagged": 61,
+        "records": 958
+      },
+      "tn": 65212,
+      "tp": 225
+    },
+    "2": {
+      "accepted_accuracy": 0.8552725825706327,
+      "accepted_risk": 0.1447274174293673,
+      "accuracy": 0.8415552002495807,
+      "capture": 0.023361976369495167,
+      "caught": 261,
+      "fn": 10911,
+      "fp": 1278,
+      "multi": {
+        "caught": 118,
+        "errors": 894,
+        "flagged": 671,
+        "records": 6710
+      },
+      "once": {
+        "caught": 158,
+        "errors": 870,
+        "flagged": 262,
+        "records": 3668
+      },
+      "random_tie_caught": 261,
+      "reviewed": 1539,
+      "single": {
+        "caught": 143,
+        "errors": 10278,
+        "flagged": 868,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 56,
+        "errors": 323,
+        "flagged": 71,
+        "records": 958
+      },
+      "tn": 64479,
+      "tp": 261
+    },
+    "5": {
+      "accepted_accuracy": 0.8732793300675953,
+      "accepted_risk": 0.1267206699324047,
+      "accuracy": 0.8544502073340353,
+      "capture": 0.17105263157894737,
+      "caught": 1911,
+      "fn": 9261,
+      "fp": 1936,
+      "multi": {
+        "caught": 159,
+        "errors": 894,
+        "flagged": 867,
+        "records": 6710
+      },
+      "once": {
+        "caught": 209,
+        "errors": 870,
+        "flagged": 383,
+        "records": 3668
+      },
+      "random_tie_caught": 1911,
+      "reviewed": 3847,
+      "single": {
+        "caught": 1752,
+        "errors": 10278,
+        "flagged": 2980,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 75,
+        "errors": 323,
+        "flagged": 99,
+        "records": 958
+      },
+      "tn": 63821,
+      "tp": 1911
+    },
+    "10": {
+      "accepted_accuracy": 0.872580738344214,
+      "accepted_risk": 0.12741926165578601,
+      "accuracy": 0.8158691780732884,
+      "capture": 0.21034729681346223,
+      "caught": 2350,
+      "fn": 8822,
+      "fp": 5343,
+      "multi": {
+        "caught": 318,
+        "errors": 894,
+        "flagged": 1567,
+        "records": 6710
+      },
+      "once": {
+        "caught": 381,
+        "errors": 870,
+        "flagged": 821,
+        "records": 3668
+      },
+      "random_tie_caught": 2350,
+      "reviewed": 7693,
+      "single": {
+        "caught": 2032,
+        "errors": 10278,
+        "flagged": 6126,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 115,
+        "errors": 323,
+        "flagged": 157,
+        "records": 958
+      },
+      "tn": 60414,
+      "tp": 2350
+    },
+    "15": {
+      "accepted_accuracy": 0.8717062502867455,
+      "accepted_risk": 0.12829374971325452,
+      "accuracy": 0.7771191618245396,
+      "capture": 0.2491049051199427,
+      "caught": 2783,
+      "fn": 8389,
+      "fp": 8757,
+      "multi": {
+        "caught": 421,
+        "errors": 894,
+        "flagged": 1942,
+        "records": 6710
+      },
+      "once": {
+        "caught": 497,
+        "errors": 870,
+        "flagged": 1152,
+        "records": 3668
+      },
+      "random_tie_caught": 2783,
+      "reviewed": 11540,
+      "single": {
+        "caught": 2362,
+        "errors": 10278,
+        "flagged": 9598,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 151,
+        "errors": 323,
+        "flagged": 216,
+        "records": 958
+      },
+      "tn": 57000,
+      "tp": 2783
+    },
+    "20": {
+      "accepted_accuracy": 0.8636888029507824,
+      "accepted_risk": 0.13631119704921763,
+      "accuracy": 0.7271250113741242,
+      "capture": 0.2491049051199427,
+      "caught": 2783,
+      "fn": 8389,
+      "fp": 12603,
+      "multi": {
+        "caught": 421,
+        "errors": 894,
+        "flagged": 1942,
+        "records": 6710
+      },
+      "once": {
+        "caught": 497,
+        "errors": 870,
+        "flagged": 1152,
+        "records": 3668
+      },
+      "random_tie_caught": 2783,
+      "reviewed": 15386,
+      "single": {
+        "caught": 2362,
+        "errors": 10278,
+        "flagged": 13444,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 151,
+        "errors": 323,
+        "flagged": 216,
+        "records": 958
+      },
+      "tn": 53154,
+      "tp": 2783
+    },
+    "25": {
+      "accepted_accuracy": 0.8545999722684415,
+      "accepted_risk": 0.14540002773155852,
+      "accuracy": 0.6771178619246319,
+      "capture": 0.2491049051199427,
+      "caught": 2783,
+      "fn": 8389,
+      "fp": 16450,
+      "multi": {
+        "caught": 421,
+        "errors": 894,
+        "flagged": 1942,
+        "records": 6710
+      },
+      "once": {
+        "caught": 497,
+        "errors": 870,
+        "flagged": 1152,
+        "records": 3668
+      },
+      "random_tie_caught": 2783,
+      "reviewed": 19233,
+      "single": {
+        "caught": 2362,
+        "errors": 10278,
+        "flagged": 17291,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 151,
+        "errors": 323,
+        "flagged": 216,
+        "records": 958
+      },
+      "tn": 49307,
+      "tp": 2783
+    },
+    "30": {
+      "accepted_accuracy": 0.8951903435468895,
+      "accepted_risk": 0.1048096564531105,
+      "accuracy": 0.6984882164073366,
+      "capture": 0.49480844969566773,
+      "caught": 5528,
+      "fn": 5644,
+      "fp": 17551,
+      "multi": {
+        "caught": 508,
+        "errors": 894,
+        "flagged": 2532,
+        "records": 6710
+      },
+      "once": {
+        "caught": 595,
+        "errors": 870,
+        "flagged": 1516,
+        "records": 3668
+      },
+      "random_tie_caught": 4041.8603351955308,
+      "reviewed": 23079,
+      "single": {
+        "caught": 5020,
+        "errors": 10278,
+        "flagged": 20547,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 184,
+        "errors": 323,
+        "flagged": 269,
+        "records": 958
+      },
+      "tn": 48206,
+      "tp": 5528
+    },
+    "40": {
+      "accepted_accuracy": 0.927096648395693,
+      "accepted_risk": 0.07290335160430704,
+      "accuracy": 0.6577363543007189,
+      "capture": 0.6988005728607233,
+      "caught": 7807,
+      "fn": 3365,
+      "fp": 22965,
+      "multi": {
+        "caught": 508,
+        "errors": 894,
+        "flagged": 2532,
+        "records": 6710
+      },
+      "once": {
+        "caught": 595,
+        "errors": 870,
+        "flagged": 1516,
+        "records": 3668
+      },
+      "random_tie_caught": 7224.851482595616,
+      "reviewed": 30772,
+      "single": {
+        "caught": 7299,
+        "errors": 10278,
+        "flagged": 28240,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 184,
+        "errors": 323,
+        "flagged": 269,
+        "records": 958
+      },
+      "tn": 42792,
+      "tp": 7807
+    },
+    "50": {
+      "accepted_accuracy": 0.9343801996672213,
+      "accepted_risk": 0.0656198003327787,
+      "accuracy": 0.5795993708484447,
+      "capture": 0.774078052273541,
+      "caught": 8648,
+      "fn": 2524,
+      "fp": 29817,
+      "multi": {
+        "caught": 643,
+        "errors": 894,
+        "flagged": 6037,
+        "records": 6710
+      },
+      "once": {
+        "caught": 759,
+        "errors": 870,
+        "flagged": 2865,
+        "records": 3668
+      },
+      "random_tie_caught": 8648,
+      "reviewed": 38465,
+      "single": {
+        "caught": 8005,
+        "errors": 10278,
+        "flagged": 32428,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 241,
+        "errors": 323,
+        "flagged": 396,
+        "records": 958
+      },
+      "tn": 35940,
+      "tp": 8648
+    },
+    "accuracy": 0.8547751823109621,
+    "description_accuracy": 0.7890688957624405,
+    "descriptions": 4859,
+    "errors": 11172,
+    "largest": 11635,
+    "largest_errors": 4814,
+    "records": 76929,
+    "selected": null,
+    "threshold": null
+  },
+  "ordinary_on_b2_errors": {
+    "1": {
+      "accepted_accuracy": 0.8637718457437729,
+      "accepted_risk": 0.1362281542562271,
+      "accuracy": 0.8604427459085651,
+      "capture": 0.037926557863501485,
+      "caught": 409,
+      "fn": 10375,
+      "fp": 361,
+      "multi": {
+        "caught": 103,
+        "errors": 826,
+        "flagged": 174,
+        "records": 6710
+      },
+      "once": {
+        "caught": 169,
+        "errors": 807,
+        "flagged": 282,
+        "records": 3668
+      },
+      "random_tie_caught": 409,
+      "reviewed": 770,
+      "single": {
+        "caught": 306,
+        "errors": 9958,
+        "flagged": 596,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 68,
+        "errors": 305,
+        "flagged": 110,
+        "records": 958
+      },
+      "tn": 65784,
+      "tp": 409
+    },
+    "2": {
+      "accepted_accuracy": 0.8677278153601273,
+      "accepted_risk": 0.13227218463987267,
+      "accuracy": 0.8609237088744167,
+      "capture": 0.07529673590504452,
+      "caught": 812,
+      "fn": 9972,
+      "fp": 727,
+      "multi": {
+        "caught": 156,
+        "errors": 826,
+        "flagged": 301,
+        "records": 6710
+      },
+      "once": {
+        "caught": 263,
+        "errors": 807,
+        "flagged": 482,
+        "records": 3668
+      },
+      "random_tie_caught": 812,
+      "reviewed": 1539,
+      "single": {
+        "caught": 656,
+        "errors": 9958,
+        "flagged": 1238,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 113,
+        "errors": 305,
+        "flagged": 194,
+        "records": 958
+      },
+      "tn": 65418,
+      "tp": 812
+    },
+    "5": {
+      "accepted_accuracy": 0.8635505322788101,
+      "accepted_risk": 0.1364494677211899,
+      "accuracy": 0.8309220190045367,
+      "capture": 0.07529673590504452,
+      "caught": 812,
+      "fn": 9972,
+      "fp": 3035,
+      "multi": {
+        "caught": 156,
+        "errors": 826,
+        "flagged": 301,
+        "records": 6710
+      },
+      "once": {
+        "caught": 263,
+        "errors": 807,
+        "flagged": 482,
+        "records": 3668
+      },
+      "random_tie_caught": 812,
+      "reviewed": 3847,
+      "single": {
+        "caught": 656,
+        "errors": 9958,
+        "flagged": 3546,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 113,
+        "errors": 305,
+        "flagged": 194,
+        "records": 958
+      },
+      "tn": 63110,
+      "tp": 812
+    },
+    "10": {
+      "accepted_accuracy": 0.8559708822000116,
+      "accepted_risk": 0.14402911779998845,
+      "accuracy": 0.7809278685541213,
+      "capture": 0.07529673590504452,
+      "caught": 812,
+      "fn": 9972,
+      "fp": 6881,
+      "multi": {
+        "caught": 156,
+        "errors": 826,
+        "flagged": 301,
+        "records": 6710
+      },
+      "once": {
+        "caught": 263,
+        "errors": 807,
+        "flagged": 482,
+        "records": 3668
+      },
+      "random_tie_caught": 812,
+      "reviewed": 7693,
+      "single": {
+        "caught": 656,
+        "errors": 9958,
+        "flagged": 7392,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 113,
+        "errors": 305,
+        "flagged": 194,
+        "records": 958
+      },
+      "tn": 59264,
+      "tp": 812
+    },
+    "15": {
+      "accepted_accuracy": 0.8638303078499442,
+      "accepted_risk": 0.1361696921500558,
+      "accuracy": 0.7586865811332527,
+      "capture": 0.17433234421364985,
+      "caught": 1880,
+      "fn": 8904,
+      "fp": 9660,
+      "multi": {
+        "caught": 294,
+        "errors": 826,
+        "flagged": 866,
+        "records": 6710
+      },
+      "once": {
+        "caught": 460,
+        "errors": 807,
+        "flagged": 1161,
+        "records": 3668
+      },
+      "random_tie_caught": 1880,
+      "reviewed": 11540,
+      "single": {
+        "caught": 1586,
+        "errors": 9958,
+        "flagged": 10674,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 188,
+        "errors": 305,
+        "flagged": 397,
+        "records": 958
+      },
+      "tn": 56485,
+      "tp": 1880
+    },
+    "20": {
+      "accepted_accuracy": 0.8637050517524333,
+      "accepted_risk": 0.13629494824756674,
+      "accuracy": 0.7221073977303748,
+      "capture": 0.22218100890207715,
+      "caught": 2396,
+      "fn": 8388,
+      "fp": 12990,
+      "multi": {
+        "caught": 421,
+        "errors": 826,
+        "flagged": 1783,
+        "records": 6710
+      },
+      "once": {
+        "caught": 626,
+        "errors": 807,
+        "flagged": 1988,
+        "records": 3668
+      },
+      "random_tie_caught": 2396,
+      "reviewed": 15386,
+      "single": {
+        "caught": 1975,
+        "errors": 9958,
+        "flagged": 13603,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 253,
+        "errors": 305,
+        "flagged": 620,
+        "records": 958
+      },
+      "tn": 53155,
+      "tp": 2396
+    },
+    "25": {
+      "accepted_accuracy": 0.8572864669994453,
+      "accepted_risk": 0.14271353300055464,
+      "accuracy": 0.6761039399966202,
+      "capture": 0.2364614243323442,
+      "caught": 2550,
+      "fn": 8234,
+      "fp": 16683,
+      "multi": {
+        "caught": 493,
+        "errors": 826,
+        "flagged": 2901,
+        "records": 6710
+      },
+      "once": {
+        "caught": 702,
+        "errors": 807,
+        "flagged": 2550,
+        "records": 3668
+      },
+      "random_tie_caught": 2550,
+      "reviewed": 19233,
+      "single": {
+        "caught": 2057,
+        "errors": 9958,
+        "flagged": 16332,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 280,
+        "errors": 305,
+        "flagged": 746,
+        "records": 958
+      },
+      "tn": 49462,
+      "tp": 2550
+    },
+    "30": {
+      "accepted_accuracy": 0.8543732590529248,
+      "accepted_risk": 0.1456267409470752,
+      "accuracy": 0.6363010048226286,
+      "capture": 0.2728115727002967,
+      "caught": 2942,
+      "fn": 7842,
+      "fp": 20137,
+      "multi": {
+        "caught": 526,
+        "errors": 826,
+        "flagged": 3389,
+        "records": 6710
+      },
+      "once": {
+        "caught": 729,
+        "errors": 807,
+        "flagged": 2796,
+        "records": 3668
+      },
+      "random_tie_caught": 2942,
+      "reviewed": 23079,
+      "single": {
+        "caught": 2416,
+        "errors": 9958,
+        "flagged": 19690,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 289,
+        "errors": 305,
+        "flagged": 808,
+        "records": 958
+      },
+      "tn": 46008,
+      "tp": 2942
+    },
+    "40": {
+      "accepted_accuracy": 0.8586996555235392,
+      "accepted_risk": 0.14130034447646078,
+      "accuracy": 0.5706170624861886,
+      "capture": 0.3952151335311573,
+      "caught": 4262,
+      "fn": 6522,
+      "fp": 26510,
+      "multi": {
+        "caught": 528,
+        "errors": 826,
+        "flagged": 3494,
+        "records": 6710
+      },
+      "once": {
+        "caught": 732,
+        "errors": 807,
+        "flagged": 2859,
+        "records": 3668
+      },
+      "random_tie_caught": 4262,
+      "reviewed": 30772,
+      "single": {
+        "caught": 3734,
+        "errors": 9958,
+        "flagged": 27278,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 290,
+        "errors": 305,
+        "flagged": 822,
+        "records": 958
+      },
+      "tn": 39635,
+      "tp": 4262
+    },
+    "50": {
+      "accepted_accuracy": 0.8340006239600666,
+      "accepted_risk": 0.16599937603993345,
+      "accuracy": 0.47417748833339834,
+      "capture": 0.4079191394658754,
+      "caught": 4399,
+      "fn": 6385,
+      "fp": 34066,
+      "multi": {
+        "caught": 535,
+        "errors": 826,
+        "flagged": 3690,
+        "records": 6710
+      },
+      "once": {
+        "caught": 739,
+        "errors": 807,
+        "flagged": 2911,
+        "records": 3668
+      },
+      "random_tie_caught": 4399,
+      "reviewed": 38465,
+      "single": {
+        "caught": 3864,
+        "errors": 9958,
+        "flagged": 34775,
+        "records": 70219
+      },
+      "single_once": {
+        "caught": 290,
+        "errors": 305,
+        "flagged": 836,
+        "records": 958
+      },
+      "tn": 32079,
+      "tp": 4399
+    },
+    "accuracy": 0.8598187939528656,
+    "description_accuracy": 0.8059716221657299,
+    "descriptions": 4859,
+    "errors": 10784,
+    "largest": 11635,
+    "largest_errors": 4814,
+    "records": 76929,
+    "selected": null,
+    "threshold": null
+  },
+  "paired_b2_changes": 0,
+  "paired_entropy": {
+    "1": {
+      "accepted_accuracy": 0.9282868525896414,
+      "accepted_risk": 0.07171314741035857,
+      "accuracy": 0.9271653543307087,
+      "capture": 0.12195121951219512,
+      "caught": 5,
+      "fn": 36,
+      "fp": 1,
+      "multi": {
+        "caught": 1,
+        "errors": 16,
+        "flagged": 1,
+        "records": 429
+      },
+      "once": {
+        "caught": 2,
+        "errors": 22,
+        "flagged": 2,
+        "records": 84
+      },
+      "random_tie_caught": 5.666666666666666,
+      "reviewed": 6,
+      "single": {
+        "caught": 4,
+        "errors": 25,
+        "flagged": 5,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 466,
+      "tp": 5
+    },
+    "2": {
+      "accepted_accuracy": 0.937625754527163,
+      "accepted_risk": 0.06237424547283702,
+      "accuracy": 0.937007874015748,
+      "capture": 0.24390243902439024,
+      "caught": 10,
+      "fn": 31,
+      "fp": 1,
+      "multi": {
+        "caught": 1,
+        "errors": 16,
+        "flagged": 1,
+        "records": 429
+      },
+      "once": {
+        "caught": 2,
+        "errors": 22,
+        "flagged": 2,
+        "records": 84
+      },
+      "random_tie_caught": 10.25,
+      "reviewed": 11,
+      "single": {
+        "caught": 9,
+        "errors": 25,
+        "flagged": 10,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 466,
+      "tp": 10
+    },
+    "5": {
+      "accepted_accuracy": 0.9439834024896265,
+      "accepted_risk": 0.056016597510373446,
+      "accuracy": 0.9232283464566929,
+      "capture": 0.34146341463414637,
+      "caught": 14,
+      "fn": 27,
+      "fp": 12,
+      "multi": {
+        "caught": 1,
+        "errors": 16,
+        "flagged": 12,
+        "records": 429
+      },
+      "once": {
+        "caught": 2,
+        "errors": 22,
+        "flagged": 3,
+        "records": 84
+      },
+      "random_tie_caught": 14,
+      "reviewed": 26,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 455,
+      "tp": 14
+    },
+    "10": {
+      "accepted_accuracy": 0.9409190371991247,
+      "accepted_risk": 0.05908096280087528,
+      "accuracy": 0.8740157480314961,
+      "capture": 0.34146341463414637,
+      "caught": 14,
+      "fn": 27,
+      "fp": 37,
+      "multi": {
+        "caught": 1,
+        "errors": 16,
+        "flagged": 37,
+        "records": 429
+      },
+      "once": {
+        "caught": 2,
+        "errors": 22,
+        "flagged": 3,
+        "records": 84
+      },
+      "random_tie_caught": 14,
+      "reviewed": 51,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 430,
+      "tp": 14
+    },
+    "15": {
+      "accepted_accuracy": 0.9373549883990719,
+      "accepted_risk": 0.06264501160092807,
+      "accuracy": 0.8228346456692913,
+      "capture": 0.34146341463414637,
+      "caught": 14,
+      "fn": 27,
+      "fp": 63,
+      "multi": {
+        "caught": 1,
+        "errors": 16,
+        "flagged": 63,
+        "records": 429
+      },
+      "once": {
+        "caught": 2,
+        "errors": 22,
+        "flagged": 3,
+        "records": 84
+      },
+      "random_tie_caught": 14,
+      "reviewed": 77,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 404,
+      "tp": 14
+    },
+    "20": {
+      "accepted_accuracy": 0.9359605911330049,
+      "accepted_risk": 0.06403940886699508,
+      "accuracy": 0.7775590551181102,
+      "capture": 0.36585365853658536,
+      "caught": 15,
+      "fn": 26,
+      "fp": 87,
+      "multi": {
+        "caught": 2,
+        "errors": 16,
+        "flagged": 88,
+        "records": 429
+      },
+      "once": {
+        "caught": 3,
+        "errors": 22,
+        "flagged": 5,
+        "records": 84
+      },
+      "random_tie_caught": 15,
+      "reviewed": 102,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 380,
+      "tp": 15
+    },
+    "25": {
+      "accepted_accuracy": 0.931758530183727,
+      "accepted_risk": 0.06824146981627296,
+      "accuracy": 0.7283464566929134,
+      "capture": 0.36585365853658536,
+      "caught": 15,
+      "fn": 26,
+      "fp": 112,
+      "multi": {
+        "caught": 2,
+        "errors": 16,
+        "flagged": 113,
+        "records": 429
+      },
+      "once": {
+        "caught": 3,
+        "errors": 22,
+        "flagged": 5,
+        "records": 84
+      },
+      "random_tie_caught": 15,
+      "reviewed": 127,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 355,
+      "tp": 15
+    },
+    "30": {
+      "accepted_accuracy": 0.9267605633802817,
+      "accepted_risk": 0.07323943661971831,
+      "accuracy": 0.6771653543307087,
+      "capture": 0.36585365853658536,
+      "caught": 15,
+      "fn": 26,
+      "fp": 138,
+      "multi": {
+        "caught": 2,
+        "errors": 16,
+        "flagged": 139,
+        "records": 429
+      },
+      "once": {
+        "caught": 3,
+        "errors": 22,
+        "flagged": 5,
+        "records": 84
+      },
+      "random_tie_caught": 15,
+      "reviewed": 153,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 329,
+      "tp": 15
+    },
+    "40": {
+      "accepted_accuracy": 0.9144736842105263,
+      "accepted_risk": 0.08552631578947369,
+      "accuracy": 0.5767716535433071,
+      "capture": 0.36585365853658536,
+      "caught": 15,
+      "fn": 26,
+      "fp": 189,
+      "multi": {
+        "caught": 2,
+        "errors": 16,
+        "flagged": 190,
+        "records": 429
+      },
+      "once": {
+        "caught": 3,
+        "errors": 22,
+        "flagged": 5,
+        "records": 84
+      },
+      "random_tie_caught": 15,
+      "reviewed": 204,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 278,
+      "tp": 15
+    },
+    "50": {
+      "accepted_accuracy": 0.8976377952755905,
+      "accepted_risk": 0.10236220472440945,
+      "accuracy": 0.47834645669291337,
+      "capture": 0.36585365853658536,
+      "caught": 15,
+      "fn": 26,
+      "fp": 239,
+      "multi": {
+        "caught": 2,
+        "errors": 16,
+        "flagged": 240,
+        "records": 429
+      },
+      "once": {
+        "caught": 3,
+        "errors": 22,
+        "flagged": 5,
+        "records": 84
+      },
+      "random_tie_caught": 15,
+      "reviewed": 254,
+      "single": {
+        "caught": 13,
+        "errors": 25,
+        "flagged": 14,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 228,
+      "tp": 15
+    },
+    "accuracy": 0.9192913385826772,
+    "description_accuracy": 0.7665165165165165,
+    "descriptions": 111,
+    "errors": 41,
+    "largest": 216,
+    "largest_errors": 11,
+    "records": 508,
+    "selected": null,
+    "threshold": null
+  },
+  "paired_ordinary": {
+    "1": {
+      "accepted_accuracy": 0.9243027888446215,
+      "accepted_risk": 0.07569721115537849,
+      "accuracy": 0.9192913385826772,
+      "capture": 0.07317073170731707,
+      "caught": 3,
+      "fn": 38,
+      "fp": 3,
+      "multi": {
+        "caught": 3,
+        "errors": 16,
+        "flagged": 6,
+        "records": 429
+      },
+      "once": {
+        "caught": 3,
+        "errors": 22,
+        "flagged": 6,
+        "records": 84
+      },
+      "random_tie_caught": 3,
+      "reviewed": 6,
+      "single": {
+        "caught": 0,
+        "errors": 25,
+        "flagged": 0,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 0,
+        "errors": 6,
+        "flagged": 0,
+        "records": 18
+      },
+      "tn": 464,
+      "tp": 3
+    },
+    "2": {
+      "accepted_accuracy": 0.9295774647887324,
+      "accepted_risk": 0.07042253521126761,
+      "accuracy": 0.9212598425196851,
+      "capture": 0.14634146341463414,
+      "caught": 6,
+      "fn": 35,
+      "fp": 5,
+      "multi": {
+        "caught": 4,
+        "errors": 16,
+        "flagged": 9,
+        "records": 429
+      },
+      "once": {
+        "caught": 5,
+        "errors": 22,
+        "flagged": 10,
+        "records": 84
+      },
+      "random_tie_caught": 6,
+      "reviewed": 11,
+      "single": {
+        "caught": 2,
+        "errors": 25,
+        "flagged": 2,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 462,
+      "tp": 6
+    },
+    "5": {
+      "accepted_accuracy": 0.9377593360995851,
+      "accepted_risk": 0.06224066390041494,
+      "accuracy": 0.9114173228346457,
+      "capture": 0.2682926829268293,
+      "caught": 11,
+      "fn": 30,
+      "fp": 15,
+      "multi": {
+        "caught": 9,
+        "errors": 16,
+        "flagged": 15,
+        "records": 429
+      },
+      "once": {
+        "caught": 10,
+        "errors": 22,
+        "flagged": 16,
+        "records": 84
+      },
+      "random_tie_caught": 11,
+      "reviewed": 26,
+      "single": {
+        "caught": 2,
+        "errors": 25,
+        "flagged": 11,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 1,
+        "records": 18
+      },
+      "tn": 452,
+      "tp": 11
+    },
+    "10": {
+      "accepted_accuracy": 0.9584245076586433,
+      "accepted_risk": 0.04157549234135667,
+      "accuracy": 0.905511811023622,
+      "capture": 0.5365853658536586,
+      "caught": 22,
+      "fn": 19,
+      "fp": 29,
+      "multi": {
+        "caught": 10,
+        "errors": 16,
+        "flagged": 23,
+        "records": 429
+      },
+      "once": {
+        "caught": 11,
+        "errors": 22,
+        "flagged": 25,
+        "records": 84
+      },
+      "random_tie_caught": 22.166666666666664,
+      "reviewed": 51,
+      "single": {
+        "caught": 12,
+        "errors": 25,
+        "flagged": 28,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 1,
+        "errors": 6,
+        "flagged": 2,
+        "records": 18
+      },
+      "tn": 438,
+      "tp": 22
+    },
+    "15": {
+      "accepted_accuracy": 0.974477958236659,
+      "accepted_risk": 0.025522041763341066,
+      "accuracy": 0.8858267716535433,
+      "capture": 0.7317073170731707,
+      "caught": 30,
+      "fn": 11,
+      "fp": 47,
+      "multi": {
+        "caught": 12,
+        "errors": 16,
+        "flagged": 35,
+        "records": 429
+      },
+      "once": {
+        "caught": 14,
+        "errors": 22,
+        "flagged": 39,
+        "records": 84
+      },
+      "random_tie_caught": 30,
+      "reviewed": 77,
+      "single": {
+        "caught": 18,
+        "errors": 25,
+        "flagged": 42,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 2,
+        "errors": 6,
+        "flagged": 7,
+        "records": 18
+      },
+      "tn": 420,
+      "tp": 30
+    },
+    "20": {
+      "accepted_accuracy": 0.9802955665024631,
+      "accepted_risk": 0.019704433497536946,
+      "accuracy": 0.8484251968503937,
+      "capture": 0.8048780487804879,
+      "caught": 33,
+      "fn": 8,
+      "fp": 69,
+      "multi": {
+        "caught": 12,
+        "errors": 16,
+        "flagged": 54,
+        "records": 429
+      },
+      "once": {
+        "caught": 17,
+        "errors": 22,
+        "flagged": 60,
+        "records": 84
+      },
+      "random_tie_caught": 33,
+      "reviewed": 102,
+      "single": {
+        "caught": 21,
+        "errors": 25,
+        "flagged": 48,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 5,
+        "errors": 6,
+        "flagged": 13,
+        "records": 18
+      },
+      "tn": 398,
+      "tp": 33
+    },
+    "25": {
+      "accepted_accuracy": 0.979002624671916,
+      "accepted_risk": 0.02099737532808399,
+      "accuracy": 0.7992125984251969,
+      "capture": 0.8048780487804879,
+      "caught": 33,
+      "fn": 8,
+      "fp": 94,
+      "multi": {
+        "caught": 12,
+        "errors": 16,
+        "flagged": 79,
+        "records": 429
+      },
+      "once": {
+        "caught": 17,
+        "errors": 22,
+        "flagged": 62,
+        "records": 84
+      },
+      "random_tie_caught": 33,
+      "reviewed": 127,
+      "single": {
+        "caught": 21,
+        "errors": 25,
+        "flagged": 48,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 5,
+        "errors": 6,
+        "flagged": 13,
+        "records": 18
+      },
+      "tn": 373,
+      "tp": 33
+    },
+    "30": {
+      "accepted_accuracy": 0.9802816901408451,
+      "accepted_risk": 0.01971830985915493,
+      "accuracy": 0.7519685039370079,
+      "capture": 0.8292682926829268,
+      "caught": 34,
+      "fn": 7,
+      "fp": 119,
+      "multi": {
+        "caught": 12,
+        "errors": 16,
+        "flagged": 89,
+        "records": 429
+      },
+      "once": {
+        "caught": 18,
+        "errors": 22,
+        "flagged": 67,
+        "records": 84
+      },
+      "random_tie_caught": 34,
+      "reviewed": 153,
+      "single": {
+        "caught": 22,
+        "errors": 25,
+        "flagged": 64,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 6,
+        "errors": 6,
+        "flagged": 15,
+        "records": 18
+      },
+      "tn": 348,
+      "tp": 34
+    },
+    "40": {
+      "accepted_accuracy": 0.9967105263157895,
+      "accepted_risk": 0.003289473684210526,
+      "accuracy": 0.6751968503937008,
+      "capture": 0.975609756097561,
+      "caught": 40,
+      "fn": 1,
+      "fp": 164,
+      "multi": {
+        "caught": 15,
+        "errors": 16,
+        "flagged": 128,
+        "records": 429
+      },
+      "once": {
+        "caught": 21,
+        "errors": 22,
+        "flagged": 81,
+        "records": 84
+      },
+      "random_tie_caught": 40,
+      "reviewed": 204,
+      "single": {
+        "caught": 25,
+        "errors": 25,
+        "flagged": 76,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 6,
+        "errors": 6,
+        "flagged": 18,
+        "records": 18
+      },
+      "tn": 303,
+      "tp": 40
+    },
+    "50": {
+      "accepted_accuracy": 1,
+      "accepted_risk": 0,
+      "accuracy": 0.5807086614173228,
+      "capture": 1,
+      "caught": 41,
+      "fn": 0,
+      "fp": 213,
+      "multi": {
+        "caught": 16,
+        "errors": 16,
+        "flagged": 175,
+        "records": 429
+      },
+      "once": {
+        "caught": 22,
+        "errors": 22,
+        "flagged": 84,
+        "records": 84
+      },
+      "random_tie_caught": 41,
+      "reviewed": 254,
+      "single": {
+        "caught": 25,
+        "errors": 25,
+        "flagged": 79,
+        "records": 79
+      },
+      "single_once": {
+        "caught": 6,
+        "errors": 6,
+        "flagged": 18,
+        "records": 18
+      },
+      "tn": 254,
+      "tp": 41
+    },
+    "accuracy": 0.9192913385826772,
+    "description_accuracy": 0.7665165165165165,
+    "descriptions": 111,
+    "errors": 41,
+    "largest": 216,
+    "largest_errors": 11,
+    "records": 508,
+    "selected": {
+      "accepted_accuracy": 0.9394572025052192,
+      "accuracy": 0.9094488188976378,
+      "fn": 29,
+      "fp": 17,
+      "tn": 450,
+      "tp": 12
+    },
+    "threshold": 0.5
+  }
+}
