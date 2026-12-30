@@ -10,6 +10,7 @@ import pytest
 
 from codllm.config import Config, config_from_env
 from codllm.data import DataHandler
+from codllm.evaluation.analysis import summarize_runs
 from codllm.evaluation.artifacts import PublicationReporter, persist_training_contract
 from codllm.evaluation.context import evaluation_rows
 from codllm.evaluation.provenance import (
@@ -180,6 +181,18 @@ def test_flemish_is_same_language_transfer_and_masterlist_exposure(
     assert not crosslingual_codes({"A00.000"}, "da", reference)
 
 
+def test_description_exact_match_averages_within_then_across_descriptions(tmp_path: Path) -> None:
+    cfg = config(tmp_path)
+    original = frame(cfg, 3)
+    reference = build_reference(original, original, None, cfg)
+    rows = evaluation_records(original, cfg)
+    labels = [{"A00.000"}, {"B00.000"}, {"B00.000", "A00.000"}]
+    metrics, _ = score_publication([labels[0], labels[0], labels[2]], labels, rows, reference)
+    assert metrics["pub_v1_exact_match"] == pytest.approx(2 / 3)
+    assert metrics["pub_v1_description_exact_match"] == 0.75
+    assert metrics["pub_v1_description_count"] == 2
+
+
 def test_multicod_slice_preserves_unrelated_false_positives(tmp_path: Path) -> None:
     """Eligible-target recall must not be confused with full-set exact accuracy."""
     cfg = config(tmp_path)
@@ -260,6 +273,12 @@ def test_export_is_local_aligned_and_resume_contract_is_frozen(tmp_path: Path) -
     assert predictions["row_uid"].tolist() == splits.val["row_uid"].tolist()
     assert "cod_text" not in predictions
     assert summary["metrics"]["pub_v1_accuracy"] == 1
+    assert summary["metrics"].pop("pub_v1_description_exact_match") == 1
+    summary["metrics"].pop("pub_v1_description_count")
+    summary_path.write_text(json.dumps(summary))
+    report = summarize_runs(cfg.output_dir, str(tmp_path / "report.csv"))
+    assert report.loc[0, "pub_v1_description_exact_match"] == 1
+    assert report.loc[0, "pub_v1_description_count"] == splits.val["cod_key"].nunique()
     splits.val.loc[0, "row_uid"] = "different-row"
     with pytest.raises(ValueError, match="manifests changed"):
         persist_training_contract(cfg, splits, reference)

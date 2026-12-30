@@ -31,7 +31,12 @@ The five archives are Amsterdam, Copenhagen, Madrid, Belgium, and Ipswich. Revie
   (`pub_v1_source_mean_macro_f1_ref`), with pooled and per-source results alongside it.
 - Select the final recipe using the paired five-source panel's equal-archive reference macro F1.
   Near-tie margins and transfer-support rules still require a decision.
-- Report exact match, micro/sample F1, reference-supported macro F1, block metrics, and invalid codes.
+- Report record-weighted exact match alongside description-weighted exact match
+  (`pub_v1_description_exact_match`) and the number of distinct descriptions (`pub_v1_description_count`).
+  Within each evaluation split, average full-code set correctness over records sharing the same normalized
+  cause-of-death description across archives, then average these proportions equally over descriptions.
+  Each record retains its own reference codes, including when identical descriptions have conflicting labels.
+- Report micro/sample F1, reference-supported macro F1, block metrics, and invalid codes.
   Include per-source/language, natural single/multi-COD, novel code-combination, unseen-COD,
   and original-training-frequency slices with support counts.
 - Keep source transfer separate from language transfer. Historical cross-language eligibility requires

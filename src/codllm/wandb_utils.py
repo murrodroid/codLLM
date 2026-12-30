@@ -955,6 +955,7 @@ def log_wandb_run_metadata(
         for metric_name in [
             "accuracy",
             "exact_match",
+            "pub_v1_description_exact_match",
             "macro_f1",
             "macro_precision",
             "macro_recall",

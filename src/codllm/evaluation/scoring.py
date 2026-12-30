@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Iterable
 from typing import Any
 
 import numpy as np
@@ -84,6 +85,23 @@ def crosslingual_codes(
             continue
         eligible.add(code)
     return eligible
+
+
+def description_metrics(records: Iterable[dict[str, Any]]) -> dict[str, float]:
+    """Give each normalized description equal weight across all sources in this evaluation."""
+    counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    for row in records:
+        group = counts[row["cod_hash"]]
+        group[0] += int(set(row["predictions"]) == set(row["labels"]))
+        group[1] += 1
+    return {
+        "pub_v1_description_count": float(len(counts)),
+        "pub_v1_description_exact_match": (
+            sum(hits / total for hits, total in counts.values()) / len(counts)
+            if counts
+            else float("nan")
+        ),
+    }
 
 
 def score_publication(
@@ -248,4 +266,6 @@ def score_publication(
             for code in predicted
         )
     )
-    return {f"pub_v1_{key}": value for key, value in metrics.items()}, records
+    result = {f"pub_v1_{key}": value for key, value in metrics.items()}
+    result.update(description_metrics(records))
+    return result, records

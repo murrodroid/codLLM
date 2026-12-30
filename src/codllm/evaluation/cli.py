@@ -255,6 +255,9 @@ def main() -> None:
                 if key
                 in {
                     "pub_v1_accuracy",
+                    "pub_v1_exact_match",
+                    "pub_v1_description_exact_match",
+                    "pub_v1_description_count",
                     "pub_v1_macro_f1_ref",
                     "pub_v1_source_mean_macro_f1_ref",
                 }

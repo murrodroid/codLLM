@@ -14,6 +14,8 @@ from codllm.evaluation.bootstrap import (
     bootstrap_scores,
     intervals,
 )
+from codllm.evaluation.campaign_analysis import read_selected
+from codllm.evaluation.scoring import description_metrics
 
 
 def summarize_runs(root: str, output: str) -> pd.DataFrame:
@@ -22,7 +24,13 @@ def summarize_runs(root: str, output: str) -> pd.DataFrame:
     for path in sorted(Path(root).rglob("selected.json")):
         payload = json.loads(path.read_text())
         identity = payload.get("identity", {})
-        records.append({"summary_path": str(path), **identity, **payload["metrics"]})
+        metrics = payload["metrics"]
+        if "pub_v1_description_exact_match" not in metrics and payload.get("predictions"):
+            prediction_path = path.parent / payload["predictions"]
+            if prediction_path.is_file():
+                predictions, _ = read_selected(path)
+                metrics.update(description_metrics(predictions.to_dict("records")))
+        records.append({"summary_path": str(path), **identity, **metrics})
     frame = pd.DataFrame(records)
     destination = Path(output)
     destination.parent.mkdir(parents=True, exist_ok=True)
