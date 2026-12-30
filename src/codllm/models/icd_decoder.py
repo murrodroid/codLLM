@@ -108,7 +108,7 @@ def _install_loss(model: Any, codec: Any) -> None:
     model.accepts_loss_kwargs = False
 
 
-def _install_generation(model: Any, tokenizer: Any, codec: Any) -> None:
+def _install_generation(model: Any, tokenizer: Any, codec: Any, *, batch_mask: bool = False) -> None:
     """Apply constraints after HF resolves the per-call maximum length."""
     original = model._get_logits_processor
 
@@ -129,6 +129,7 @@ def _install_generation(model: Any, tokenizer: Any, codec: Any) -> None:
             """Restrict each hypothesis independently and normalize hierarchical sibling scores."""
             masked = torch.full_like(scores, -torch.inf)
             remaining = limit - input_ids.shape[1]
+            grouped: dict[int, list[tuple[int, list[int]]]] = {}
             for row, tokens in enumerate(input_ids.tolist()):
                 prefix = tokens[1:]
                 try:
@@ -139,10 +140,20 @@ def _install_generation(model: Any, tokenizer: Any, codec: Any) -> None:
                         raise
                     continue
                 if allowed:
+                    if batch_mask and codec.mode == "hierarchy":
+                        grouped.setdefault(len(allowed), []).append((row, allowed))
+                        continue
                     values = scores[row, allowed]
                     if codec.mode == "hierarchy":
                         values = values.log_softmax(dim=0).nan_to_num(nan=-torch.inf, neginf=-torch.inf)
                     masked[row, allowed] = values
+            # Preserve the exact sibling set and its order, including for single-child nodes.
+            for entries in grouped.values():
+                rows, choices = zip(*entries, strict=True)
+                indices = torch.tensor(rows, device=scores.device)[:, None]
+                columns = torch.tensor(choices, device=scores.device)
+                values = scores[indices, columns].log_softmax(dim=1)
+                masked[indices, columns] = values.nan_to_num(nan=-torch.inf, neginf=-torch.inf)
             live = torch.isfinite(masked).any(dim=1).reshape(-1, generation_config.num_beams)
             if not live.any(dim=1).all():
                 raise ValueError("Generation settings eliminated every legal ICD10h action.")
@@ -200,7 +211,9 @@ def resolve_training_decoder(cfg: Config) -> None:
         cfg.icd10h_depth_weights = [1.0] * len(LEVEL_LENGTHS)
 
 
-def configure_decoder(cfg: Config, model: Any, tokenizer: Any, *, allow_new_hierarchy: bool = True) -> None:
+def configure_decoder(
+    cfg: Config, model: Any, tokenizer: Any, *, allow_new_hierarchy: bool = True, batch_mask: bool = False,
+) -> None:
     """Install requested constraints or restore the self-contained hierarchy from model configuration."""
     cfg.validate_icd10h_decoder()
     saved = getattr(getattr(model, "config", None), "icd10h_decoder", None)
@@ -246,7 +259,7 @@ def configure_decoder(cfg: Config, model: Any, tokenizer: Any, *, allow_new_hier
         cfg.label_separator = codec.separator
         _install_loss(model, codec)
     codec.fingerprint = _digest(_contract(codec, model, tokenizer))
-    _install_generation(model, tokenizer, codec)
+    _install_generation(model, tokenizer, codec, batch_mask=batch_mask)
     tokenizer.icd10h_codec = model.icd10h_codec = codec
 
 

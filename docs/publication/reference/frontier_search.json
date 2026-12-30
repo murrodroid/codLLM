@@ -1,0 +1,567 @@
+{
+  "arms": {
+    "a1": {
+      "correct_count_available": {
+        "description_rate": 0.9786856487829914,
+        "records": 75006
+      },
+      "exact": 66689,
+      "exact_in_pool": {
+        "description_rate": 0.8740157632258801,
+        "records": 69312
+      },
+      "exact_with_greedy_added": {
+        "description_rate": 0.8740157632258801,
+        "records": 69312
+      },
+      "metrics": {
+        "accuracy": 0.882877038762974,
+        "chapter_block_accuracy": 0.9283917602202924,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7844061040971312,
+        "frequency_1_9_accuracy": 0.5159235668789809,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5981525070512409,
+        "macro_f1_ref": 0.6626552221451791,
+        "micro_f1": 0.900567601316835,
+        "multi_cod_accuracy": 0.8758626714422993,
+        "novel_code_combination_accuracy": 0.7753922378199835,
+        "sample_f1": 0.8943744368290278,
+        "single_cod_accuracy": 0.8841298818830065,
+        "source_mean_macro_f1_ref": 0.699001573580878
+      },
+      "paired": {
+        "a1": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "a2": {
+          "changed": 63,
+          "gains": 18,
+          "largest_description_gain": 3,
+          "losses": 19
+        },
+        "a3": {
+          "changed": 63,
+          "gains": 18,
+          "largest_description_gain": 3,
+          "losses": 19
+        },
+        "greedy": {
+          "changed": 139,
+          "gains": 42,
+          "largest_description_gain": 7,
+          "losses": 24
+        },
+        "greedy_replay": {
+          "changed": 121,
+          "gains": 41,
+          "largest_description_gain": 7,
+          "losses": 19
+        },
+        "ordinary": {
+          "changed": 4610,
+          "gains": 1900,
+          "largest_description_gain": 448,
+          "losses": 1361
+        },
+        "pair_max": {
+          "changed": 21,
+          "gains": 5,
+          "largest_description_gain": 1,
+          "losses": 7
+        }
+      },
+      "too_few": 558,
+      "too_many": 425,
+      "top_with_gold_count": {
+        "description_rate": 0.8046340867347525,
+        "records": 66951
+      }
+    },
+    "a2": {
+      "correct_count_available": {
+        "description_rate": 0.9786856487829914,
+        "records": 75006
+      },
+      "exact": 66690,
+      "exact_in_pool": {
+        "description_rate": 0.8740157632258801,
+        "records": 69312
+      },
+      "exact_with_greedy_added": {
+        "description_rate": 0.8740157632258801,
+        "records": 69312
+      },
+      "metrics": {
+        "accuracy": 0.882890277483584,
+        "chapter_block_accuracy": 0.9284711925439526,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7848928997646498,
+        "frequency_1_9_accuracy": 0.5159235668789809,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5983990245681523,
+        "macro_f1_ref": 0.6633291263632232,
+        "micro_f1": 0.9005243921817893,
+        "multi_cod_accuracy": 0.8762121079758889,
+        "novel_code_combination_accuracy": 0.7778695293146161,
+        "sample_f1": 0.8943533179175785,
+        "single_cod_accuracy": 0.8840830719780306,
+        "source_mean_macro_f1_ref": 0.699880618660727
+      },
+      "paired": {
+        "a1": {
+          "changed": 63,
+          "gains": 19,
+          "largest_description_gain": 4,
+          "losses": 18
+        },
+        "a2": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "a3": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "greedy": {
+          "changed": 175,
+          "gains": 52,
+          "largest_description_gain": 7,
+          "losses": 33
+        },
+        "greedy_replay": {
+          "changed": 167,
+          "gains": 55,
+          "largest_description_gain": 7,
+          "losses": 32
+        },
+        "ordinary": {
+          "changed": 4608,
+          "gains": 1900,
+          "largest_description_gain": 448,
+          "losses": 1360
+        },
+        "pair_max": {
+          "changed": 44,
+          "gains": 13,
+          "largest_description_gain": 4,
+          "losses": 14
+        }
+      },
+      "too_few": 537,
+      "too_many": 428,
+      "top_with_gold_count": {
+        "description_rate": 0.8045123878178728,
+        "records": 66944
+      }
+    },
+    "a3": {
+      "correct_count_available": {
+        "description_rate": 0.9998783010831204,
+        "records": 75535
+      },
+      "exact": 66690,
+      "exact_in_pool": {
+        "description_rate": 0.8905878997250932,
+        "records": 69474
+      },
+      "exact_with_greedy_added": {
+        "description_rate": 0.8905878997250932,
+        "records": 69474
+      },
+      "metrics": {
+        "accuracy": 0.882890277483584,
+        "chapter_block_accuracy": 0.9284711925439526,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7848928997646498,
+        "frequency_1_9_accuracy": 0.5159235668789809,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5983990245681523,
+        "macro_f1_ref": 0.6633291263632232,
+        "micro_f1": 0.9005243921817893,
+        "multi_cod_accuracy": 0.8762121079758889,
+        "novel_code_combination_accuracy": 0.7778695293146161,
+        "sample_f1": 0.8943533179175785,
+        "single_cod_accuracy": 0.8840830719780306,
+        "source_mean_macro_f1_ref": 0.699880618660727
+      },
+      "paired": {
+        "a1": {
+          "changed": 63,
+          "gains": 19,
+          "largest_description_gain": 4,
+          "losses": 18
+        },
+        "a2": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "a3": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "greedy": {
+          "changed": 175,
+          "gains": 52,
+          "largest_description_gain": 7,
+          "losses": 33
+        },
+        "greedy_replay": {
+          "changed": 167,
+          "gains": 55,
+          "largest_description_gain": 7,
+          "losses": 32
+        },
+        "ordinary": {
+          "changed": 4608,
+          "gains": 1900,
+          "largest_description_gain": 448,
+          "losses": 1360
+        },
+        "pair_max": {
+          "changed": 44,
+          "gains": 13,
+          "largest_description_gain": 4,
+          "losses": 14
+        }
+      },
+      "too_few": 537,
+      "too_many": 428,
+      "top_with_gold_count": {
+        "description_rate": 0.8134732712239052,
+        "records": 67034
+      }
+    },
+    "greedy": {
+      "exact": 66671,
+      "metrics": {
+        "accuracy": 0.8826387417919932,
+        "chapter_block_accuracy": 0.9281931794111417,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7830674160114551,
+        "frequency_1_9_accuracy": 0.5191082802547771,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5991123401326374,
+        "macro_f1_ref": 0.6637185603344825,
+        "micro_f1": 0.9004143254441229,
+        "multi_cod_accuracy": 0.874028129640954,
+        "novel_code_combination_accuracy": 0.7720891824938068,
+        "sample_f1": 0.8943200319914734,
+        "single_cod_accuracy": 0.8841766917879823,
+        "source_mean_macro_f1_ref": 0.6996600005853477
+      },
+      "paired": {
+        "a1": {
+          "changed": 139,
+          "gains": 24,
+          "largest_description_gain": 4,
+          "losses": 42
+        },
+        "a2": {
+          "changed": 175,
+          "gains": 33,
+          "largest_description_gain": 3,
+          "losses": 52
+        },
+        "a3": {
+          "changed": 175,
+          "gains": 33,
+          "largest_description_gain": 3,
+          "losses": 52
+        },
+        "greedy": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "greedy_replay": {
+          "changed": 33,
+          "gains": 7,
+          "largest_description_gain": 4,
+          "losses": 3
+        },
+        "ordinary": {
+          "changed": 4630,
+          "gains": 1898,
+          "largest_description_gain": 448,
+          "losses": 1377
+        },
+        "pair_max": {
+          "changed": 156,
+          "gains": 29,
+          "largest_description_gain": 4,
+          "losses": 49
+        }
+      },
+      "too_few": 553,
+      "too_many": 427
+    },
+    "greedy_replay": {
+      "correct_count_available": {
+        "description_rate": 0.9413459229003166,
+        "records": 74552
+      },
+      "exact": 66667,
+      "exact_in_pool": {
+        "description_rate": 0.7828240181776959,
+        "records": 66667
+      },
+      "exact_with_greedy_added": {
+        "description_rate": 0.7833108138452145,
+        "records": 66674
+      },
+      "metrics": {
+        "accuracy": 0.882585786909553,
+        "chapter_block_accuracy": 0.9281137470874815,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7828240181776959,
+        "frequency_1_9_accuracy": 0.5191082802547771,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5983173950002909,
+        "macro_f1_ref": 0.6640401363131159,
+        "micro_f1": 0.9003553063239985,
+        "multi_cod_accuracy": 0.8735913339739669,
+        "novel_code_combination_accuracy": 0.7712634186622626,
+        "sample_f1": 0.894299511974528,
+        "single_cod_accuracy": 0.8841922950896409,
+        "source_mean_macro_f1_ref": 0.6991435242798647
+      },
+      "paired": {
+        "a1": {
+          "changed": 121,
+          "gains": 19,
+          "largest_description_gain": 3,
+          "losses": 41
+        },
+        "a2": {
+          "changed": 167,
+          "gains": 32,
+          "largest_description_gain": 3,
+          "losses": 55
+        },
+        "a3": {
+          "changed": 167,
+          "gains": 32,
+          "largest_description_gain": 3,
+          "losses": 55
+        },
+        "greedy": {
+          "changed": 33,
+          "gains": 3,
+          "largest_description_gain": 2,
+          "losses": 7
+        },
+        "greedy_replay": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "changed": 4630,
+          "gains": 1894,
+          "largest_description_gain": 448,
+          "losses": 1377
+        },
+        "pair_max": {
+          "changed": 138,
+          "gains": 24,
+          "largest_description_gain": 3,
+          "losses": 48
+        }
+      },
+      "too_few": 557,
+      "too_many": 427,
+      "top_with_gold_count": {
+        "description_rate": 0.7828240181776959,
+        "records": 66667
+      }
+    },
+    "ordinary": {
+      "exact": 66150,
+      "metrics": {
+        "accuracy": 0.8757413683541623,
+        "chapter_block_accuracy": 0.9183568099978818,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7859256630041347,
+        "frequency_1_9_accuracy": 0.5398089171974523,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5977336378865484,
+        "macro_f1_ref": 0.6645933281257003,
+        "micro_f1": 0.8921771827891226,
+        "multi_cod_accuracy": 0.8752511575085176,
+        "novel_code_combination_accuracy": 0.7700247729149463,
+        "sample_f1": 0.8871364079946743,
+        "single_cod_accuracy": 0.8758289254006147,
+        "source_mean_macro_f1_ref": 0.7010273156592568
+      },
+      "paired": {
+        "a1": {
+          "changed": 4610,
+          "gains": 1361,
+          "largest_description_gain": 785,
+          "losses": 1900
+        },
+        "a2": {
+          "changed": 4608,
+          "gains": 1360,
+          "largest_description_gain": 785,
+          "losses": 1900
+        },
+        "a3": {
+          "changed": 4608,
+          "gains": 1360,
+          "largest_description_gain": 785,
+          "losses": 1900
+        },
+        "greedy": {
+          "changed": 4630,
+          "gains": 1377,
+          "largest_description_gain": 785,
+          "losses": 1898
+        },
+        "greedy_replay": {
+          "changed": 4630,
+          "gains": 1377,
+          "largest_description_gain": 785,
+          "losses": 1894
+        },
+        "ordinary": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        },
+        "pair_max": {
+          "changed": 4606,
+          "gains": 1358,
+          "largest_description_gain": 785,
+          "losses": 1899
+        }
+      },
+      "too_few": 592,
+      "too_many": 860
+    },
+    "pair_max": {
+      "correct_count_available": {
+        "description_rate": 0.9786856487829914,
+        "records": 75006
+      },
+      "exact": 66691,
+      "exact_in_pool": {
+        "description_rate": 0.8740157632258801,
+        "records": 69312
+      },
+      "exact_with_greedy_added": {
+        "description_rate": 0.8740157632258801,
+        "records": 69312
+      },
+      "metrics": {
+        "accuracy": 0.882903516204194,
+        "chapter_block_accuracy": 0.9283520440584622,
+        "description_count": 8217.0,
+        "description_exact_match": 0.7846495019308904,
+        "frequency_1_9_accuracy": 0.517515923566879,
+        "invalid_prediction_count": 0.0,
+        "macro_f1": 0.5975459819622785,
+        "macro_f1_ref": 0.6627837549427549,
+        "micro_f1": 0.9005488175167567,
+        "multi_cod_accuracy": 0.8760373897090941,
+        "novel_code_combination_accuracy": 0.7778695293146161,
+        "sample_f1": 0.8943661153475017,
+        "single_cod_accuracy": 0.8841298818830065,
+        "source_mean_macro_f1_ref": 0.6997472893914096
+      },
+      "paired": {
+        "a1": {
+          "changed": 21,
+          "gains": 7,
+          "largest_description_gain": 1,
+          "losses": 5
+        },
+        "a2": {
+          "changed": 44,
+          "gains": 14,
+          "largest_description_gain": 3,
+          "losses": 13
+        },
+        "a3": {
+          "changed": 44,
+          "gains": 14,
+          "largest_description_gain": 3,
+          "losses": 13
+        },
+        "greedy": {
+          "changed": 156,
+          "gains": 49,
+          "largest_description_gain": 7,
+          "losses": 29
+        },
+        "greedy_replay": {
+          "changed": 138,
+          "gains": 48,
+          "largest_description_gain": 7,
+          "losses": 24
+        },
+        "ordinary": {
+          "changed": 4606,
+          "gains": 1899,
+          "largest_description_gain": 448,
+          "losses": 1358
+        },
+        "pair_max": {
+          "changed": 0,
+          "gains": 0,
+          "largest_description_gain": 0,
+          "losses": 0
+        }
+      },
+      "too_few": 546,
+      "too_many": 430,
+      "top_with_gold_count": {
+        "description_rate": 0.8043906889009932,
+        "records": 66949
+      }
+    }
+  },
+  "evidence": {
+    "batch_size": 64,
+    "budget": 43,
+    "checkpoint_sha256": "8918e14b116b0baf7f9a193ab68b106eaa92271af1be4cbc5515c1670b5e90fa",
+    "codec": "a9d0f1583d92e64ab794c43c057450e5cbcf4f021b92a056c68303b3d5682184",
+    "device": "NVIDIA H100 PCIe",
+    "greedy": {
+      "prediction_sha256": "1182d63b2f10c4a0324261fcb7cd37bdf772cc90d47e0d5ad7997918e0aeb325",
+      "selected_sha256": "1ba8f44bd0e79e64ff7316885ad2c3a3cf8a8b18536551169fa870c382007830",
+      "step": 745216
+    },
+    "length_penalty": 0.0,
+    "ordinary": {
+      "prediction_sha256": "0b9d3159e9ce0b141a09f022fd05f50ec49b9718c55e669b54984ac3120495ae",
+      "selected_sha256": "8e866b97fafae396402e21c5e69710b932bdf957841b2f3cd57abc9c8e084e18",
+      "step": 808832
+    },
+    "precision": "bf16 autocast",
+    "search_seconds": 217.19,
+    "torch": "2.12.1+cu130",
+    "transformers": "5.13.0",
+    "unique_inputs": 8378,
+    "val_manifest": {
+      "digest": "545a6160134898e3519d8e32c4088f0148bd973d211abd2420ee840bb2ceb3e1",
+      "rows": 75536
+    },
+    "width": 4
+  }
+}
