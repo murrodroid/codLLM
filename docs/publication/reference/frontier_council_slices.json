@@ -1,0 +1,306 @@
+{
+  "all": {
+    "augmented": {
+      "caught": 2349,
+      "descriptions": 240,
+      "expected_caught": 1798.5324818321956,
+      "expected_reviewed": 6207,
+      "reviewed": 6207
+    },
+    "descriptions": 2465,
+    "error_descriptions": 522,
+    "errors": 4519,
+    "exclusive_augmented": 733,
+    "exclusive_primary": 577,
+    "largest_error_group": 4587,
+    "largest_errors": 3319,
+    "largest_unanimous_errors": 3319,
+    "n": 31031,
+    "primary": {
+      "caught": 2193,
+      "descriptions": 410,
+      "expected_caught": 1843.1752917859503,
+      "expected_reviewed": 6207,
+      "reviewed": 6207
+    },
+    "top5_errors": 3769,
+    "unanimous": 29811,
+    "unanimous_errors": 3689
+  },
+  "disagreement": {
+    "augmented": {
+      "caught": 140,
+      "descriptions": 100,
+      "expected_caught": 140,
+      "expected_reviewed": 297,
+      "reviewed": 297
+    },
+    "descriptions": 452,
+    "error_descriptions": 315,
+    "errors": 830,
+    "exclusive_augmented": 0,
+    "exclusive_primary": 577,
+    "largest_error_group": 355,
+    "largest_errors": 355,
+    "largest_unanimous_errors": 0,
+    "n": 1220,
+    "primary": {
+      "caught": 717,
+      "descriptions": 270,
+      "expected_caught": 717,
+      "expected_reviewed": 1030,
+      "reviewed": 1030
+    },
+    "top5_errors": 434,
+    "unanimous": 0,
+    "unanimous_errors": 0
+  },
+  "fit": {
+    "descriptions": 468,
+    "error_descriptions": 96,
+    "errors": 11210,
+    "largest_error_group": 10855,
+    "largest_errors": 10853,
+    "largest_unanimous_errors": 10853,
+    "n": 15275,
+    "top5_errors": 11068,
+    "unanimous": 15122,
+    "unanimous_errors": 11102
+  },
+  "largest_error_group": {
+    "augmented": {
+      "caught": 2011,
+      "descriptions": 1,
+      "expected_caught": 1460.5324818321956,
+      "expected_reviewed": 2011,
+      "reviewed": 2011
+    },
+    "descriptions": 1,
+    "error_descriptions": 1,
+    "errors": 3319,
+    "exclusive_augmented": 733,
+    "exclusive_primary": 0,
+    "largest_error_group": 4587,
+    "largest_errors": 3319,
+    "largest_unanimous_errors": 3319,
+    "n": 4587,
+    "primary": {
+      "caught": 1278,
+      "descriptions": 1,
+      "expected_caught": 928.1752917859504,
+      "expected_reviewed": 1278,
+      "reviewed": 1278
+    },
+    "top5_errors": 3319,
+    "unanimous": 4587,
+    "unanimous_errors": 3319
+  },
+  "low_primary_support": {
+    "augmented": {
+      "caught": 44,
+      "descriptions": 44,
+      "expected_caught": 44,
+      "expected_reviewed": 48,
+      "reviewed": 48
+    },
+    "descriptions": 216,
+    "error_descriptions": 174,
+    "errors": 623,
+    "exclusive_augmented": 0,
+    "exclusive_primary": 511,
+    "largest_error_group": 355,
+    "largest_errors": 355,
+    "largest_unanimous_errors": 0,
+    "n": 668,
+    "primary": {
+      "caught": 555,
+      "descriptions": 159,
+      "expected_caught": 555,
+      "expected_reviewed": 588,
+      "reviewed": 588
+    },
+    "top5_errors": 428,
+    "unanimous": 0,
+    "unanimous_errors": 0
+  },
+  "multi_code": {
+    "augmented": {
+      "caught": 181,
+      "descriptions": 134,
+      "expected_caught": 181,
+      "expected_reviewed": 1112,
+      "reviewed": 1112
+    },
+    "descriptions": 1662,
+    "error_descriptions": 301,
+    "errors": 441,
+    "exclusive_augmented": 0,
+    "exclusive_primary": 120,
+    "largest_error_group": 45,
+    "largest_errors": 45,
+    "largest_unanimous_errors": 0,
+    "n": 3498,
+    "primary": {
+      "caught": 301,
+      "descriptions": 242,
+      "expected_caught": 301,
+      "expected_reviewed": 1285,
+      "reviewed": 1285
+    },
+    "top5_errors": 85,
+    "unanimous": 3072,
+    "unanimous_errors": 150
+  },
+  "other": {
+    "augmented": {
+      "caught": 338,
+      "descriptions": 239,
+      "expected_caught": 338,
+      "expected_reviewed": 4196,
+      "reviewed": 4196
+    },
+    "descriptions": 2464,
+    "error_descriptions": 521,
+    "errors": 1200,
+    "exclusive_augmented": 0,
+    "exclusive_primary": 577,
+    "largest_error_group": 355,
+    "largest_errors": 355,
+    "largest_unanimous_errors": 0,
+    "n": 26444,
+    "primary": {
+      "caught": 915,
+      "descriptions": 409,
+      "expected_caught": 915,
+      "expected_reviewed": 4929,
+      "reviewed": 4929
+    },
+    "top5_errors": 464,
+    "unanimous": 25224,
+    "unanimous_errors": 370
+  },
+  "sigmoid": {
+    "descriptions": 467,
+    "error_descriptions": 107,
+    "errors": 407,
+    "largest_error_group": 133,
+    "largest_errors": 133,
+    "largest_unanimous_errors": 133,
+    "n": 2347,
+    "top5_errors": 285,
+    "unanimous": 2052,
+    "unanimous_errors": 181
+  },
+  "single_code": {
+    "augmented": {
+      "caught": 2168,
+      "descriptions": 106,
+      "expected_caught": 1617.5324818321956,
+      "expected_reviewed": 5095,
+      "reviewed": 5095
+    },
+    "descriptions": 803,
+    "error_descriptions": 221,
+    "errors": 4078,
+    "exclusive_augmented": 733,
+    "exclusive_primary": 457,
+    "largest_error_group": 4587,
+    "largest_errors": 3319,
+    "largest_unanimous_errors": 3319,
+    "n": 27533,
+    "primary": {
+      "caught": 1892,
+      "descriptions": 168,
+      "expected_caught": 1542.1752917859503,
+      "expected_reviewed": 4922,
+      "reviewed": 4922
+    },
+    "top5_errors": 3738,
+    "unanimous": 26739,
+    "unanimous_errors": 3539
+  },
+  "single_code_singleton": {
+    "augmented": {
+      "caught": 89,
+      "descriptions": 89,
+      "expected_caught": 89,
+      "expected_reviewed": 172,
+      "reviewed": 172
+    },
+    "descriptions": 515,
+    "error_descriptions": 178,
+    "errors": 178,
+    "exclusive_augmented": 0,
+    "exclusive_primary": 49,
+    "largest_error_group": 1,
+    "largest_errors": 1,
+    "largest_unanimous_errors": 0,
+    "n": 515,
+    "primary": {
+      "caught": 138,
+      "descriptions": 138,
+      "expected_caught": 138,
+      "expected_reviewed": 235,
+      "reviewed": 235
+    },
+    "top5_errors": 5,
+    "unanimous": 385,
+    "unanimous_errors": 77
+  },
+  "singleton": {
+    "augmented": {
+      "caught": 207,
+      "descriptions": 207,
+      "expected_caught": 207,
+      "expected_reviewed": 886,
+      "reviewed": 886
+    },
+    "descriptions": 1875,
+    "error_descriptions": 444,
+    "errors": 444,
+    "exclusive_augmented": 0,
+    "exclusive_primary": 151,
+    "largest_error_group": 1,
+    "largest_errors": 1,
+    "largest_unanimous_errors": 0,
+    "n": 1875,
+    "primary": {
+      "caught": 358,
+      "descriptions": 358,
+      "expected_caught": 358,
+      "expected_reviewed": 1095,
+      "reviewed": 1095
+    },
+    "top5_errors": 5,
+    "unanimous": 1483,
+    "unanimous_errors": 165
+  },
+  "unanimous": {
+    "augmented": {
+      "caught": 2209,
+      "descriptions": 140,
+      "expected_caught": 1658.5324818321956,
+      "expected_reviewed": 5910,
+      "reviewed": 5910
+    },
+    "descriptions": 2016,
+    "error_descriptions": 207,
+    "errors": 3689,
+    "exclusive_augmented": 733,
+    "exclusive_primary": 0,
+    "largest_error_group": 4587,
+    "largest_errors": 3319,
+    "largest_unanimous_errors": 3319,
+    "n": 29811,
+    "primary": {
+      "caught": 1476,
+      "descriptions": 140,
+      "expected_caught": 1126.1752917859503,
+      "expected_reviewed": 5177,
+      "reviewed": 5177
+    },
+    "top5_errors": 3395,
+    "unanimous": 29811,
+    "unanimous_errors": 3689
+  }
+}
