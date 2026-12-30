@@ -7,8 +7,30 @@ from threadpoolctl import threadpool_limits
 
 from codllm.config import Config
 from experiments.frontier_rerank import crossfit, fold_ids
-from experiments.frontier_round import aligned, fit_direct
+from experiments.frontier_archive_sensitivity import token
+from experiments.frontier_round import aligned, filtered_test, fit_direct
 from experiments.frontier_round_methods import blends, evaluate, group_queues, in_pool, paired_rank, sensitivity
+
+
+def test_filtered_test_replays_before_exclusion() -> None:
+    """Dropping the two lowest confidence rows must change the budget and the review boundary."""
+    keys = pd.Series(["clean"] * 19 + ["disputed"] * 2)
+    index = dict(salt="test", active=[token("test", "disputed")], csv_sha256="fixture")
+    scores = {"C1b": -np.arange(21)}
+    errors = np.arange(21) >= 18
+    expected = {
+        "5": dict(tp=2, fp=0, tn=18, fn=1),
+        "10": dict(tp=3, fp=0, tn=18, fn=0),
+        "20": dict(tp=3, fp=2, tn=16, fn=0),
+    }
+    saved = {"ordinary": {"C1b": {"row": expected}}}
+    result = filtered_test(index, keys, scores, errors, np.ones(21, dtype=bool), saved)["undisputed"]
+    assert result["rows"] == 19 and result["errors"] == 1
+    assert result["methods"]["C1b"]["5"]["reviewed"] == 1
+    assert result["corrected_accuracy"]["C1b"][5] == 1
+    expected["10"]["tp"] = 2
+    with pytest.raises(ValueError, match="Unfiltered replay changed"):
+        filtered_test(index, keys, scores, errors, np.ones(21, dtype=bool), saved)
 
 
 def test_sensitivity_rebuilds_after_omission() -> None:

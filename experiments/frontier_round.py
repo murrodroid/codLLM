@@ -125,7 +125,25 @@ def verify_replay(report: dict, b2: dict) -> dict:
     return differences
 
 
-def run(root: Path, older: Path, validation: Path, test_dir: Path) -> dict:
+def filtered_test(
+    index: dict, keys: pd.Series, scores: dict[str, np.ndarray], errors: np.ndarray, single: np.ndarray, saved: dict,
+) -> dict:
+    """Verify all unfiltered record queues before applying the holdout exclusion and review rules."""
+    from experiments.frontier_archive_review import breakdown, undisputed_review
+
+    controls = breakdown(scores, errors, {})
+    for name, budgets in controls.items():
+        for pct, current in budgets.items():
+            previous = saved["ordinary"][name]["row"][pct]
+            if any(current[key] != previous[key] for key in ("tp", "fp", "tn", "fn")):
+                raise ValueError(f"Unfiltered replay changed for {name} at {pct}%.")
+    return dict(
+        rows=len(keys), errors=int(errors.sum()), methods=controls,
+        undisputed=undisputed_review(index, keys, scores, errors, dict(single=single, multi=~single)),
+    )
+
+
+def run(root: Path, older: Path, validation: Path, test_dir: Path, exclude_disputes: Path | None = None) -> dict:
     """Fit on validation only. Reveal test outcomes after all score vectors are frozen."""
     cfg, val, test, x, xt, scores, source, digest = ordinary(root, older)
     dev, external = (json.loads((d / "scored.json").read_text()) for d in (validation, test_dir))
@@ -146,6 +164,19 @@ def run(root: Path, older: Path, validation: Path, test_dir: Path) -> dict:
     weights = (1 / val.cod_key.map(val.cod_key.value_counts())).to_numpy()
     folds = fold_ids(linked_groups(val, by_cod=True))
     extra, target = np.c_[x, hv], np.c_[xt, ht]
+    if exclude_disputes:
+        scores["C1b"] = direct(x, y, weights, xt)
+        scores["C1d"] = direct(extra, y, weights, target)
+        _, confidence = crossfit(vr, vi, labels, weights, folds, expand=False, external=tr)
+        scores["B2"] = confidence[ti]
+        saved = json.loads((REFERENCE / "frontier_round.json").read_text())
+        report = filtered_test(
+            json.loads(exclude_disputes.read_text()), test.cod_key, scores, ~exact_set_targets(test, cfg),
+            np.array([len(s) == 1 for s in sets(test.label, cfg)]), saved,
+        )
+        report["evidence"] = dict(older=source, scoring=SCORING, ordinary=digest, hierarchy=EQUAL_WEIGHTS)
+        report["generation"] = {k: external["evidence"][k] for k in saved["generation"]}
+        return report
     oof = {}
     for name in ("C1a", "C1b", "C1c", "C1d"):
         train, predict = (x, xt) if name in ("C1a", "C1b") else (extra, target)
@@ -207,11 +238,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("checkpoints", "older", "validation", "test", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--exclude-disputes", type=Path, help="Compare the nine archive queues on remaining test rows.")
     args = parser.parse_args()
     args.output.mkdir(mode=0o700, exist_ok=False)
-    report = run(args.checkpoints, args.older, args.validation, args.test)
+    report = run(args.checkpoints, args.older, args.validation, args.test, args.exclude_disputes)
     write_json(args.output / "summary.json", report)
-    print("Completed. Replay differences", report["replay_delta"], flush=True)
+    if args.exclude_disputes:
+        print("Unfiltered control counts verified. Retained rows", report["undisputed"]["rows"], flush=True)
+    else:
+        print("Completed. Replay differences", report["replay_delta"], flush=True)
 
 
 if __name__ == "__main__":

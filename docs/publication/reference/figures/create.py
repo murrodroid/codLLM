@@ -1,5 +1,6 @@
 """Regenerate publication figure examples from the reviewed aggregate ledgers."""
 
+import csv
 import json
 import re
 import tomllib
@@ -1268,6 +1269,266 @@ def frontier_council_split(config: Config) -> None:
     plt.close(fig)
 
 
+def save_frontier_figure(fig: plt.Figure, output: Path, dpi: int) -> None:
+    """Write the plot and normalize trailing spaces in Matplotlib's multiline SVG paths."""
+    fig.savefig(output.with_suffix(".png"), dpi=dpi)
+    svg = output.with_suffix(".svg")
+    fig.savefig(svg, dpi=dpi, metadata={"Date": None})
+    svg.write_text(re.sub(r"[ \t]+$", "", svg.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    plt.close(fig)
+
+
+def frontier_disputes(config: Config) -> None:
+    """Show which ordinary errors the original C1b queue captured before adjudication."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 5.7), sharey=True)
+    fig.subplots_adjust(left=.093, bottom=.255, top=.68, right=.984, wspace=.13)
+    ink, muted = "#17334A", "#506778"
+    fig.text(.028, .91, "C1b misses most errors on disputed descriptions", color=ink, size=17, weight="bold")
+    fig.text(.028, .85, "Each bar shows the percentage of ordinary Frontier errors caught within that group.",
+             color=muted, size=11)
+    axes[0].set_ylabel("Errors caught within each group (%)", color=ink, labelpad=10)
+    fig.text(.54, .125, "Share of all city records sent to review (%)", ha="center", color=ink, size=11)
+    for ax, city in zip(axes, ("Copenhagen", "Amsterdam"), strict=True):
+        data = json.loads((config.output.parent / f"frontier_{city.lower()}_lookup.json").read_text())
+        budgets = [5, 10, 20]
+        queues = [data["c1b"][str(p)] for p in budgets]
+        disputed = np.array([q["original_disputed_tp"] for q in queues])
+        other = np.array([q["original_tp"] for q in queues]) - disputed
+        split = data["disputed_errors"]
+        ax.set_title(f"{city}  ·  {data['rows']:,} records", loc="left", color=ink, weight="bold", pad=26)
+        ax.text(0, 1.035, f"{split:,} errors on disputed descriptions  ·  {data['errors'] - split:,} other errors",
+                transform=ax.transAxes, fontsize=9, color=muted)
+        ax.set_ylim(0, 85)
+        ax.set_yticks(range(0, 81, 20), [f"{p}%" for p in range(0, 81, 20)])
+        ax.set_xticks(range(3), [f"{p}%\n{q['reviewed']:,} records" for p, q in zip(budgets, queues, strict=True)])
+        ax.tick_params(length=0, pad=8, colors=muted)
+        ax.spines[:].set_visible(False)
+        ax.grid(axis="y", color="#E2E9ED")
+        ax.set_axisbelow(True)
+        for offset, counts, total, color, label in (
+            (-.18, disputed, split, "#B84414", "Disputed descriptions"),
+            (.18, other, data["errors"] - split, "#086F75", "Other descriptions"),
+        ):
+            values = 100 * counts / total
+            bars = ax.bar(np.arange(3) + offset, values, width=.33, color=color, label=label)
+            labels = ["<0.1%" if 0 < v < .05 else f"{v:.1f}%" for v in values]
+            ax.bar_label(bars, labels=labels, padding=4, color=color, weight="bold", fontsize=9)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .012),
+               ncol=2, frameon=False, labelcolor=ink)
+    save_frontier_figure(fig, config.output / "frontier_disputes", config.dpi)
+
+
+def frontier_archive_review(config: Config, *, final: bool = False, undisputed: bool = False) -> None:
+    """Compare the nine rankings at matched record budgets on both archive holdouts."""
+    if undisputed and not final:
+        raise ValueError("The dispute exclusion is defined for the final checkpoints.")
+    stage = "final" if final else "interim"
+    steps = (571235, 389300) if final else (84182, 85875)
+    filename = "frontier_archive_review_final" if final else "frontier_archive_review"
+    if undisputed:
+        stage = "undisputed"
+        filename = "frontier_archive_review_undisputed"
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 6.1))
+    fig.subplots_adjust(left=.195, bottom=.16, top=.69, right=.985, wspace=.12)
+    ink, muted = "#17334A", "#506778"
+    if undisputed:
+        title = "Error capture after excluding disputed descriptions"
+        subtitle = "Each cell shows the share of remaining ordinary Frontier errors caught in that city."
+        note = "Budgets use the remaining records only. The outline marks the highest error capture in each column."
+        xlabel = "Share of remaining city records sent to review (%)"
+    else:
+        title = "Which queue finds the most errors?"
+        subtitle = "Cells show the percentage of all ordinary Frontier errors caught in that city."
+        note = f"The outline marks the highest capture at each review budget. Hierarchy results are {stage}."
+        xlabel = "Share of all city records sent to review (%)"
+    fig.text(.025, .92, title, color=ink, size=17, weight="bold")
+    fig.text(.025, .86, subtitle, color=muted, size=11)
+    fig.text(.025, .815, note, color=muted, size=10)
+    names = {
+        "C1b": "C1b", "C1d": "C1d", "B2": "B2", "decoder": "Older decoder", "history": "Older history",
+        "combined": "Decoder + history", "boosted": "Older boosted", "entropy": "Scaled entropy",
+        "legacy_entropy": "Legacy entropy",
+    }
+    for ax, city, step in zip(axes, ("Copenhagen", "Amsterdam"), steps, strict=True):
+        data = json.loads((config.output.parent / f"frontier_{city.lower()}_{stage}_{step}.json").read_text())
+        if data["city"] != city.lower() or ("selected" in data["hierarchy"]) != final:
+            raise ValueError(f"Unexpected {stage} hierarchy report for {city}.")
+        if undisputed:
+            data = data["undisputed"]
+        budgets = ["5", "10", "20"]
+        counts = np.array([[data["methods"][name][p]["tp"] for p in budgets] for name in names])
+        rates = counts * 100 / data["errors"]
+        ax.set_title(f"{city}  ·  {data['errors']:,} errors in {data['rows']:,} records", loc="left",
+                     size=11, weight="bold", color=ink, pad=10)
+        ax.imshow(rates, vmin=0, vmax=85 if undisputed else 65, cmap="Blues", aspect="auto")
+        for (row, col), value in np.ndenumerate(rates):
+            best = counts[row, col] == counts[:, col].max()
+            color = "white" if value >= (50 if undisputed else 34) else ink
+            ax.text(col, row, f"{value:.2f}%", ha="center", va="center", color=color, weight="bold" if best else "normal")
+            if best:
+                ax.add_patch(Rectangle((col-.48, row-.45), .96, .90, fill=False, lw=2, edgecolor="#CE4D00"))
+        ax.axhline(2.5, color="white", lw=3)
+        ax.tick_params(length=0, pad=7, colors=ink)
+        ax.set_yticks(range(len(names)), list(names.values()) if ax is axes[0] else [""] * len(names))
+        ax.set_xticks(range(3), [f"{p}%\n{data['methods']['C1b'][p]['reviewed']:,} records" for p in budgets], size=9)
+        ax.spines[:].set_visible(False)
+    fig.text(.59, .035, xlabel, ha="center", color=ink, size=11)
+    save_frontier_figure(fig, config.output / filename, config.dpi)
+
+
+def frontier_corrected_accuracy(config: Config) -> None:
+    """Plot whole-population exact match after correcting every error in each review queue."""
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8.3), height_ratios=(1.65, 1))
+    fig.subplots_adjust(left=.095, bottom=.125, top=.765, right=.97, hspace=.45, wspace=.18)
+    ink, muted = "#17334A", "#506778"
+    teal, orange, band = "#00685E", "#BB4D12", "#CDD9E5"
+    fig.text(.028, .938, "How accurate is the output after manual review?", size=18, color=ink, weight="bold")
+    fig.text(.028, .895, "Disputed descriptions are excluded. Reviewers fix every error they see and leave correct "
+             "answers unchanged.", color=muted, size=11)
+    fig.legend(
+        [Line2D([], [], color=teal, lw=2.7), Line2D([], [], color=orange, lw=2.2, ls="--"),
+         Rectangle((0, 0), 1, 1, color=band)],
+        ["C1d", "C1b", "Range of six older estimators at each budget"],
+        loc="center left", bbox_to_anchor=(.018, .85), ncol=3, frameon=False, labelcolor=ink,
+    )
+    older = ["decoder", "history", "combined", "boosted", "entropy", "legacy_entropy"]
+    output = "frontier_corrected_undisputed"
+    rows_out = []
+    for column, (city, step) in enumerate((("Copenhagen", 571235), ("Amsterdam", 389300))):
+        source = config.output.parent / f"frontier_{city.lower()}_undisputed_{step}.json"
+        data = json.loads(source.read_text())["undisputed"]
+        curves = {k: np.array(v) * 100 for k, v in data["corrected_accuracy"].items()}
+        x = np.arange(101)
+        old = np.stack([curves[k] for k in older])
+        for key, series in curves.items():
+            if len(series) != 101 or np.any(np.diff(series) < 0) or series[-1] != 100:
+                raise ValueError(f"Invalid correction curve for {city} {key}.")
+            for pct, value in enumerate(series):
+                reviewed = (data["rows"] * pct + 99) // 100
+                wrong = round((100 - value) * data["rows"] / 100)
+                rows_out.append((city, key, pct, data["rows"], reviewed, data["errors"], wrong, f"{value:.6f}"))
+        ax = axes[0, column]
+        ax.set_title(f"{city}  ·  {data['rows']:,} records", loc="left", size=12, weight="bold", color=ink, pad=12)
+        for row, limit in enumerate((20, 100)):
+            ax = axes[row, column]
+            ax.set_axisbelow(True)
+            ax.grid(axis="y", color="#E2E9ED")
+            ax.spines[:].set_visible(False)
+            span = slice(0, limit + 1)
+            ax.fill_between(x[span], old.min(axis=0)[span], old.max(axis=0)[span], color=band, lw=0)
+            ax.plot(x[span], curves["C1b"][span], color=orange, lw=2.2, ls="--", zorder=4)
+            ax.plot(x[span], curves["C1d"][span], color=teal, lw=2.6, zorder=3)
+            ax.set_xlim(-limit * .02, limit * 1.02)
+            ax.set_ylim((60, 98) if row == 0 else (60, 102))
+            ticks = np.arange(0, limit + 1, 5 if row == 0 else 20)
+            ax.set_xticks(ticks, [f"{i}%" for i in ticks])
+            ticks = np.arange(60, 99 if row == 0 else 101, 5 if row == 0 else 10)
+            ax.set_yticks(ticks, [f"{i}%" for i in ticks])
+            ax.tick_params(length=0, pad=5, colors=muted)
+            if column == 0:
+                ax.set_ylabel("Overall exact-match accuracy (%)", color=ink, labelpad=10)
+            if row == 0:
+                for pct in (0, 5, 10, 20):
+                    value = curves["C1d"][pct]
+                    ax.scatter(pct, value, s=35, color=teal, zorder=5, edgecolors="white")
+                    align = "left" if pct == 0 else "right" if pct == 20 else "center"
+                    ax.annotate(
+                        f"{value:.2f}%", (pct, value), xytext=(0, 17 if pct == 0 else 10),
+                        textcoords="offset points", ha=align, color=teal, weight="bold", size=9,
+                    )
+            else:
+                ax.set_title("Full review range", loc="left", color=ink, size=10, pad=8)
+    fig.text(.53, .052, "Share of remaining city records reviewed (%)", ha="center", color=ink, size=12)
+    fig.text(.53, .014, "Labels show C1d accuracy across reviewed and unreviewed records combined.",
+             ha="center", color=muted, size=10)
+    with (config.output / f"{output}.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["city", "queue", "review_pct", "rows", "reviewed", "initial_errors", "remaining_errors",
+                         "overall_accuracy_pct"])
+        writer.writerows(rows_out)
+    save_frontier_figure(fig, config.output / output, config.dpi)
+
+
+def frontier_filtered_comparison(config: Config) -> None:
+    """Compare corrected accuracy and review precision under the same exclusion across three populations."""
+    sources = {
+        "Frontier internal test": "test_undisputed",
+        "Copenhagen holdout": "copenhagen_undisputed_571235",
+        "Amsterdam holdout": "amsterdam_undisputed_389300",
+    }
+    ink, muted = "#17334A", "#506778"
+    styles = {
+        "C1d": ("C1d", "#00685E", "-"),
+        "C1b": ("C1b", "#5A53A4", ":"),
+        "legacy_entropy": ("Original token entropy", "#B74913", "--"),
+    }
+    fig, grid = plt.subplots(2, 3, figsize=(13.2, 7))
+    fig.subplots_adjust(left=.085, right=.97, top=.75, bottom=.14, wspace=.23, hspace=.31)
+    fig.text(.028, .925, "Frontier accuracy after manual review", fontsize=18, color=ink, weight="bold")
+    fig.text(.028, .872, "Disputed descriptions are excluded. Reviewers fix every error they see. "
+             "Labels show C1d at selected budgets.", color=muted, fontsize=11)
+    fig.legend([Line2D([], [], color=c, ls=ls, lw=2.5) for _, c, ls in styles.values()],
+               [label for label, _, _ in styles.values()], loc="upper right", bbox_to_anchor=(.98, .976),
+               ncol=3, frameon=False, labelcolor=ink)
+    records = []
+    digests = set()
+    for col, (title, suffix) in enumerate(sources.items()):
+        data = json.loads((config.output.parent / f"frontier_{suffix}.json").read_text())["undisputed"]
+        digests.add(data["csv_sha256"])
+        n = data["rows"]
+        upper, lower = grid[:, col]
+        upper.set_title(f"{title}  ·  {n:,} rows", fontsize=11, loc="left", weight="bold", color=ink, pad=12)
+        pct = np.arange(101)
+        reviewed = (n * pct + 99) // 100
+        for key, curve in data["corrected_accuracy"].items():
+            accuracy = np.array(curve) * 100
+            caught = data["errors"] - np.rint(n * (1 - accuracy / 100)).astype(int)
+            precision = np.r_[np.nan, 100 * caught[1:] / reviewed[1:]]
+            if caught[0] or caught[-1] != data["errors"] or np.any(np.diff(caught) < 0):
+                raise ValueError(f"Invalid correction curve for {title} and {key}.")
+            for p in (5, 10, 20):
+                entry = data["methods"][key][str(p)]
+                if reviewed[p] != entry["reviewed"] or caught[p] != entry["tp"]:
+                    raise ValueError(f"Curve and review counts disagree for {title} and {key}.")
+            for p in pct:
+                records.append((title, key, p, n, reviewed[p], data["errors"], caught[p],
+                                f"{accuracy[p]:.6f}", f"{precision[p]:.6f}" if p else ""))
+            if key not in styles:
+                continue
+            _, color, style = styles[key]
+            for ax, values, start in ((upper, accuracy, 0), (lower, precision, 1)):
+                ax.plot(pct[start:21], values[start:21], color=color, ls=style, lw=2.4, zorder=3 if key == "C1b" else 2)
+                if key == "C1d":
+                    for p in (0, 5, 10, 20) if start == 0 else (5, 10, 20):
+                        ax.scatter(p, values[p], s=30, color=color, edgecolors="white", zorder=5)
+                        ax.annotate(f"{values[p]:.2f}%", (p, values[p]), xytext=(0, 9 if p else 15),
+                                    textcoords="offset points", color=color, size=9, weight="bold",
+                                    ha="left" if p == 0 else "right" if p == 20 else "center")
+        for ax, low, high, step in ((upper, 60, 106, 10), (lower, 0, 115, 25)):
+            ax.set_xlim(-.4, 20.4)
+            ax.set_ylim(low, high)
+            ax.set_xticks(range(0, 21, 5), [f"{i}%" for i in range(0, 21, 5)])
+            ax.set_yticks(range(low, 101, step), [f"{i}%" for i in range(low, 101, step)])
+            ax.set_axisbelow(True)
+            ax.grid(axis="y", color="#E2E9ED")
+            ax.spines[:].set_visible(False)
+            ax.tick_params(length=0, pad=5, colors=muted)
+    if len(digests) != 1:
+        raise ValueError("Disagreement inventories differ.")
+    grid[0, 0].set_ylabel("Overall accuracy (%)", color=ink, labelpad=10)
+    grid[1, 0].set_ylabel("Review precision (%)", color=ink, labelpad=10)
+    fig.text(.52, .065, "Share of remaining records sent for review (%)", ha="center", color=ink, size=12)
+    fig.text(.52, .019, "Top panels show overall exact match after review. Bottom panels show the share of "
+             "reviewed records that needed correction.", ha="center", color=muted, size=10)
+    output = config.output / "frontier_filtered_comparison"
+    with output.with_suffix(".csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["population", "queue", "review_pct", "rows", "reviewed", "initial_errors", "errors_caught",
+                         "overall_accuracy_pct", "review_precision_pct"])
+        writer.writerows(records)
+    save_frontier_figure(fig, output, config.dpi)
+
+
 def main() -> None:
     """Create all examples using local aggregate evidence only."""
     config = Config()
@@ -1275,6 +1536,20 @@ def main() -> None:
         {"font.size": 10, "svg.fonttype": "none", "svg.hashsalt": "codllm-publication"}
     )
     frontier_council_split(config)
+    if all((config.output.parent / f"frontier_{city}_lookup.json").exists() for city in ("copenhagen", "amsterdam")):
+        frontier_disputes(config)
+    if all((config.output.parent / f"frontier_{suffix}.json").exists()
+           for suffix in ("copenhagen_interim_84182", "amsterdam_interim_85875")):
+        frontier_archive_review(config)
+    if all((config.output.parent / f"frontier_{suffix}.json").exists()
+           for suffix in ("copenhagen_final_571235", "amsterdam_final_389300")):
+        frontier_archive_review(config, final=True)
+    if all((config.output.parent / f"frontier_{suffix}.json").exists()
+           for suffix in ("copenhagen_undisputed_571235", "amsterdam_undisputed_389300")):
+        frontier_archive_review(config, final=True, undisputed=True)
+        frontier_corrected_accuracy(config)
+        if (config.output.parent / "frontier_test_undisputed.json").exists():
+            frontier_filtered_comparison(config)
     runs, recipes, scores = load(config)
     data = evidence(config)
     sensitivity = evidence(config, sensitivity=True)
