@@ -1,0 +1,41 @@
+{
+  "c1b": {
+    "10": {
+      "original_disputed_tp": 76,
+      "original_tp": 47218,
+      "remaining_errors": 61175,
+      "residual_tp": 48320,
+      "reviewed": 50186
+    },
+    "20": {
+      "original_disputed_tp": 1285,
+      "original_tp": 83298,
+      "remaining_errors": 27482,
+      "residual_tp": 82013,
+      "reviewed": 100371
+    },
+    "5": {
+      "original_disputed_tp": 1,
+      "original_tp": 24973,
+      "remaining_errors": 84522,
+      "residual_tp": 24973,
+      "reviewed": 25093
+    }
+  },
+  "checkpoint": "79ffae640e6442e8404da407a8438fbbdbea5678264f447c156440457f160035",
+  "city": "copenhagen",
+  "disputed_errors": 70191,
+  "disputed_rows": 97015,
+  "errors": 179686,
+  "familiar_disputed_errors": 69571,
+  "replay_changed": 32,
+  "replay_gained": 0,
+  "replay_lost": 0,
+  "rows": 501855,
+  "selected_sha256": "4f7a3a03b2e8fc97302de7bb830aa5638540d23bde87f13b18d3faa1220156d1",
+  "top_disputed_errors": {
+    "1": 16819,
+    "10": 47981,
+    "5": 34876
+  }
+}

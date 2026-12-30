@@ -1,0 +1,41 @@
+{
+  "c1b": {
+    "10": {
+      "original_disputed_tp": 3616,
+      "original_tp": 51585,
+      "remaining_errors": 111246,
+      "residual_tp": 53107,
+      "reviewed": 57617
+    },
+    "20": {
+      "original_disputed_tp": 6146,
+      "original_tp": 93436,
+      "remaining_errors": 70599,
+      "residual_tp": 93754,
+      "reviewed": 115233
+    },
+    "5": {
+      "original_disputed_tp": 339,
+      "original_tp": 24887,
+      "remaining_errors": 136473,
+      "residual_tp": 27880,
+      "reviewed": 28809
+    }
+  },
+  "checkpoint": "d2af8ac9587e685dfb13f3b62e3d561b86664654c57eac11dff86435982a37d6",
+  "city": "amsterdam",
+  "disputed_errors": 90667,
+  "disputed_rows": 114937,
+  "errors": 255020,
+  "familiar_disputed_errors": 84570,
+  "replay_changed": 538,
+  "replay_gained": 24,
+  "replay_lost": 91,
+  "rows": 576163,
+  "selected_sha256": "7c40ef21effc91df3e8dd6ee9476d4a22e1fd4703da15b4f04c475fe49bb06da",
+  "top_disputed_errors": {
+    "1": 17463,
+    "10": 62693,
+    "5": 51344
+  }
+}

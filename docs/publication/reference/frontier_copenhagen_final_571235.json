@@ -1,0 +1,1183 @@
+{
+  "accuracy": 0.6419563419712865,
+  "checkpoint": "79ffae640e6442e8404da407a8438fbbdbea5678264f447c156440457f160035",
+  "city": "copenhagen",
+  "coding": {
+    "A3": {
+      "correct": 315527,
+      "correct_by_slice": {
+        "multi": 0,
+        "single": 315527,
+        "train": 202217,
+        "unseen": 97650,
+        "validation_only": 15660
+      },
+      "exact_match": 0.6287214434448197,
+      "gained": 1572,
+      "lost": 8214,
+      "macro_f1_ref": 0.5410597696325816,
+      "micro_f1": 0.6267966548549366
+    },
+    "B2": {
+      "correct": 318447,
+      "correct_by_slice": {
+        "multi": 0,
+        "single": 318447,
+        "train": 201193,
+        "unseen": 101595,
+        "validation_only": 15659
+      },
+      "exact_match": 0.6345398571300476,
+      "gained": 1819,
+      "lost": 5541,
+      "macro_f1_ref": 0.5429723804371235,
+      "micro_f1": 0.6335699124959563
+    },
+    "greedy": {
+      "correct": 315495,
+      "correct_by_slice": {
+        "multi": 0,
+        "single": 315495,
+        "train": 202217,
+        "unseen": 97618,
+        "validation_only": 15660
+      },
+      "exact_match": 0.6286576800071734,
+      "gained": 1559,
+      "lost": 8233,
+      "macro_f1_ref": 0.543418971710731,
+      "micro_f1": 0.6267774135508836
+    },
+    "ordinary": {
+      "correct": 322169,
+      "correct_by_slice": {
+        "multi": 0,
+        "single": 322169,
+        "train": 202243,
+        "unseen": 104266,
+        "validation_only": 15660
+      },
+      "exact_match": 0.6419563419712865,
+      "gained": 0,
+      "lost": 0,
+      "macro_f1_ref": 0.5529103143265558,
+      "micro_f1": 0.6404898404591122
+    }
+  },
+  "contract": "20c56b54272d6f920e38f81f654a44f45110d660d35c4254cb5810f963401b22",
+  "descriptions": 2525,
+  "errors": 179686,
+  "hierarchy": {
+    "codec": "a9d0f1583d92e64ab794c43c057450e5cbcf4f021b92a056c68303b3d5682184",
+    "hierarchy_contract": "6b9f0388d6dcc5afc7ccab22812008a1a46ae20d082c6e74d0dfb63602d5809d",
+    "hierarchy_weights": "f5164427a1f581fa0905504ac1fedc485a8034d5caf496d14e5b405ed435244b",
+    "selected": "9a791e6280e4b21c8e6df8a3123eeb65a90dcee22ddaccfe2933ea670d8fc441"
+  },
+  "inputs": 2525,
+  "legacy_temperature": 1.945024013519287,
+  "methods": {
+    "B2": {
+      "10": {
+        "accepted_accuracy": 0.6949159672237856,
+        "accepted_risk": 0.30508403277621443,
+        "accuracy": 0.7088920106405237,
+        "capture": 0.23312333737742508,
+        "caught": 41889,
+        "fn": 137797,
+        "fp": 8297,
+        "missed_vs_c1b": 27091,
+        "precision": 0.834675008966644,
+        "random_tie_caught": 41889.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 41889,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 239,
+            "reviewed": 1341
+          },
+          "unseen": {
+            "caught": 41650,
+            "reviewed": 48845
+          },
+          "validation_only": {
+            "caught": 0,
+            "reviewed": 0
+          }
+        },
+        "tn": 313872,
+        "tp": 41889,
+        "unique_vs_c1b": 21762
+      },
+      "20": {
+        "accepted_accuracy": 0.7542816152075799,
+        "accepted_risk": 0.2457183847924201,
+        "accuracy": 0.7648942423608412,
+        "capture": 0.4509755907527576,
+        "caught": 81034,
+        "fn": 98652,
+        "fp": 19337,
+        "missed_vs_c1b": 3563,
+        "precision": 0.8073447509738869,
+        "random_tie_caught": 81034.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 81034,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 866,
+            "reviewed": 2685
+          },
+          "unseen": {
+            "caught": 80167,
+            "reviewed": 97684
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 2
+          }
+        },
+        "tn": 302832,
+        "tp": 81034,
+        "unique_vs_c1b": 1299
+      },
+      "5": {
+        "accepted_accuracy": 0.66965697769537,
+        "accepted_risk": 0.33034302230463,
+        "accuracy": 0.6803917466200397,
+        "capture": 0.12349877007668933,
+        "caught": 22191,
+        "fn": 157495,
+        "fp": 2902,
+        "missed_vs_c1b": 16213,
+        "precision": 0.8843502171920455,
+        "random_tie_caught": 22191.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 22191,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "unseen": {
+            "caught": 22191,
+            "reviewed": 25093
+          },
+          "validation_only": {
+            "caught": 0,
+            "reviewed": 0
+          }
+        },
+        "tn": 319267,
+        "tp": 22191,
+        "unique_vs_c1b": 13431
+      }
+    },
+    "C1b": {
+      "10": {
+        "accepted_accuracy": 0.7067144302575559,
+        "accepted_risk": 0.29328556974244413,
+        "accuracy": 0.7301292205916051,
+        "capture": 0.2627806284295938,
+        "caught": 47218,
+        "fn": 132468,
+        "fp": 2968,
+        "missed_vs_c1b": 0,
+        "precision": 0.940860000797035,
+        "random_tie_caught": 47218.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 47218,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 75,
+            "reviewed": 1177
+          },
+          "unseen": {
+            "caught": 47142,
+            "reviewed": 49008
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 319201,
+        "tp": 47218,
+        "unique_vs_c1b": 0
+      },
+      "20": {
+        "accepted_accuracy": 0.7599206942244274,
+        "accepted_risk": 0.24007930577557263,
+        "accuracy": 0.7739167687877972,
+        "capture": 0.46357534810725376,
+        "caught": 83298,
+        "fn": 96388,
+        "fp": 17073,
+        "missed_vs_c1b": 0,
+        "precision": 0.8299010670412769,
+        "random_tie_caught": 83298.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 83298,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 1156,
+            "reviewed": 2898
+          },
+          "unseen": {
+            "caught": 82011,
+            "reviewed": 97342
+          },
+          "validation_only": {
+            "caught": 131,
+            "reviewed": 131
+          }
+        },
+        "tn": 305096,
+        "tp": 83298,
+        "unique_vs_c1b": 0
+      },
+      "5": {
+        "accepted_accuracy": 0.6754921742924143,
+        "accepted_risk": 0.32450782570758574,
+        "accuracy": 0.6914786143407956,
+        "capture": 0.13898133410504993,
+        "caught": 24973,
+        "fn": 154713,
+        "fp": 120,
+        "missed_vs_c1b": 0,
+        "precision": 0.9952177898218627,
+        "random_tie_caught": 24973.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 24973,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "unseen": {
+            "caught": 24972,
+            "reviewed": 25092
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 322049,
+        "tp": 24973,
+        "unique_vs_c1b": 0
+      }
+    },
+    "C1d": {
+      "10": {
+        "accepted_accuracy": 0.7101616449213916,
+        "accepted_risk": 0.28983835507860845,
+        "accuracy": 0.7363342001175638,
+        "capture": 0.27144574424273454,
+        "caught": 48775,
+        "fn": 130911,
+        "fp": 1411,
+        "missed_vs_c1b": 4720,
+        "precision": 0.9718845893277009,
+        "random_tie_caught": 48775.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 48775,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "unseen": {
+            "caught": 48774,
+            "reviewed": 50185
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 320758,
+        "tp": 48775,
+        "unique_vs_c1b": 6277
+      },
+      "20": {
+        "accepted_accuracy": 0.7469513106375347,
+        "accepted_risk": 0.2530486893624653,
+        "accuracy": 0.753165755048769,
+        "capture": 0.4345970192446824,
+        "caught": 78091,
+        "fn": 101595,
+        "fp": 22280,
+        "missed_vs_c1b": 6388,
+        "precision": 0.7780235326937064,
+        "random_tie_caught": 78091.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 78091,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 810,
+            "reviewed": 2463
+          },
+          "unseen": {
+            "caught": 77150,
+            "reviewed": 97776
+          },
+          "validation_only": {
+            "caught": 131,
+            "reviewed": 132
+          }
+        },
+        "tn": 299889,
+        "tp": 78091,
+        "unique_vs_c1b": 1181
+      },
+      "5": {
+        "accepted_accuracy": 0.6754418347099811,
+        "accepted_risk": 0.3245581652900189,
+        "accuracy": 0.6913829691843262,
+        "capture": 0.1388477677726701,
+        "caught": 24949,
+        "fn": 154737,
+        "fp": 144,
+        "missed_vs_c1b": 7973,
+        "precision": 0.9942613477862352,
+        "random_tie_caught": 24949.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 24949,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "unseen": {
+            "caught": 24948,
+            "reviewed": 25092
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 322025,
+        "tp": 24949,
+        "unique_vs_c1b": 7949
+      }
+    },
+    "boosted": {
+      "10": {
+        "accepted_accuracy": 0.6956952989910753,
+        "accepted_risk": 0.30430470100892465,
+        "accuracy": 0.710294806268743,
+        "capture": 0.23508231025232906,
+        "caught": 42241,
+        "fn": 137445,
+        "fp": 7945,
+        "missed_vs_c1b": 12470,
+        "precision": 0.8416889172279122,
+        "random_tie_caught": 42241.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 42241,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 1039,
+            "reviewed": 2770
+          },
+          "unseen": {
+            "caught": 41071,
+            "reviewed": 47284
+          },
+          "validation_only": {
+            "caught": 131,
+            "reviewed": 132
+          }
+        },
+        "tn": 314224,
+        "tp": 42241,
+        "unique_vs_c1b": 7493
+      },
+      "20": {
+        "accepted_accuracy": 0.7439897978499765,
+        "accepted_risk": 0.2560102021500234,
+        "accuracy": 0.748427334588676,
+        "capture": 0.42797992052803224,
+        "caught": 76902,
+        "fn": 102784,
+        "fp": 23469,
+        "missed_vs_c1b": 12924,
+        "precision": 0.7661774815434738,
+        "random_tie_caught": 76902.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 76902,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 2178,
+            "reviewed": 7804
+          },
+          "unseen": {
+            "caught": 74585,
+            "reviewed": 92246
+          },
+          "validation_only": {
+            "caught": 139,
+            "reviewed": 321
+          }
+        },
+        "tn": 298700,
+        "tp": 76902,
+        "unique_vs_c1b": 6528
+      },
+      "5": {
+        "accepted_accuracy": 0.6700450119766257,
+        "accepted_risk": 0.32995498802337436,
+        "accuracy": 0.6811290113678253,
+        "capture": 0.12452834388878377,
+        "caught": 22376,
+        "fn": 157310,
+        "fp": 2717,
+        "missed_vs_c1b": 16365,
+        "precision": 0.891722791216674,
+        "random_tie_caught": 22376.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 22376,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 87,
+            "reviewed": 1198
+          },
+          "unseen": {
+            "caught": 22288,
+            "reviewed": 23894
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 319452,
+        "tp": 22376,
+        "unique_vs_c1b": 13768
+      }
+    },
+    "combined": {
+      "10": {
+        "accepted_accuracy": 0.6882960752232277,
+        "accepted_risk": 0.3117039247767724,
+        "accuracy": 0.6969762182303654,
+        "capture": 0.2164831984684394,
+        "caught": 38899,
+        "fn": 140787,
+        "fp": 11287,
+        "missed_vs_c1b": 16283,
+        "precision": 0.7750966404973498,
+        "random_tie_caught": 38899.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 38899,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 530,
+            "reviewed": 1795
+          },
+          "unseen": {
+            "caught": 38369,
+            "reviewed": 48391
+          },
+          "validation_only": {
+            "caught": 0,
+            "reviewed": 0
+          }
+        },
+        "tn": 310882,
+        "tp": 38899,
+        "unique_vs_c1b": 7964
+      },
+      "20": {
+        "accepted_accuracy": 0.745920136294348,
+        "accepted_risk": 0.25407986370565205,
+        "accuracy": 0.7515158760996702,
+        "capture": 0.4322930000111305,
+        "caught": 77677,
+        "fn": 102009,
+        "fp": 22694,
+        "missed_vs_c1b": 16649,
+        "precision": 0.7738988353209593,
+        "random_tie_caught": 77677.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 77677,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 1274,
+            "reviewed": 3297
+          },
+          "unseen": {
+            "caught": 76272,
+            "reviewed": 96759
+          },
+          "validation_only": {
+            "caught": 131,
+            "reviewed": 315
+          }
+        },
+        "tn": 299475,
+        "tp": 77677,
+        "unique_vs_c1b": 11028
+      },
+      "5": {
+        "accepted_accuracy": 0.6540999492409211,
+        "accepted_risk": 0.345900050759079,
+        "accuracy": 0.6508334080561118,
+        "capture": 0.08222120810747638,
+        "caught": 14774,
+        "fn": 164912,
+        "fp": 10319,
+        "missed_vs_c1b": 18529,
+        "precision": 0.5887697764316742,
+        "random_tie_caught": 14774.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 14774,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 512,
+            "reviewed": 1706
+          },
+          "unseen": {
+            "caught": 14262,
+            "reviewed": 23387
+          },
+          "validation_only": {
+            "caught": 0,
+            "reviewed": 0
+          }
+        },
+        "tn": 311850,
+        "tp": 14774,
+        "unique_vs_c1b": 8330
+      }
+    },
+    "decoder": {
+      "10": {
+        "accepted_accuracy": 0.6642386349295613,
+        "accepted_risk": 0.33576136507043874,
+        "accuracy": 0.6536728736388,
+        "capture": 0.15601104148347672,
+        "caught": 28033,
+        "fn": 151653,
+        "fp": 22153,
+        "missed_vs_c1b": 36615,
+        "precision": 0.5585820746821822,
+        "random_tie_caught": 28033.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 28033,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 6525,
+            "reviewed": 22339
+          },
+          "unseen": {
+            "caught": 21465,
+            "reviewed": 26222
+          },
+          "validation_only": {
+            "caught": 43,
+            "reviewed": 1625
+          }
+        },
+        "tn": 300016,
+        "tp": 28033,
+        "unique_vs_c1b": 17430
+      },
+      "20": {
+        "accepted_accuracy": 0.6518366858953283,
+        "accepted_risk": 0.34816331410467166,
+        "accuracy": 0.6009823554612388,
+        "capture": 0.22207628863684428,
+        "caught": 39904,
+        "fn": 139782,
+        "fp": 60467,
+        "missed_vs_c1b": 63078,
+        "precision": 0.39756503372488067,
+        "random_tie_caught": 39904.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 39904,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 7376,
+            "reviewed": 43884
+          },
+          "unseen": {
+            "caught": 32397,
+            "reviewed": 48247
+          },
+          "validation_only": {
+            "caught": 131,
+            "reviewed": 8240
+          }
+        },
+        "tn": 261702,
+        "tp": 39904,
+        "unique_vs_c1b": 19684
+      },
+      "5": {
+        "accepted_accuracy": 0.6616487891232942,
+        "accepted_risk": 0.3383512108767058,
+        "accuracy": 0.6651761963116837,
+        "capture": 0.10225059270059994,
+        "caught": 18373,
+        "fn": 161313,
+        "fp": 6720,
+        "missed_vs_c1b": 16278,
+        "precision": 0.7321962300243096,
+        "random_tie_caught": 18373.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 18373,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 2472,
+            "reviewed": 7070
+          },
+          "unseen": {
+            "caught": 15858,
+            "reviewed": 17980
+          },
+          "validation_only": {
+            "caught": 43,
+            "reviewed": 43
+          }
+        },
+        "tn": 315449,
+        "tp": 18373,
+        "unique_vs_c1b": 9678
+      }
+    },
+    "entropy": {
+      "10": {
+        "accepted_accuracy": 0.6954738979208226,
+        "accepted_risk": 0.30452610207917746,
+        "accuracy": 0.7098962847834533,
+        "capture": 0.23452578386741316,
+        "caught": 42141,
+        "fn": 137545,
+        "fp": 8045,
+        "missed_vs_c1b": 7655,
+        "precision": 0.8396963296536882,
+        "random_tie_caught": 42141.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 42141,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 625,
+            "reviewed": 8425
+          },
+          "unseen": {
+            "caught": 41515,
+            "reviewed": 41760
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 314124,
+        "tp": 42141,
+        "unique_vs_c1b": 2578
+      },
+      "20": {
+        "accepted_accuracy": 0.740340835500294,
+        "accepted_risk": 0.2596591644997061,
+        "accuracy": 0.7425889948291837,
+        "capture": 0.41982680898901414,
+        "caught": 75437,
+        "fn": 104249,
+        "fp": 24934,
+        "missed_vs_c1b": 14594,
+        "precision": 0.751581632144743,
+        "random_tie_caught": 75437.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 75437,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 3074,
+            "reviewed": 20934
+          },
+          "unseen": {
+            "caught": 72289,
+            "reviewed": 79362
+          },
+          "validation_only": {
+            "caught": 74,
+            "reviewed": 75
+          }
+        },
+        "tn": 297235,
+        "tp": 75437,
+        "unique_vs_c1b": 6733
+      },
+      "5": {
+        "accepted_accuracy": 0.6723983874553761,
+        "accepted_risk": 0.32760161254462394,
+        "accuracy": 0.6856004224327744,
+        "capture": 0.13077256992754027,
+        "caught": 23498,
+        "fn": 156188,
+        "fp": 1595,
+        "missed_vs_c1b": 15475,
+        "precision": 0.936436456382258,
+        "random_tie_caught": 23498.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 23498,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 0,
+            "reviewed": 1571
+          },
+          "unseen": {
+            "caught": 23497,
+            "reviewed": 23521
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 320574,
+        "tp": 23498,
+        "unique_vs_c1b": 14000
+      }
+    },
+    "history": {
+      "10": {
+        "accepted_accuracy": 0.6787514750846305,
+        "accepted_risk": 0.3212485249153694,
+        "accuracy": 0.6797959569995318,
+        "capture": 0.19249134601471457,
+        "caught": 34588,
+        "fn": 145098,
+        "fp": 15598,
+        "missed_vs_c1b": 31155,
+        "precision": 0.6891961901725581,
+        "random_tie_caught": 34588.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 34588,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 1228,
+            "reviewed": 2636
+          },
+          "unseen": {
+            "caught": 33359,
+            "reviewed": 47548
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 2
+          }
+        },
+        "tn": 306571,
+        "tp": 34588,
+        "unique_vs_c1b": 18525
+      },
+      "20": {
+        "accepted_accuracy": 0.7483610803917466,
+        "accepted_risk": 0.25163891960825335,
+        "accuracy": 0.7554213866555081,
+        "capture": 0.4377469585833064,
+        "caught": 78657,
+        "fn": 101029,
+        "fp": 21714,
+        "missed_vs_c1b": 14950,
+        "precision": 0.7836626117105538,
+        "random_tie_caught": 78657.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 78657,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 1417,
+            "reviewed": 3440
+          },
+          "unseen": {
+            "caught": 77109,
+            "reviewed": 96616
+          },
+          "validation_only": {
+            "caught": 131,
+            "reviewed": 315
+          }
+        },
+        "tn": 300455,
+        "tp": 78657,
+        "unique_vs_c1b": 10309
+      },
+      "5": {
+        "accepted_accuracy": 0.653577676073177,
+        "accepted_risk": 0.34642232392682304,
+        "accuracy": 0.6498410895577408,
+        "capture": 0.08083545740903576,
+        "caught": 14525,
+        "fn": 165161,
+        "fp": 10568,
+        "missed_vs_c1b": 21628,
+        "precision": 0.5788466903120392,
+        "random_tie_caught": 14525.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 14525,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 1020,
+            "reviewed": 2215
+          },
+          "unseen": {
+            "caught": 13504,
+            "reviewed": 22877
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 311601,
+        "tp": 14525,
+        "unique_vs_c1b": 11180
+      }
+    },
+    "legacy_entropy": {
+      "10": {
+        "accepted_accuracy": 0.6943026862591853,
+        "accepted_risk": 0.3056973137408146,
+        "accuracy": 0.7077881061262715,
+        "capture": 0.231581759291208,
+        "caught": 41612,
+        "fn": 138074,
+        "fp": 8574,
+        "missed_vs_c1b": 11121,
+        "precision": 0.829155541386044,
+        "random_tie_caught": 41612.0,
+        "reviewed": 50186,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 41612,
+            "reviewed": 50186
+          },
+          "train": {
+            "caught": 700,
+            "reviewed": 8500
+          },
+          "unseen": {
+            "caught": 40903,
+            "reviewed": 41677
+          },
+          "validation_only": {
+            "caught": 9,
+            "reviewed": 9
+          }
+        },
+        "tn": 313595,
+        "tp": 41612,
+        "unique_vs_c1b": 5515
+      },
+      "20": {
+        "accepted_accuracy": 0.7384005340187902,
+        "accepted_risk": 0.2615994659812097,
+        "accuracy": 0.7394845124587779,
+        "capture": 0.41549146845051926,
+        "caught": 74658,
+        "fn": 105028,
+        "fp": 25713,
+        "missed_vs_c1b": 15441,
+        "precision": 0.7438204262187286,
+        "random_tie_caught": 74658.0,
+        "reviewed": 100371,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 74658,
+            "reviewed": 100371
+          },
+          "train": {
+            "caught": 3012,
+            "reviewed": 20949
+          },
+          "unseen": {
+            "caught": 71572,
+            "reviewed": 79347
+          },
+          "validation_only": {
+            "caught": 74,
+            "reviewed": 75
+          }
+        },
+        "tn": 296456,
+        "tp": 74658,
+        "unique_vs_c1b": 6801
+      },
+      "5": {
+        "accepted_accuracy": 0.6592324891665023,
+        "accepted_risk": 0.34076751083349766,
+        "accuracy": 0.6605852288011478,
+        "capture": 0.09583940874636866,
+        "caught": 17221,
+        "fn": 162465,
+        "fp": 7872,
+        "missed_vs_c1b": 15482,
+        "precision": 0.6862870123141912,
+        "random_tie_caught": 17221.0,
+        "reviewed": 25093,
+        "slices": {
+          "multi": {
+            "caught": 0,
+            "reviewed": 0
+          },
+          "single": {
+            "caught": 17221,
+            "reviewed": 25093
+          },
+          "train": {
+            "caught": 0,
+            "reviewed": 7800
+          },
+          "unseen": {
+            "caught": 17220,
+            "reviewed": 17292
+          },
+          "validation_only": {
+            "caught": 1,
+            "reviewed": 1
+          }
+        },
+        "tn": 314297,
+        "tp": 17221,
+        "unique_vs_c1b": 7730
+      }
+    }
+  },
+  "replay_delta": {
+    "boosted": [
+      0,
+      0,
+      0
+    ],
+    "combined": [
+      0,
+      0,
+      0
+    ],
+    "decoder": [
+      0,
+      0,
+      0
+    ],
+    "entropy": [
+      0,
+      0,
+      0
+    ],
+    "history": [
+      0,
+      0,
+      0
+    ],
+    "legacy_entropy": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rows": 501855,
+  "scores_sha256": "3d7b727cb9cab2cee2c2e95fbb55048d2b1005870d29dc9168cff695f4a27911",
+  "slices": {
+    "multi": {
+      "errors": 0,
+      "rows": 0
+    },
+    "single": {
+      "errors": 179686,
+      "rows": 501855
+    },
+    "train": {
+      "errors": 69573,
+      "rows": 271816
+    },
+    "unseen": {
+      "errors": 109679,
+      "rows": 213945
+    },
+    "validation_only": {
+      "errors": 434,
+      "rows": 16094
+    }
+  },
+  "temperature": 1.807892541102965,
+  "train": 919849,
+  "validation": 50505
+}

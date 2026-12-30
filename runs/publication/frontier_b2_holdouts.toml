@@ -1,0 +1,24 @@
+name = "frontier-b2-holdouts"
+command = "train"
+base = "protocol_v1.toml"
+description = "Train the two equal-weight hierarchies needed for archive-excluded B2 referral evaluation."
+force_reprocess = false
+
+[env]
+CODLLM_ICD10H_DECODER_MODE = "hierarchy"
+CODLLM_ICD10H_DEPTH_WEIGHTS = "[1,1,1,1]"
+CODLLM_EARLY_STOPPING_PATIENCE = 20
+
+[[variants]]
+name = "copenhagen"
+[variants.env]
+CODLLM_HOLD_OUT_DATASET = "copenhagen_may2025"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-b2-holdouts/copenhagen"
+WANDB_NAME = "frontier-b2-holdout-copenhagen"
+
+[[variants]]
+name = "amsterdam"
+[variants.env]
+CODLLM_HOLD_OUT_DATASET = "amsterdam_1854_1926"
+CODLLM_OUTPUT_DIR = "checkpoints/frontier-b2-holdouts/amsterdam"
+WANDB_NAME = "frontier-b2-holdout-amsterdam"
